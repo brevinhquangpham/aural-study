@@ -130,3 +130,8 @@ On the first run, the script stops after starting the app.
     - For 5 people it'd be 2 interviews each
 - I'm leaving this up to you guys I can be adaptable
 
+
+## What do I do if I see something that doesn't make sense
+- I am currently keeping track of the human edits in `./data/ie_v3_manual_edits.md` 
+- change any problems there exactly how I did by editing the csvs that I outlined there
+
