@@ -1,10 +1,14 @@
-"""Make one script-sheet PDF per speaker, plus a researcher key, with LaTeX.
+"""Make the script-sheet PDFs, plus a researcher key, with LaTeX.
 
-    python code/make_script_sheets.py              # every speaker reads all 3 forms
-    python code/make_script_sheets.py --forms 1    # minimum design (one form each)
+    python code/make_script_sheets.py                  # one PDF per dialect (default)
+    python code/make_script_sheets.py --per-speaker    # one PDF per speaker slot instead
+    python code/make_script_sheets.py --per-speaker --forms 1    # minimum design
 
 Writes (needs pdflatex / latexmk):
-  sheets/pdf/SAE01.pdf ... SAE05.pdf, IE01.pdf ... IE05.pdf
+  sheets/pdf/SAE.pdf, IE.pdf   (default)
+      One PDF per dialect holding forms A, B and C, one form per sheet. Hand each
+      speaker the forms in the order of their schedule (in researcher_key.pdf).
+  sheets/pdf/SAE01.pdf ... SAE05.pdf, IE01.pdf ... IE05.pdf   (--per-speaker)
       One PDF per speaker slot. Each holds that speaker's forms in session order,
       one form per sheet: a Name / Date line, reading instructions, then items 1-15
       with the question and the answer to read. No response IDs, no
@@ -20,7 +24,7 @@ so the same PDFs serve both. --forms 1 or 2 writes to sheets/pdf_<n>forms/ inste
 Answer type for each question and form: level = (difficulty + topic + form) mod 3
 (0 correct, 1 partial, 2 incorrect). SAE text: data/responses.csv `text`. IE text:
 `final_text` of the IndianEnglish rows of the variants file. IE sheets carry a DRAFT
-banner while any IE row has no reviewer; re-run after the review.
+banner while any IE row has no reviewer (unless --no-draft-banner); re-run after the review.
 """
 import argparse
 import csv
@@ -93,12 +97,17 @@ def level_for(q, form):
     return LEVELS[(DIFFS.index(q["difficulty"]) + TOPICS.index(q["topic"]) + FORMS.index(form)) % 3]
 
 
+def session_text(session, n_sessions, sep):
+    """'Session 2 of 3' after sep, or nothing on a per-dialect sheet (no session order)."""
+    return f"{sep}Session {session} of {n_sessions}" if session else ""
+
+
 def sheet(form, group, session, n_sessions, items, draft_note):
     parts = [
         r"\clearpage\setcounter{page}{1}",
-        rf"\renewcommand{{\sheetlabel}}{{Sheet {form}-{group}\quad Session {session} of {n_sessions}}}",
+        rf"\renewcommand{{\sheetlabel}}{{Sheet {form}-{group}{session_text(session, n_sessions, r'\quad ')}}}",
         r"{\Large\bfseries Interview script}\hfill{\large Sheet " + f"{form}-{group}" + r"}\par\vspace{4pt}",
-        rf"{{\color{{qgrey}}\small {GROUPS[group]}\quad$\cdot$\quad Session {session} of {n_sessions}}}\par",
+        rf"{{\color{{qgrey}}\small {GROUPS[group]}{session_text(session, n_sessions, r'\quad$\cdot$\quad ')}}}\par",
         r"\vspace{10pt}",
         r"{\large Name: \rule{3.2in}{0.4pt}\hfill Date: \rule{1.4in}{0.4pt}}\par",
         r"\vspace{6pt}\rule{\linewidth}{1pt}\par\vspace{6pt}",
@@ -186,6 +195,10 @@ def main():
     ap.add_argument("--responses", default=str(REPO / "data" / "responses.csv"))
     ap.add_argument("--variants", default=str(REPO / "data" / "dialect_variants_ie_v4.csv"))
     ap.add_argument("--out", default=str(REPO / "sheets"))
+    ap.add_argument("--per-speaker", action="store_true",
+                    help="one PDF per speaker slot in session order, instead of one PDF per dialect")
+    ap.add_argument("--no-draft-banner", action="store_true",
+                    help="leave the DRAFT banner off the IE sheets even if rows are unreviewed")
     args = ap.parse_args()
 
     if not shutil.which("latexmk"):
@@ -213,11 +226,11 @@ def main():
     today = date.today().isoformat()
     vname = Path(args.variants).name
     draft_note = (f"DRAFT, NOT FOR RECORDING: the Indian English text has not been reviewed yet "
-                  f"({vname}, generated {today}).") if unreviewed else ""
+                  f"({vname}, generated {today}).") if unreviewed and not args.no_draft_banner else ""
 
     out = Path(args.out)
     tex_dir = out / "tex"
-    pdf_dir = out / ("pdf" if args.forms == 3 else f"pdf_{args.forms}forms")
+    pdf_dir = out / ("pdf" if args.forms == 3 or not args.per_speaker else f"pdf_{args.forms}forms")
     tex_dir.mkdir(parents=True, exist_ok=True)
     pdf_dir.mkdir(parents=True, exist_ok=True)
 
@@ -230,7 +243,15 @@ def main():
         return res
 
     written = []
-    for group in GROUPS:
+    for group in GROUPS if not args.per_speaker else ():
+        sheets = [sheet(form, group, None, None, items_for(form, group),
+                        draft_note if group == "IE" else "")
+                  for form in FORMS]
+        path = tex_dir / f"{group}.tex"
+        path.write_text(speaker_doc(f"Interview scripts, {GROUPS[group]}", sheets))
+        compile_pdf(path, pdf_dir)
+        written.append(f"{group}.pdf (A B C)")
+    for group in GROUPS if args.per_speaker else ():
         for s, order in enumerate(SCHEDULES[args.forms][: args.speakers]):
             slot = f"{group}{s + 1:02d}"
             sheets = [sheet(form, group, i + 1, len(order), items_for(form, group),
@@ -255,7 +276,10 @@ def main():
         w.writerows(key)
 
     print(f"Wrote {pdf_dir}/: " + ", ".join(written) + ", researcher_key.pdf")
-    if unreviewed:
+    if unreviewed and args.no_draft_banner:
+        print(f"WARNING: DRAFT banner left off, but {len(unreviewed)}/{len(ie)} IE rows have no reviewer.",
+              file=sys.stderr)
+    elif unreviewed:
         print(f"IE sheets are DRAFT: {len(unreviewed)}/{len(ie)} IE rows have no reviewer.", file=sys.stderr)
 
 
