@@ -42,3 +42,9 @@ test-results/
 # Misc
 *.pem
 .vercel
+
+# Study (code/)
+code/.env
+code/results/
+__pycache__/
+.venv/

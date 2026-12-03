@@ -1,0 +1,7 @@
+# Text grading (grade.py) and analysis (analyze.py). Python 3.11 or 3.12.
+# Versions match the environment the Condition A pilot ran in.
+openai==3.55.1
+pandas==2.2.3
+numpy==1.26.4
+scipy==1.17.1
+statsmodels==0.15.0

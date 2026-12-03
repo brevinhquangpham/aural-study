@@ -1,0 +1,16 @@
+question_id,topic,difficulty,question_text
+q01,Python,easy,"What is the difference between a list and a tuple in Python, and when would you use each?"
+q02,Python,medium,Explain the difference between a shallow copy and a deep copy in Python. Give an example of when this matters.
+q03,Python,hard,"How does Python's Global Interpreter Lock (GIL) affect multithreaded programs, and when would multiprocessing be preferable?"
+q04,Data Structures,easy,What is the difference between a stack and a queue? Give a practical example of each.
+q05,Data Structures,medium,"How does a hash table work, and what happens when two keys produce the same hash index?"
+q06,Data Structures,hard,Explain how a self-balancing binary search tree maintains efficient operations and why balancing is necessary.
+q07,Algorithms,easy,What is the difference between linear search and binary search? When can binary search be used?
+q08,Algorithms,medium,Explain how merge sort works and describe its time and space complexity.
+q09,Algorithms,hard,Explain how Dijkstra's algorithm finds shortest paths and why negative edge weights are problematic.
+q10,Operating Systems,easy,What is the difference between a process and a thread?
+q11,Operating Systems,medium,"What is a race condition, and how can a mutex prevent it?"
+q12,Operating Systems,hard,"What are the four necessary conditions for deadlock, and how can an operating system prevent deadlocks?"
+q13,Databases,easy,What is the difference between a primary key and a foreign key in a relational database?
+q14,Databases,medium,"What is a database index, and how does it affect query performance and write operations?"
+q15,Databases,hard,Explain the ACID properties of database transactions and why isolation levels matter when multiple transactions execute concurrently.
