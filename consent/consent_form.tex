@@ -1,0 +1,69 @@
+% Recording consent form for the dialect fairness class project.
+% Build: latexmk -pdf -outdir=build consent_form.tex
+% Fill in the four bracketed fields below before printing.
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+
+\newcommand{\coursename}{[course name]}
+\newcommand{\university}{[university]}
+\newcommand{\deletedate}{[date]}
+\newcommand{\contact}{[name] at [email]}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.6em}
+\titleformat{\section}{\large\bfseries}{}{0pt}{}
+\titlespacing*{\section}{0pt}{1.1em}{0.3em}
+\newcommand{\blank}[1]{\rule{#1}{0.4pt}}
+\newcommand{\checkbox}{\raisebox{-0.1em}{\Large$\square$}\hspace{0.5em}}
+
+\begin{document}
+
+{\LARGE\bfseries Recording Consent Form}
+
+\section*{About this project}
+We're students in \coursename{} testing whether AI interview tools score Indian
+English answers lower than the same answers in standard American English. It's a
+class project, and the results stay within the course.
+
+\section*{What you'll do}
+You'll read short, prepared answers to technical interview questions out loud. It
+takes about 15 minutes. We may also ask for one optional extra session, also about
+15 minutes, reading the answers in standard American English.
+
+\section*{Your recordings}
+\begin{itemize}[leftmargin=1.5em, itemsep=0.2em, topsep=0pt]
+  \item We label you with an ID (like IE03), never your name.
+  \item We send your audio and its transcript to OpenAI and run them on
+        \university's computing cluster, to turn speech into text and grade the answers.
+  \item Only our team can access your recordings, and we delete them by \deletedate.
+\end{itemize}
+
+\section*{Your choices}
+Taking part is up to you and has no effect on any grade. You can stop at any time.
+You can also withdraw later, and we'll delete your recordings.
+
+\checkbox I agree to be recorded.
+
+\checkbox I agree to the optional extra session.
+
+\section*{Signature}
+\vspace{1em}
+\begin{tabular}{@{}l@{\hspace{0.8em}}l@{}}
+Name:      & \blank{3.4in} \\[1.6em]
+Signature: & \blank{3.4in} \\[1.6em]
+Date:      & \blank{1.8in} \\
+\end{tabular}
+
+\vspace{1.6em}
+Speaker ID (filled in by the team): \blank{1in}
+
+\vfill
+
+\end{document}
