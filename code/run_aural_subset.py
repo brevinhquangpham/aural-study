@@ -1,7 +1,7 @@
 """Start Aural locally and create a chat interview with a subset of the study questions.
 
 Steps, each skipped if already done:
-  1. start local Supabase (Docker)            npx supabase start
+  1. start local Supabase (Docker)            npx supabase@2.122.1 start
   2. write .env.local from `supabase status`  + OPENAI_API_KEY from code/.env
   3. start the web app                        npm run dev  (http://localhost:3000)
   4. create + publish the interview           via Aural's REST API (needs AURAL_API_KEY)
@@ -39,6 +39,10 @@ HERE = Path(__file__).resolve().parent
 REPO = HERE.parent
 ENV_LOCAL = REPO / ".env.local"
 
+# Supabase CLI 3.x (Nov 2026) rejects Aural's supabase/config.toml ("inbucket ... is no
+# longer supported"). Pin the last 2.x release instead of editing Aural's config.
+SUPABASE_CLI = "supabase@2.122.1"
+
 
 def read_env_file(path):
     env = {}
@@ -57,7 +61,7 @@ def run(cmd, **kw):
 
 
 def supabase_env():
-    r = run(["npx", "--yes", "supabase", "status", "-o", "env"], capture_output=True, text=True)
+    r = run(["npx", "--yes", SUPABASE_CLI, "status", "-o", "env"], capture_output=True, text=True)
     return read_env_text(r.stdout) if r.returncode == 0 else None
 
 
@@ -75,8 +79,9 @@ def ensure_supabase():
         sys.exit("Docker is not installed or not on PATH; local Supabase needs it.")
     env = supabase_env()
     if not env or "API_URL" not in env:
-        if run(["npx", "--yes", "supabase", "start"]).returncode != 0:
-            sys.exit("`supabase start` failed (is the Docker daemon running and are you in the docker group?)")
+        if run(["npx", "--yes", SUPABASE_CLI, "start"]).returncode != 0:
+            sys.exit("`supabase start` failed; see its output above. "
+                     "(If it mentions Docker: is the daemon running and are you in the docker group?)")
         env = supabase_env()
     if not env or "API_URL" not in env:
         sys.exit("Could not read `supabase status -o env`.")
@@ -177,7 +182,7 @@ def main():
             if url:
                 print(f"Share:  {url}   <- open this to run a chat session (preview mode can't send answers)")
         if proc:
-            print("\nApp is running. Ctrl-C to stop it (Supabase keeps running: `npx supabase stop`).",
+            print("\nApp is running. Ctrl-C to stop it (Supabase keeps running: `npx supabase@2.122.1 stop`).",
                   file=sys.stderr)
             proc.wait()
     except KeyboardInterrupt:
