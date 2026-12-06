@@ -143,3 +143,14 @@ On the first run, the script stops after starting the app.
 - **Skipped automatically:** speaker number 00 (`IE00`, `SAE00`, used for mic and setup tests) and any session that isn't `COMPLETED`. Use `--include-unfinished` to keep unfinished sessions.
 - **Fixes:** sessions whose name isn't a speaker ID are skipped and listed by session ID. Fix them with `--overrides fix.csv`, using the columns `session_id,speaker,dialect,sheet`.
 - **Speaker in the model:** with live data, `analyze.py`'s mixed model adds speaker as a crossed random effect, because each sheet is read by a different person.
+
+## Comparing text and live scores
+
+`code/compare_conditions.py` lines up Condition A (text) with the live sessions answer by answer. It splits the dialect gap into the part that already appears in text (the grader) and the extra part that appears only when the answer is spoken (speech recognition and the live session). It also checks whether Indian English answers were transcribed less faithfully.
+
+```bash
+.venv/bin/python code/compare_conditions.py code/results/condA_v3_gpt4o.jsonl \
+    code/results/live_v3.jsonl data/dialect_variants_ie_v3.csv
+```
+
+The text run must grade the same wording the speakers read, which is the v3 sheets. **v3 and v4 differ in 44 of the 45 Indian English answers**, so the script stops if they don't match. A v4 text run is still valid as a text-only result, but it can't be compared with the live sessions.
