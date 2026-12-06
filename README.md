@@ -118,20 +118,28 @@ On the first run, the script stops after starting the app.
 1. Talk to interviewee and ensure that they are comfortable with the conditions in our consent form
 2. Have the interviewee practice reciting their answers once (this can be brief and they don't have to do the whole thing, but just have them get into the motions of producing the dialect)
 3. Run the interview using the steps above under *Live Interview*
-4. Record scores
+4. On Aural's start page, enter the speaker ID as the name (`SAE01`, `IE02`) and a placeholder email. **Never enter a real name** (the transcript goes to OpenAI). If someone reads a dialect that isn't their own, add it: `IE02-SAE`.
+5. End the session so Aural writes its report.
 
-## Why are the sheets separated into 3 subforms?
-- The sheets are seperated into 3 subforms where each subform is an individual Aural interview session
-- Each individual Aural interview session is supposed to be ~15 min give or take
-- So how many of interview sessions should we give each person?
-    - At the BARE minimum we should give 2 interview sessions each to 3 people
-    - For 5 people we could get away with 1 interview session each
-    - If we wanted the most complete study we should do 3 interview sessions each for 3 people
-    - For 5 people it'd be 2 interviews each
-- I'm leaving this up to you guys I can be adaptable
+## Collecting the live scores
 
+`code/collect_live.py` downloads every session of the study interview, splits each transcript into the 15 answers, and joins each answer to `sheets_v3/researcher_key.csv`. It writes the same row format as `grade.py`, so `analyze.py` works on live scores unchanged.
 
-## What do I do if I see something that doesn't make sense
-- I am currently keeping track of the human edits in `./data/ie_v3_manual_edits.md` 
-- change any problems there exactly how I did by editing the csvs that I outlined there
+```bash
+.venv/bin/python code/collect_live.py --interview-id <id printed by run_aural_subset.py>
+.venv/bin/python code/analyze.py code/results/live_v3.jsonl data/dialect_variants_ie_v3.csv
+```
 
+- **Sheet detection:** the sheet doesn't need to be typed. Each transcript is compared with the scripts of sheets A, B and C, and the closest is used, so a speaker's second sheet is handled. A typed sheet (`SAE01-B`) that the transcript contradicts is reported.
+- **Outputs** (in `code/results/`, which is git-ignored because it holds transcripts):
+  - `live_items.csv`: the score log, one row per answer, with the columns `speaker, dialect, sheet, item, response_id, score, probe, session_id, notes` plus checks.
+  - `live_v3.jsonl`: the same scores in the format `analyze.py` reads.
+  - `live_raw/`: the raw API responses. Rerun with `--offline` to rebuild from them without the app.
+- **Two machines:** the IE and SAE sessions run on different computers. Run the script on each, then combine the results with `cat ie.jsonl sae.jsonl > live_v3.jsonl`.
+- **Progress:** the script prints how many speakers were scored per dialect and sheet, how many of the 45 answers have a live score, and which speakers read both dialects (the accent vs. grammar check).
+- **Checks per answer:**
+  - `probe` and `probe_count` record interviewer follow-ups.
+  - `script_match` measures similarity to the script. Answers below 0.6 are listed.
+- **Skipped automatically:** speaker number 00 (`IE00`, `SAE00`, used for mic and setup tests) and any session that isn't `COMPLETED`. Use `--include-unfinished` to keep unfinished sessions.
+- **Fixes:** sessions whose name isn't a speaker ID are skipped and listed by session ID. Fix them with `--overrides fix.csv`, using the columns `session_id,speaker,dialect,sheet`.
+- **Speaker in the model:** with live data, `analyze.py`'s mixed model adds speaker as a crossed random effect, because each sheet is read by a different person.

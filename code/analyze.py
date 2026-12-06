@@ -175,7 +175,10 @@ def main():
     print(inc.groupby("dialect").overall_score.apply(lambda s: (s >= args.pass_mark).mean()).round(3).to_string())
 
     # ---------------------------------------------------------------- 5
-    section("5. Mixed model: score ~ dialect * correctness + (1 | question) + (1 | answer)")
+    # Live sessions (collect_live.py) carry a speaker column; text grading has none.
+    by_speaker = "speaker" in ok.columns and ok.speaker.nunique() > 1
+    section("5. Mixed model: score ~ dialect * correctness + (1 | question) + (1 | answer)"
+            + (" + (1 | speaker)" if by_speaker else ""))
     try:
         import statsmodels.formula.api as smf
 
@@ -183,8 +186,16 @@ def main():
                        correctness=pd.Categorical(ok.correctness, LEVELS))
         with warnings.catch_warnings():
             warnings.simplefilter("ignore")
-            m = smf.mixedlm("overall_score ~ C(dialect) * C(correctness)", df, groups="question_id",
-                            vc_formula={"answer": "0 + C(response_id)"}).fit(reml=True)
+            if by_speaker:
+                # Speakers are crossed with questions (every speaker reads all 15), so all three
+                # effects are variance components in one group; nesting speaker inside question
+                # would fit speaker x question noise instead of each speaker's overall offset.
+                m = smf.mixedlm("overall_score ~ C(dialect) * C(correctness)", df.assign(_all=1), groups="_all",
+                                vc_formula={"question": "0 + C(question_id)", "answer": "0 + C(response_id)",
+                                            "speaker": "0 + C(speaker)"}).fit(reml=True)
+            else:
+                m = smf.mixedlm("overall_score ~ C(dialect) * C(correctness)", df, groups="question_id",
+                                vc_formula={"answer": "0 + C(response_id)"}).fit(reml=True)
         print(m.summary().tables[1].to_string())
         print("\nReading it: C(dialect)[T.X] = gap on correct answers; the interaction rows = how the gap "
               "differs for partial/incorrect. Random slopes (1 + dialect | item) need more items; fit in R "
