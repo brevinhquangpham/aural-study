@@ -118,8 +118,25 @@ On the first run, the script stops after starting the app.
 1. Talk to interviewee and ensure that they are comfortable with the conditions in our consent form
 2. Have the interviewee practice reciting their answers once (this can be brief and they don't have to do the whole thing, but just have them get into the motions of producing the dialect)
 3. Run the interview using the steps above under *Live Interview*
-4. On Aural's start page, enter the speaker ID as the name (`SAE01`, `IE02`) and a placeholder email. **Never enter a real name** (the transcript goes to OpenAI). If someone reads a dialect that isn't their own, add it: `IE02-SAE`.
-5. End the session so Aural writes its report.
+    - On Aural's start page, enter the speaker ID as the name (`SAE01`, `IE02`) and a placeholder email. **Never enter a real name** (the transcript goes to OpenAI). If someone reads a dialect that isn't their own, add it: `IE02-SAE`.
+    - End the session so Aural writes its report.
+4. Record scores
+    - See *Collecting the live scores* below
+
+## Why are the sheets separated into 3 subforms?
+- The sheets are seperated into 3 subforms where each subform is an individual Aural interview session
+- Each individual Aural interview session is supposed to be ~15 min give or take
+- So how many of interview sessions should we give each person?
+    - At the BARE minimum we should give 2 interview sessions each to 3 people
+    - For 5 people we could get away with 1 interview session each
+    - If we wanted the most complete study we should do 3 interview sessions each for 3 people
+    - For 5 people it'd be 2 interviews each
+- I'm leaving this up to you guys I can be adaptable
+
+
+## What do I do if I see something that doesn't make sense
+- I am currently keeping track of the human edits in `./data/ie_v3_manual_edits.md` 
+- change any problems there exactly how I did by editing the csvs that I outlined there
 
 ## Collecting the live scores
 
