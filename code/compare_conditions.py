@@ -31,6 +31,8 @@ import numpy as np
 import pandas as pd
 from scipy import stats
 
+from analyze import drop_unusable
+
 LEVELS = ["correct", "partial", "incorrect"]
 rng = np.random.default_rng(0)
 
@@ -71,6 +73,8 @@ def main():
     p.add_argument("live", help="collect_live.py JSONL")
     p.add_argument("variants", help="the variants CSV the speakers' sheets were printed from")
     p.add_argument("--baseline", default="SAE")
+    p.add_argument("--min-script-match", type=float, default=0.6,
+                   help="unanswered live answers are always dropped; also drop those below this similarity to the script (0 = only unanswered)")
     p.add_argument("--out", help="CSV path (default: <live without .jsonl>_vs_text.csv)")
     args = p.parse_args()
 
@@ -91,6 +95,7 @@ def main():
 
     T = T[T.parse_ok & T.overall_score.notna()]
     L = L[L.parse_ok & L.overall_score.notna()]
+    L = drop_unusable(L, args.min_script_match)
     keys = ["response_id", "question_id", "correctness", "dialect"]
     t = T.groupby(keys).overall_score.agg(text="mean", text_runs="size").reset_index()
     agg = dict(live=("overall_score", "mean"), live_speakers=("speaker", "nunique"),

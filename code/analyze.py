@@ -36,6 +36,30 @@ HESITANT = {"hesitant", "uncertain"}
 rng = np.random.default_rng(0)
 
 
+def drop_unusable(df, min_match):
+    """Live sessions only: drop answers with no participant text, or that were mis-split
+    (script_match below min_match), with the same rule for every dialect. Prints how many
+    were dropped per dialect, because a higher drop rate for one dialect is itself a result
+    (speech recognition or turn-taking failing more often for those speakers)."""
+    if "answer_text" not in df.columns:
+        return df
+    empty = df.answer_text.fillna("").str.strip().eq("")
+    low = ~empty & df.script_match.notna() & (df.script_match < min_match)
+    t = pd.DataFrame({"answers": df.groupby("dialect").size(),
+                      "no_answer": empty.groupby(df.dialect).sum(),
+                      f"match<{min_match:g}": low.groupby(df.dialect).sum()})
+    t["dropped"] = t.no_answer + t[f"match<{min_match:g}"]
+    t["drop_rate"] = (t.dropped / t.answers).round(3)
+    print(f"\nlive answers dropped (no participant text, or script_match < {min_match:g}):")
+    print(t.to_string())
+    if len(t) > 1:
+        tab = np.array([[r.dropped, r.answers - r.dropped] for r in t.itertuples()])
+        if tab[:, 0].sum() and tab[:, 1].sum():
+            print(f"drop rate differs by dialect? Fisher/chi2 p = "
+                  f"{(stats.fisher_exact(tab)[1] if len(tab) == 2 else stats.chi2_contingency(tab)[1]):.3g}")
+    return df[~(empty | low)].copy()
+
+
 def section(title):
     print(f"\n{'=' * 70}\n{title}\n{'=' * 70}")
 
@@ -94,11 +118,14 @@ def main():
     p.add_argument("--pass-mark", type=float, default=7,
                    help="score >= pass mark counts as a pass (fix this before looking at results)")
     p.add_argument("--keep-flagged", action="store_true")
+    p.add_argument("--min-script-match", type=float, default=0.6,
+                   help="live sessions: also drop answers below this similarity to the script (0 = only drop unanswered)")
     p.add_argument("--out", help="prefix for the items CSV (default: results path without .jsonl)")
     args = p.parse_args()
 
     R = load(args.results, args.variants, not args.keep_flagged)
     ok = R[R.parse_ok & R.overall_score.notna()].copy()
+    ok = drop_unusable(ok, args.min_script_match)
     dialects = [d for d in ok.dialect.unique() if d != args.baseline]
 
     # ---------------------------------------------------------------- 1

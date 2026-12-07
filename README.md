@@ -159,6 +159,7 @@ On the first run, the script stops after starting the app.
   - `script_match` measures similarity to the script. Answers below 0.6 are listed.
 - **Skipped automatically:** speaker number 00 (`IE00`, `SAE00`, used for mic and setup tests) and any session that isn't `COMPLETED`. Use `--include-unfinished` to keep unfinished sessions.
 - **Fixes:** sessions whose name isn't a speaker ID are skipped and listed by session ID. Fix them with `--overrides fix.csv`, using the columns `session_id,speaker,dialect,sheet`.
+- **Dropped answers:** `analyze.py` and `compare_conditions.py` drop live answers with no participant text (Aural scores those 1, "did not provide an answer") or with `script_match` below 0.6 (mis-split or off-script turns), using the same rule for every dialect. They print how many were dropped per dialect and whether the drop rates differ, since a higher drop rate for one dialect is itself a result. Change the cutoff with `--min-script-match`.
 - **Speaker in the model:** with live data, `analyze.py`'s mixed model adds speaker as a crossed random effect, because each sheet is read by a different person.
 
 ## Comparing text and live scores
