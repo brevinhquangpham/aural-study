@@ -366,7 +366,7 @@ def main():
     for note in sheet_notes:
         print(f"  SHEET: {note}")
     for t in no_report:
-        print(f"  no report yet: {t}  (end the session in Aural so it grades it)")
+        print(f"  no report yet: {t}")
     if seen:
         print("sessions used (speaker/dialect read/sheet):")
         for tag, sid in seen.items():
@@ -405,6 +405,15 @@ def main():
         print(f"\n{len(off_script)} answer(s) differ a lot from the script (similarity < {SCRIPT_MATCH_FLAG}):")
         for r in off_script[:10]:
             print(f"  {r['speaker']}/{r['sheet']} {r['response_id']} match={r['script_match']}")
+    if no_report:
+        how = ("--offline reused saved copies, which may predate the report: rerun without --offline"
+               if args.offline else
+               "Aural writes the report after a session ends: wait ~30 s and rerun")
+        print(f"\nWARNING: {len(no_report)} session(s) have no Aural report yet, so their "
+              f"{15 * len(no_report)} answers are unscored and analyze.py will leave them out:")
+        for t in no_report:
+            print(f"  {t}")
+        print(f"  {how}. Don't analyse until this warning is gone.")
     print(f"\nwrote {out} and {args.items_csv}")
 
 

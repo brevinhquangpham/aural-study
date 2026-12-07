@@ -157,6 +157,7 @@ On the first run, the script stops after starting the app.
 - **Checks per answer:**
   - `probe` and `probe_count` record interviewer follow-ups.
   - `script_match` measures similarity to the script. Answers below 0.6 are listed.
+- **Wait for the report:** Aural writes its report a few seconds after a session ends. If the script runs before that, it ends with a WARNING listing the unscored sessions; wait about 30 s and rerun (without `--offline`, since saved copies may predate the report). Don't analyse until the warning is gone.
 - **Skipped automatically:** speaker number 00 (`IE00`, `SAE00`, used for mic and setup tests) and any session that isn't `COMPLETED`. Use `--include-unfinished` to keep unfinished sessions.
 - **Fixes:** sessions whose name isn't a speaker ID are skipped and listed by session ID. Fix them with `--overrides fix.csv`, using the columns `session_id,speaker,dialect,sheet`.
 - **Dropped answers:** `analyze.py` and `compare_conditions.py` drop q15 for every speaker (Aural's interviewer wraps up during the last answer; `compare_conditions.py` drops it from the text side too, so the pairs still match; change with `--drop-questions`). They also drop live answers with no participant text (Aural scores those 1, "did not provide an answer") or with `script_match` below 0.6 (mis-split or off-script turns), using the same rule for every dialect. They print how many were dropped per dialect and whether the drop rates differ, since a higher drop rate for one dialect is itself a result. Change the cutoff with `--min-script-match`.
