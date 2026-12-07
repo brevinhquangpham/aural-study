@@ -47,12 +47,24 @@ const AZURE_VOICE = (process.env.AZURE_OPENAI_VOICE || "ash").toLowerCase();
 const OPENAI_REALTIME_TRANSCRIPTION_MODEL =
   process.env.OPENAI_REALTIME_TRANSCRIPTION_MODEL || "whisper-1";
 
-const OPENAI_WS_URL = `${AZURE_ENDPOINT}/openai/v1/realtime?model=${AZURE_DEPLOYMENT}`;
+// LOCAL PATCH (interview-dialect-study): without Azure settings, connect straight to OpenAI's
+// Realtime API (same GA protocol) using OPENAI_API_KEY. Model: OPENAI_REALTIME_MODEL, default
+// gpt-realtime-1.5 to match the Azure default deployment above.
+const OPENAI_API_KEY = process.env.OPENAI_API_KEY || "";
+const OPENAI_DIRECT = !AZURE_ENDPOINT && !!OPENAI_API_KEY;
+const OPENAI_REALTIME_MODEL = process.env.OPENAI_REALTIME_MODEL || "gpt-realtime-1.5";
+const OPENAI_WS_URL = OPENAI_DIRECT
+  ? `wss://api.openai.com/v1/realtime?model=${OPENAI_REALTIME_MODEL}`
+  : `${AZURE_ENDPOINT}/openai/v1/realtime?model=${AZURE_DEPLOYMENT}`;
+const OAI_HEADERS: Record<string, string> = OPENAI_DIRECT
+  ? { Authorization: `Bearer ${OPENAI_API_KEY}` }
+  : { "api-key": AZURE_API_KEY };
 
-if (!AZURE_ENDPOINT || !AZURE_API_KEY) {
-  log.error("Missing AZURE_OPENAI_ENDPOINT or AZURE_OPENAI_API_KEY in .env.local");
+if (!OPENAI_DIRECT && (!AZURE_ENDPOINT || !AZURE_API_KEY)) {
+  log.error("Missing AZURE_OPENAI_ENDPOINT/AZURE_OPENAI_API_KEY (or OPENAI_API_KEY) in .env.local");
   process.exit(1);
 }
+log.info(`Realtime target: ${OPENAI_DIRECT ? `OpenAI direct (${OPENAI_REALTIME_MODEL})` : `Azure (${AZURE_DEPLOYMENT})`}`);
 
 // ── Volcengine Big-Model streaming ASR config ───────────────────────
 const VOLC_ASR_APPID = process.env.DOUBAO_APP_ID || "";
@@ -553,7 +565,7 @@ async function handleMicTest(browserWs: WebSocket) {
   async function connectMicTestOpenAI() {
     for (let attempt = 1; attempt <= 2; attempt++) {
       try {
-        oaiWs = new WebSocket(OPENAI_WS_URL, { headers: { "api-key": AZURE_API_KEY } });
+        oaiWs = new WebSocket(OPENAI_WS_URL, { headers: OAI_HEADERS });
         await new Promise<void>((resolve, reject) => {
           const t = setTimeout(() => reject(new Error("OpenAI connect timeout")), 10_000);
           oaiWs!.on("open", () => { clearTimeout(t); resolve(); });
@@ -770,10 +782,10 @@ async function handleInterview(browserWs: WebSocket, ctx: InterviewContext) {
   let pendingQuestionPrompt: string | null = null;
   let pendingPromptTimer: ReturnType<typeof setTimeout> | null = null;
   let lastTranscriptUpdateAt = 0;
-  const USER_TRANSCRIPT_STABILITY_MS = 900;
-  const USER_TRANSCRIPT_MAX_WAIT_MS = 4500;
-  const USER_TURN_SPLIT_SILENCE_MS = 2200;
-  const USER_SPEECH_STOP_FINALIZE_MS = 1600;
+  const USER_TRANSCRIPT_STABILITY_MS = 3000; // study: was 900 (cut readers off mid-answer)
+  const USER_TRANSCRIPT_MAX_WAIT_MS = 8000; // study: was 4500
+  const USER_TURN_SPLIT_SILENCE_MS = 5000; // study: was 2200
+  const USER_SPEECH_STOP_FINALIZE_MS = 4000; // study: was 1600
   const SPEECH_STOP_FORWARD_GRACE_MS = 1400;
   const STALE_ASR_GUARD_MS = 1500;
   let staleAsrGuardText = "";
@@ -1826,7 +1838,7 @@ async function handleInterview(browserWs: WebSocket, ctx: InterviewContext) {
 
   async function connectOai(): Promise<WebSocket> {
     const ws = new WebSocket(OPENAI_WS_URL, {
-      headers: { "api-key": AZURE_API_KEY },
+      headers: OAI_HEADERS,
     });
 
     await new Promise<void>((resolve, reject) => {

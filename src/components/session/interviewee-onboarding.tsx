@@ -889,6 +889,22 @@ function MicCheck({ done, onDone, language, allowSkip = true }: { done: boolean;
     } catch (err) {
       abortRef.current = null;
       if (err instanceof DOMException && err.name === "AbortError") return;
+      // LOCAL PATCH (interview-dialect-study): Seed TTS needs Doubao credentials, which this
+      // OpenAI-only setup doesn't have. Fall back to the browser's built-in voice so the mic
+      // check can still play its greeting and move on to listening.
+      const synth = getSpeechSynthesisApi();
+      if (synth) {
+        setPhase("playing");
+        await new Promise<void>((resolve) => {
+          const utterance = new SpeechSynthesisUtterance(msg);
+          utterance.lang = (language ?? "en").toLowerCase().startsWith("zh") ? "zh-CN" : "en-US";
+          utterance.onend = () => resolve();
+          utterance.onerror = () => resolve();
+          synth.speak(utterance);
+        });
+        startListeningAfterPlayback();
+        return;
+      }
       setError("Unable to play Seed TTS. Please retry the microphone test.");
       setPhase("idle");
     }
