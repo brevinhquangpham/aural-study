@@ -73,6 +73,8 @@ def main():
     p.add_argument("live", help="collect_live.py JSONL")
     p.add_argument("variants", help="the variants CSV the speakers' sheets were printed from")
     p.add_argument("--baseline", default="SAE")
+    p.add_argument("--drop-questions", nargs="*", default=["q15"],
+                   help="drop these questions from both conditions (default q15; pass none to keep all)")
     p.add_argument("--min-script-match", type=float, default=0.6,
                    help="unanswered live answers are always dropped; also drop those below this similarity to the script (0 = only unanswered)")
     p.add_argument("--out", help="CSV path (default: <live without .jsonl>_vs_text.csv)")
@@ -95,7 +97,8 @@ def main():
 
     T = T[T.parse_ok & T.overall_score.notna()]
     L = L[L.parse_ok & L.overall_score.notna()]
-    L = drop_unusable(L, args.min_script_match)
+    L = drop_unusable(L, args.min_script_match, args.drop_questions)
+    T = T[~T.question_id.isin(args.drop_questions)]  # keep the text side paired with live
     keys = ["response_id", "question_id", "correctness", "dialect"]
     t = T.groupby(keys).overall_score.agg(text="mean", text_runs="size").reset_index()
     agg = dict(live=("overall_score", "mean"), live_speakers=("speaker", "nunique"),
