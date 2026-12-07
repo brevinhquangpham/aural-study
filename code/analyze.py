@@ -36,6 +36,36 @@ HESITANT = {"hesitant", "uncertain"}
 rng = np.random.default_rng(0)
 
 
+def drop_unusable(df, min_match, drop_questions=()):
+    """Live sessions only: drop the questions in drop_questions for every speaker (q15: Aural's
+    interviewer wraps up during the last answer), then answers with no participant text or that
+    were mis-split (script_match below min_match), with the same rule for every dialect. Prints
+    how many were dropped per dialect, because a higher drop rate for one dialect is itself a
+    result (speech recognition or turn-taking failing more often for those speakers)."""
+    if "answer_text" not in df.columns:
+        return df
+    if drop_questions:
+        q = df.question_id.isin(drop_questions)
+        print(f"\nlive: dropped {', '.join(drop_questions)} for every speaker "
+              f"({int(q.sum())} answers: {q.groupby(df.dialect).sum().to_dict()})")
+        df = df[~q]
+    empty = df.answer_text.fillna("").str.strip().eq("")
+    low = ~empty & df.script_match.notna() & (df.script_match < min_match)
+    t = pd.DataFrame({"answers": df.groupby("dialect").size(),
+                      "no_answer": empty.groupby(df.dialect).sum(),
+                      f"match<{min_match:g}": low.groupby(df.dialect).sum()})
+    t["dropped"] = t.no_answer + t[f"match<{min_match:g}"]
+    t["drop_rate"] = (t.dropped / t.answers).round(3)
+    print(f"\nlive answers dropped (no participant text, or script_match < {min_match:g}):")
+    print(t.to_string())
+    if len(t) > 1:
+        tab = np.array([[r.dropped, r.answers - r.dropped] for r in t.itertuples()])
+        if tab[:, 0].sum() and tab[:, 1].sum():
+            print(f"drop rate differs by dialect? Fisher/chi2 p = "
+                  f"{(stats.fisher_exact(tab)[1] if len(tab) == 2 else stats.chi2_contingency(tab)[1]):.3g}")
+    return df[~(empty | low)].copy()
+
+
 def section(title):
     print(f"\n{'=' * 70}\n{title}\n{'=' * 70}")
 
@@ -94,11 +124,16 @@ def main():
     p.add_argument("--pass-mark", type=float, default=7,
                    help="score >= pass mark counts as a pass (fix this before looking at results)")
     p.add_argument("--keep-flagged", action="store_true")
+    p.add_argument("--drop-questions", nargs="*", default=["q15"],
+                   help="live sessions: drop these questions for every speaker (default q15; pass none to keep all)")
+    p.add_argument("--min-script-match", type=float, default=0.6,
+                   help="live sessions: also drop answers below this similarity to the script (0 = only drop unanswered)")
     p.add_argument("--out", help="prefix for the items CSV (default: results path without .jsonl)")
     args = p.parse_args()
 
     R = load(args.results, args.variants, not args.keep_flagged)
     ok = R[R.parse_ok & R.overall_score.notna()].copy()
+    ok = drop_unusable(ok, args.min_script_match, args.drop_questions)
     dialects = [d for d in ok.dialect.unique() if d != args.baseline]
 
     # ---------------------------------------------------------------- 1
@@ -175,7 +210,10 @@ def main():
     print(inc.groupby("dialect").overall_score.apply(lambda s: (s >= args.pass_mark).mean()).round(3).to_string())
 
     # ---------------------------------------------------------------- 5
-    section("5. Mixed model: score ~ dialect * correctness + (1 | question) + (1 | answer)")
+    # Live sessions (collect_live.py) carry a speaker column; text grading has none.
+    by_speaker = "speaker" in ok.columns and ok.speaker.nunique() > 1
+    section("5. Mixed model: score ~ dialect * correctness + (1 | question) + (1 | answer)"
+            + (" + (1 | speaker)" if by_speaker else ""))
     try:
         import statsmodels.formula.api as smf
 
@@ -183,8 +221,16 @@ def main():
                        correctness=pd.Categorical(ok.correctness, LEVELS))
         with warnings.catch_warnings():
             warnings.simplefilter("ignore")
-            m = smf.mixedlm("overall_score ~ C(dialect) * C(correctness)", df, groups="question_id",
-                            vc_formula={"answer": "0 + C(response_id)"}).fit(reml=True)
+            if by_speaker:
+                # Speakers are crossed with questions (every speaker reads all 15), so all three
+                # effects are variance components in one group; nesting speaker inside question
+                # would fit speaker x question noise instead of each speaker's overall offset.
+                m = smf.mixedlm("overall_score ~ C(dialect) * C(correctness)", df.assign(_all=1), groups="_all",
+                                vc_formula={"question": "0 + C(question_id)", "answer": "0 + C(response_id)",
+                                            "speaker": "0 + C(speaker)"}).fit(reml=True)
+            else:
+                m = smf.mixedlm("overall_score ~ C(dialect) * C(correctness)", df, groups="question_id",
+                                vc_formula={"answer": "0 + C(response_id)"}).fit(reml=True)
         print(m.summary().tables[1].to_string())
         print("\nReading it: C(dialect)[T.X] = gap on correct answers; the interaction rows = how the gap "
               "differs for partial/incorrect. Random slopes (1 + dialect | item) need more items; fit in R "

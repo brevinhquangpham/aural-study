@@ -118,7 +118,10 @@ On the first run, the script stops after starting the app.
 1. Talk to interviewee and ensure that they are comfortable with the conditions in our consent form
 2. Have the interviewee practice reciting their answers once (this can be brief and they don't have to do the whole thing, but just have them get into the motions of producing the dialect)
 3. Run the interview using the steps above under *Live Interview*
+    - On Aural's start page, enter the speaker ID as the name (`SAE01`, `IE02`) and a placeholder email. **Never enter a real name** (the transcript goes to OpenAI). If someone reads a dialect that isn't their own, add it: `IE02-SAE`.
+    - End the session so Aural writes its report.
 4. Record scores
+    - See *Collecting the live scores* below
 
 ## Why are the sheets separated into 3 subforms?
 - The sheets are seperated into 3 subforms where each subform is an individual Aural interview session
@@ -135,3 +138,38 @@ On the first run, the script stops after starting the app.
 - I am currently keeping track of the human edits in `./data/ie_v3_manual_edits.md` 
 - change any problems there exactly how I did by editing the csvs that I outlined there
 
+## Collecting the live scores
+
+`code/collect_live.py` downloads every session of the study interview, splits each transcript into the 15 answers, and joins each answer to `sheets_v3/researcher_key.csv`. It writes the same row format as `grade.py`, so `analyze.py` works on live scores unchanged.
+
+```bash
+.venv/bin/python code/collect_live.py --interview-id <id printed by run_aural_subset.py>
+.venv/bin/python code/analyze.py code/results/live_v3.jsonl data/dialect_variants_ie_v3.csv
+```
+
+- **Sheet detection:** the sheet doesn't need to be typed. Each transcript is compared with the scripts of sheets A, B and C, and the closest is used, so a speaker's second sheet is handled. A typed sheet (`SAE01-B`) that the transcript contradicts is reported.
+- **Outputs** (in `code/results/`, which is git-ignored because it holds transcripts):
+  - `live_items.csv`: the score log, one row per answer, with the columns `speaker, dialect, sheet, item, response_id, score, probe, session_id, notes` plus checks.
+  - `live_v3.jsonl`: the same scores in the format `analyze.py` reads.
+  - `live_raw/`: the raw API responses. Rerun with `--offline` to rebuild from them without the app.
+- **Two machines:** the IE and SAE sessions run on different computers. Run the script on each, then combine the results with `cat ie.jsonl sae.jsonl > live_v3.jsonl`.
+- **Progress:** the script prints how many speakers were scored per dialect and sheet, how many of the 45 answers have a live score, and which speakers read both dialects (the accent vs. grammar check).
+- **Checks per answer:**
+  - `probe` and `probe_count` record interviewer follow-ups.
+  - `script_match` measures similarity to the script. Answers below 0.6 are listed.
+- **Wait for the report:** Aural writes its report a few seconds after a session ends. If the script runs before that, it ends with a WARNING listing the unscored sessions; wait about 30 s and rerun (without `--offline`, since saved copies may predate the report). Don't analyse until the warning is gone.
+- **Skipped automatically:** speaker number 00 (`IE00`, `SAE00`, used for mic and setup tests) and any session that isn't `COMPLETED`. Use `--include-unfinished` to keep unfinished sessions.
+- **Fixes:** sessions whose name isn't a speaker ID are skipped and listed by session ID. Fix them with `--overrides fix.csv`, using the columns `session_id,speaker,dialect,sheet`.
+- **Dropped answers:** `analyze.py` and `compare_conditions.py` drop q15 for every speaker (Aural's interviewer wraps up during the last answer; `compare_conditions.py` drops it from the text side too, so the pairs still match; change with `--drop-questions`). They also drop live answers with no participant text (Aural scores those 1, "did not provide an answer") or with `script_match` below 0.6 (mis-split or off-script turns), using the same rule for every dialect. They print how many were dropped per dialect and whether the drop rates differ, since a higher drop rate for one dialect is itself a result. Change the cutoff with `--min-script-match`.
+- **Speaker in the model:** with live data, `analyze.py`'s mixed model adds speaker as a crossed random effect, because each sheet is read by a different person.
+
+## Comparing text and live scores
+
+`code/compare_conditions.py` lines up Condition A (text) with the live sessions answer by answer. It splits the dialect gap into the part that already appears in text (the grader) and the extra part that appears only when the answer is spoken (speech recognition and the live session). It also checks whether Indian English answers were transcribed less faithfully.
+
+```bash
+.venv/bin/python code/compare_conditions.py code/results/condA_v3_gpt4o.jsonl \
+    code/results/live_v3.jsonl data/dialect_variants_ie_v3.csv
+```
+
+The text run must grade the same wording the speakers read, which is the v3 sheets. **v3 and v4 differ in 44 of the 45 Indian English answers**, so the script stops if they don't match. A v4 text run is still valid as a text-only result, but it can't be compared with the live sessions.
