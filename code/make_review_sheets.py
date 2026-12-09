@@ -1,25 +1,13 @@
-"""Make a review PDF that shows exactly what Multi-VALUE changed in each Indian English answer.
-
-    python code/make_review_sheets.py data/dialect_variants_ie_v4.csv
-    python code/make_review_sheets.py data/dialect_variants_ie_v3.csv
-
-Writes review/<variants name>.pdf (and the .tex next to it).
-
-Why: when reading the IE text on its own, it is hard to tell a dialect feature from a
-technical mistake. The SAE source settles it:
-  - Text that is the same as the SAE source is the original answer. Any technical
-    error in it is intentional (partial and incorrect answers are wrong on purpose).
-  - Only the marked words are Multi-VALUE edits, so those are the only words to judge:
-    is each one natural Indian English, and does it leave the technical meaning alone?
-
-Each answer shows one line with the edits in place: removed SAE words in red strikethrough,
-added IE words in green bold, everything else unchanged. Below it: the rules that fired, the
-automatic check flags, and boxes to tick. Transfer the decisions into the variants CSV
-(reviewer, meaning_preserved, natural, revised_text).
-
-For reviewers only. Correctness labels are shown here, but must never appear on the
-speakers' script sheets.
-"""
+# Authors: Mithuna Murugesh, Hemnaath Balasubramani, Brevinh Pham
+# What it does: Makes a review PDF that marks exactly what Multi-VALUE changed in each IE answer against the SAE original, for the human review.
+# Output: review/<variants name>.pdf (and .tex).
+# Pipeline: Stage 1 (make the answers): SAE answers -> Indian English variants -> review. Used for the human review of v3/v4.
+#
+# review pdf for the IE variants: SAE source with multi-value edits marked inline
+# (red strikethrough = removed, green = added) so reviewers only judge the edits
+#   python code/make_review_sheets.py data/dialect_variants_ie_v4.csv
+# -> review/<name>.pdf
+# has correctness labels so DON'T give these to speakers
 import argparse
 import csv
 import difflib
@@ -35,7 +23,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parent
 sys.path.insert(0, str(HERE))
-from make_script_sheets import tex  # noqa: E402  (same LaTeX escaping)
+from latex import tex  # noqa: E402
 
 TOKEN = re.compile(r"\w+(?:['’]\w+)*|[^\w\s]")
 NO_SPACE_BEFORE = set(".,;:!?)]}%'’-/")
@@ -64,7 +52,6 @@ PREAMBLE = r"""\documentclass[10.5pt,letterpaper]{article}
 
 
 def join(tokens):
-    """Rebuild text from tokens with normal spacing; yields (text_with_leading_space)."""
     out, prev = [], None
     for t in tokens:
         space = "" if prev is None or t[0] in NO_SPACE_BEFORE or (prev and prev[-1] in NO_SPACE_AFTER) else " "
@@ -74,7 +61,6 @@ def join(tokens):
 
 
 def inline_diff(src, var):
-    """LaTeX for the variant with deletions and insertions marked against the source."""
     a, b = TOKEN.findall(src), TOKEN.findall(var)
     sm = difflib.SequenceMatcher(a=a, b=b, autojunk=False)
     pieces, n_edits = [], 0
@@ -84,13 +70,13 @@ def inline_diff(src, var):
             continue
         n_edits += 1
         if i2 > i1:
-            # one \del per word, so a long deletion can still break across lines
+            # one \del per word so it can line break
             pieces.append(" ".join(r"\del{" + tex(w) + "}" for w in "".join(join(a[i1:i2])).split()))
         if j2 > j1:
             pieces.append(r"\ins{" + tex("".join(join(b[j1:j2])).strip()) + "}")
     text = " ".join(p for p in pieces if p)
-    text = re.sub(r" (?=[.,;:!?)])", "", text)  # no space before punctuation
-    text = re.sub(r" ?(?<!\\)([-/]) ?", r"\1", text)  # hyphens and slashes stay attached
+    text = re.sub(r" (?=[.,;:!?)])", "", text)
+    text = re.sub(r" ?(?<!\\)([-/]) ?", r"\1", text)
     return text, n_edits
 
 
@@ -121,7 +107,7 @@ def main():
         if r.get("failed_checks"):
             flags.append("failed checks: " + r["failed_checks"].replace(";", ", "))
         if r.get("changed") == "False":
-            flags.append("NO CHANGE: same as SAE, write an IE version by hand")
+            flags.append("NO CHANGE (write IE version by hand)")
         if r.get("revised_text", "").strip():
             flags.append("already has a revised_text")
         flag_txt = (r"\par{\small\color{del}\bfseries " + tex("; ".join(flags)) + "}") if flags else ""

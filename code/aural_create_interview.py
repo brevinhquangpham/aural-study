@@ -1,13 +1,11 @@
-"""Create the study interview in a running Aural instance from data/questions.csv.
-
-Usage (from the repo root):
-    AURAL_API_KEY=dlv_... python code/aural_create_interview.py [--ids q01 q05] [--dry-run]
-
-Settings: English, chat only, LIGHT follow-ups (0 follow-ups in Aural's prompt),
-follow-up probing on short answers off, open-ended questions in the order chosen.
-code/run_aural_subset.py uses this module to start Aural and create the interview
-in one step.
-"""
+# Authors: Mithuna Murugesh, Hemnaath Balasubramani, Brevinh Pham
+# What it does: Creates the 15-question study interview in a running Aural through its REST API (English, open-ended questions in order, light follow-ups). Called by run_aural_subset.py.
+# Output: An interview in Aural; prints its id.
+# Pipeline: Stage 4 (Condition B, live sessions): run Aural -> record/import sessions -> export -> analyse.
+#
+# creates the study interview in aural from data/questions.csv
+# AURAL_API_KEY=dlv_... python code/aural_create_interview.py --ids q01 q05
+# chat only, LIGHT follow ups, follow ups off
 import argparse
 import csv
 import json
@@ -57,12 +55,12 @@ def select_questions(args):
         by_id = {r["question_id"]: r for r in rows}
         missing = [q for q in args.ids if q not in by_id]
         if missing:
-            sys.exit(f"Unknown or filtered-out question IDs: {', '.join(missing)}")
+            sys.exit(f"bad question ids: {missing}")
         rows = [by_id[q] for q in args.ids]
     if args.first:
         rows = rows[: args.first]
     if not rows:
-        sys.exit("No questions left after filtering.")
+        sys.exit("no questions left")
     return rows
 
 
@@ -86,7 +84,6 @@ def build_payload(rows, title):
 
 
 def create_interview(base_url, key, rows, title, publish=True):
-    """Create (and publish) the interview. Returns (interview_id, share_url or None)."""
     interview, questions = build_payload(rows, title)
     iv = call(base_url, key, "POST", "/api/v1/interviews", interview)["data"]
     call(base_url, key, "POST", f"/api/v1/interviews/{iv['id']}/questions", questions)
@@ -115,7 +112,7 @@ def main():
 
     key = os.environ.get("AURAL_API_KEY")
     if not key or not key.startswith("dlv_"):
-        sys.exit("Set AURAL_API_KEY to a key from Settings > API Keys (starts with dlv_).")
+        sys.exit("need AURAL_API_KEY (Settings > API Keys)")
 
     iv_id, url = create_interview(args.base_url, key, rows, args.title, not args.no_publish)
     print(f"Created interview {iv_id}")

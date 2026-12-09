@@ -1,0 +1,38 @@
+' Simplified view of how Aural grades an interview.
+' Full version with file references: aural_grading_flow.puml
+' Render: plantuml -tsvg aural_grading_simple.puml
+
+@startuml aural_grading_simple
+title How Aural grades an interview
+skinparam shadowing false
+skinparam defaultFontName "Helvetica"
+skinparam noteBackgroundColor #FFFBE6
+skinparam noteBorderColor #C9A227
+
+actor Candidate
+participant "Aural app" as App
+participant "Interviewer AI" as IAI
+database "Database" as DB
+participant "Grader AI\n(gpt-4o)" as GAI
+actor Researcher
+
+== During the interview ==
+loop each question
+  App -> Candidate : ask question
+  Candidate -> App : typed answer
+  App -> DB : save answer
+  App -> IAI : conversation so far
+  IAI --> App : next question
+end
+note right of IAI : Asks questions only.\nDoes not score.
+
+== After the interview ==
+Researcher -> App : "Generate report"
+App -> DB : load full transcript
+App -> GAI : one prompt: transcript + questions\n+ "score each answer 1-10"\n+ "judge tone (fillers like 'um', 'like')"
+GAI --> App : JSON report:\nscore per question, tone, summary
+App -> DB : save report
+
+App -> App : overall score =\naverage of question scores
+App --> Researcher : score /10 + report
+@enduml

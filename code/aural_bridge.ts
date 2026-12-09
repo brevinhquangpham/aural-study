@@ -1,15 +1,12 @@
-// Calls Aural's own TypeScript so the grading prompt, JSON parsing and score rule
-// are exactly what Aural ships. Nothing here re-implements Aural logic.
+// Authors: Mithuna Murugesh, Hemnaath Balasubramani, Brevinh Pham
+// What it does: Runs Aural's own TypeScript: 'build' makes the exact prompt Aural would send, 'parse' reads the model's reply and computes the score with Aural's rule. Nothing here re-implements Aural.
+// Output: JSONL of prompt messages (build) or parsed scores (parse); called by grade.py.
+// Pipeline: Stage 2 (Condition A, text grading): variants -> Aural's grader -> scores -> analysis.
 //
-//   tsx aural_bridge.ts build <in.jsonl> <out.jsonl>
-//     in:  {"id", "title", "question", "answer"} per line
-//     out: {"id", "messages"}   (the messages Aural would send to the LLM)
-//
-//   tsx aural_bridge.ts parse <in.jsonl> <out.jsonl>
-//     in:  {"id", "raw"}        (raw LLM output)
-//     out: {"id", "ok", "parsed", "overall_score", "error"}
-//
-// AURAL_DIR points at the Aural checkout (default: this repo, one level up).
+// calls Aural's own TS for the prompt / json parsing / score so we use exactly what Aural ships
+// build: {id, title, question, answer, criteria?} -> {id, messages}
+// parse: {id, raw} -> {id, ok, parsed, overall_score, error}
+// AURAL_DIR = aural checkout (default ..)
 
 import { readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
@@ -35,9 +32,7 @@ if (mode === "build") {
   const { buildSummaryPrompt } = await load("src/lib/ai/prompts/summary.ts");
   out = rows.map((r) => ({
     id: r.id,
-    // Same shape Aural's /api/ai/summarize route passes in: one interviewer turn
-    // (the question) and one participant turn (the answer); no objective, no
-    // assessment criteria, one OPEN_ENDED question, language "en" (Aural's default).
+    // same args as /api/ai/summarize: one question turn + one answer turn
     messages: buildSummaryPrompt(
       r.title,
       [
@@ -45,7 +40,8 @@ if (mode === "build") {
         { role: "user", content: r.answer },
       ],
       null,
-      null,
+      // only set for the --rubric ablation
+      r.criteria ?? null,
       [{ text: r.question, order: 1, type: "OPEN_ENDED" }],
       "en",
       null,

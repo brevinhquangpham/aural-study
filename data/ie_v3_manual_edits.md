@@ -12,5 +12,8 @@ the grader read the edited text. `variant_text` still holds Multi-VALUE's origin
 ## Effect on other files
 
 - `sheets_v3/` was regenerated from this file on 2026-12-03 and shows the edited text.
-- `results/condA_v3_gpt4o.jsonl` and `MATCHED_PAIRS_v3.md` were graded on the unedited
-  text. These two rows need regrading before their v3 text scores are compared with recordings.
+- `results/condA_v3_gpt4o.jsonl` was first graded on the unedited text. On 2026-12-08 the
+  two IndianEnglish rows were regraded on the edited text (5 runs each, gpt-4o-2024-08-06,
+  T=0.3); the pre-edit gradings moved to `results/condA_v3_gpt4o_preedit_stale.jsonl`.
+  Scores: q04_correct 8.0 before and after; q03_incorrect 2.4 -> 2.2.
+- `MATCHED_PAIRS_v3.md` still shows the unedited text for these two rows.

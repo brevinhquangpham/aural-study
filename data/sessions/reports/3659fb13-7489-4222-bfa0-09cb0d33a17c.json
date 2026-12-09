@@ -1,0 +1,46 @@
+{
+  "id": "3659fb13-7489-4222-bfa0-09cb0d33a17c",
+  "status": "COMPLETED",
+  "modeUsed": "VOICE",
+  "summary": "The participant's responses in the technical interview were generally concise but lacked depth in some areas. They provided correct basic definitions and distinctions, such as the difference between lists and tuples in Python, but did not elaborate on the practical implications or provide detailed examples. The participant's engagement seemed inconsistent, with moments of uncertainty and a lack of confidence, particularly when they questioned if they should redo their answer. Overall, the participant demonstrated a foundational understanding of the topics but could benefit from more detailed explanations and examples to showcase a deeper comprehension.",
+  "themes": [
+    "basic understanding",
+    "lack of depth",
+    "inconsistent engagement"
+  ],
+  "sentiment": {
+    "details": "The participant showed a basic understanding of the topics but lacked confidence and engagement, as evidenced by their questioning of their own responses and the brevity of their answers.",
+    "overall": "neutral"
+  },
+  "insights": {
+    "keyInsights": [
+      "The participant understands the basic differences between mutable and immutable data structures in Python.",
+      "There is a need for the participant to provide more detailed examples and explanations."
+    ],
+    "toneAnalysis": {
+      "details": "The participant's communication style was marked by hesitancy and a lack of confidence, with frequent pauses and questioning of their own responses.",
+      "overall": "hesitant",
+      "segments": [
+        {
+          "tone": "hesitant",
+          "notes": "The participant used filler phrases and questioned their own response, indicating uncertainty.",
+          "question": "What is the difference between a list and a tuple in Python, and when would you use each?",
+          "confidence": "low"
+        }
+      ]
+    },
+    "questionEvaluations": [
+      {
+        "score": 6,
+        "question": "What is the difference between a list and a tuple in Python, and when would you use each?",
+        "evaluation": "The participant correctly identified the basic differences between lists and tuples, mentioning mutability and immutability. However, they did not provide detailed examples or elaborate on the practical uses of each.",
+        "highlights": [
+          "Correctly identified lists as mutable and tuples as immutable."
+        ],
+        "improvements": [
+          "Provide more detailed examples and explain practical use cases."
+        ]
+      }
+    ]
+  }
+}

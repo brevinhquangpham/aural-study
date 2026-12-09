@@ -83,7 +83,14 @@ export async function POST(req: Request) {
     const provider = getProvider(REPORT_MODEL);
     const textMessages = msgs
       .filter((m) => m.contentType === "TEXT")
-      .map((m) => ({ role: m.role, content: m.content }));
+      // STUDY PATCH: messages are stored as "USER"/"ASSISTANT", but
+      // buildSummaryPrompt labels a turn "Participant" only for role "user", so
+      // every turn was labelled "Interviewer". Map roles the way
+      // app/api/voice/save/route.ts already does. See docs/study-patches.md.
+      .map((m) => ({
+        role: m.role === "USER" ? "user" : "assistant",
+        content: m.content,
+      }));
     const drawingsInput =
       whiteboardDrawings.length > 0 ? whiteboardDrawings : null;
     const codeInput = codeSnippetsInput.length > 0 ? codeSnippetsInput : null;

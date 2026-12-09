@@ -1,0 +1,272 @@
+{
+  "id": "1f5df0d0-1729-4a7f-8566-b366477615d6",
+  "status": "COMPLETED",
+  "modeUsed": "VOICE",
+  "summary": "The participant demonstrated a basic understanding of some technical concepts but struggled with accuracy and depth in several responses. They occasionally provided incorrect information, such as the explanation of lists and tuples and merge sort. The participant showed some understanding of concurrency issues and database concepts but lacked precision in their explanations. Overall, the participant's performance was inconsistent, with some answers lacking detail and others containing inaccuracies.",
+  "themes": [
+    "inaccurate technical knowledge",
+    "basic understanding of concurrency",
+    "inconsistent depth of responses"
+  ],
+  "sentiment": {
+    "details": "The participant seemed engaged but lacked confidence in certain areas, leading to a neutral sentiment overall.",
+    "overall": "neutral"
+  },
+  "insights": {
+    "keyInsights": [
+      "The participant has a basic understanding of concurrency issues but needs to improve accuracy in technical explanations.",
+      "There is a need for the participant to review fundamental data structures and algorithms."
+    ],
+    "toneAnalysis": {
+      "details": "The participant's communication style was generally direct but lacked confidence, especially when discussing more complex topics.",
+      "overall": "neutral",
+      "segments": [
+        {
+          "tone": "uncertain",
+          "notes": "Response contained inaccuracies and lacked confidence.",
+          "question": "What is the difference between a list and a tuple in Python, and when would you use each?",
+          "confidence": "low"
+        },
+        {
+          "tone": "neutral",
+          "notes": "Explanation was somewhat accurate but lacked depth.",
+          "question": "Explain the difference between a shallow copy and a deep copy in Python. Give an example of when this matters.",
+          "confidence": "medium"
+        },
+        {
+          "tone": "neutral",
+          "notes": "Participant showed some understanding but was not very detailed.",
+          "question": "How does Python's Global Interpreter Lock (GIL) affect multithreaded programs, and when would multiprocessing be preferable?",
+          "confidence": "medium"
+        },
+        {
+          "tone": "confident",
+          "notes": "Clear and accurate response with practical examples.",
+          "question": "What is the difference between a stack and a queue? Give a practical example of each.",
+          "confidence": "high"
+        },
+        {
+          "tone": "neutral",
+          "notes": "Basic understanding but lacked detail on hash collisions.",
+          "question": "How does a hash table work, and what happens when two keys produce the same hash index?",
+          "confidence": "medium"
+        },
+        {
+          "tone": "uncertain",
+          "notes": "Response was incorrect and lacked understanding of tree balancing.",
+          "question": "Explain how a self-balancing binary search tree maintains efficient operations and why balancing is necessary.",
+          "confidence": "low"
+        },
+        {
+          "tone": "neutral",
+          "notes": "Basic understanding but could have been more detailed.",
+          "question": "What is the difference between linear search and binary search? When can binary search be used?",
+          "confidence": "medium"
+        },
+        {
+          "tone": "uncertain",
+          "notes": "Incorrect explanation of merge sort and its complexities.",
+          "question": "Explain how merge sort works and describe its time and space complexity.",
+          "confidence": "low"
+        },
+        {
+          "tone": "neutral",
+          "notes": "Basic understanding but lacked depth in explanation.",
+          "question": "Explain how Dijkstra's algorithm finds shortest paths and why negative edge weights are problematic.",
+          "confidence": "medium"
+        },
+        {
+          "tone": "neutral",
+          "notes": "No response provided.",
+          "question": "What is the difference between a process and a thread?",
+          "confidence": "medium"
+        },
+        {
+          "tone": "neutral",
+          "notes": "Basic understanding of race conditions and mutexes.",
+          "question": "What is a race condition, and how can a mutex prevent it?",
+          "confidence": "medium"
+        },
+        {
+          "tone": "neutral",
+          "notes": "Partial understanding of deadlock conditions.",
+          "question": "What are the four necessary conditions for deadlock, and how can an operating system prevent deadlocks?",
+          "confidence": "medium"
+        },
+        {
+          "tone": "confident",
+          "notes": "Accurate and clear explanation.",
+          "question": "What is the difference between a primary key and a foreign key in a relational database?",
+          "confidence": "high"
+        },
+        {
+          "tone": "neutral",
+          "notes": "Some inaccuracies in understanding the impact of indexes.",
+          "question": "What is a database index, and how does it affect query performance and write operations?",
+          "confidence": "medium"
+        },
+        {
+          "tone": "uncertain",
+          "notes": "Incorrect explanation of ACID properties.",
+          "question": "Explain the ACID properties of database transactions and why isolation levels matter when multiple transactions execute concurrently.",
+          "confidence": "low"
+        }
+      ]
+    },
+    "questionEvaluations": [
+      {
+        "score": 3,
+        "question": "What is the difference between a list and a tuple in Python, and when would you use each?",
+        "evaluation": "The participant provided incorrect information about lists and tuples, indicating a misunderstanding of these fundamental data structures.",
+        "highlights": [],
+        "improvements": [
+          "Review the differences between lists and tuples, focusing on mutability and use cases."
+        ]
+      },
+      {
+        "score": 5,
+        "question": "Explain the difference between a shallow copy and a deep copy in Python. Give an example of when this matters.",
+        "evaluation": "The participant showed some understanding of shallow and deep copies but lacked depth and clarity in the explanation.",
+        "highlights": [
+          "Mentioned the effect of changes on shallow copies."
+        ],
+        "improvements": [
+          "Provide a more detailed explanation with examples."
+        ]
+      },
+      {
+        "score": 6,
+        "question": "How does Python's Global Interpreter Lock (GIL) affect multithreaded programs, and when would multiprocessing be preferable?",
+        "evaluation": "The participant demonstrated a basic understanding of the GIL and multiprocessing but could have provided more detail.",
+        "highlights": [
+          "Recognized the performance impact of the GIL."
+        ],
+        "improvements": [
+          "Discuss specific scenarios where multiprocessing is advantageous."
+        ]
+      },
+      {
+        "score": 8,
+        "question": "What is the difference between a stack and a queue? Give a practical example of each.",
+        "evaluation": "The participant accurately described stacks and queues and provided clear examples.",
+        "highlights": [
+          "Provided practical examples for both data structures."
+        ],
+        "improvements": [
+          "Expand on additional use cases for stacks and queues."
+        ]
+      },
+      {
+        "score": 5,
+        "question": "How does a hash table work, and what happens when two keys produce the same hash index?",
+        "evaluation": "The participant gave a basic explanation of hash tables but did not address hash collisions.",
+        "highlights": [
+          "Explained the purpose of hash functions."
+        ],
+        "improvements": [
+          "Discuss collision resolution strategies like chaining or open addressing."
+        ]
+      },
+      {
+        "score": 2,
+        "question": "Explain how a self-balancing binary search tree maintains efficient operations and why balancing is necessary.",
+        "evaluation": "The response was incorrect, showing a misunderstanding of self-balancing binary search trees.",
+        "highlights": [],
+        "improvements": [
+          "Learn about tree rotations and balancing techniques like AVL or Red-Black trees."
+        ]
+      },
+      {
+        "score": 6,
+        "question": "What is the difference between linear search and binary search? When can binary search be used?",
+        "evaluation": "The participant understood the basic differences but could have elaborated on the conditions for using binary search.",
+        "highlights": [
+          "Recognized the efficiency of binary search for large collections."
+        ],
+        "improvements": [
+          "Explain the requirement for a sorted array in binary search."
+        ]
+      },
+      {
+        "score": 2,
+        "question": "Explain how merge sort works and describe its time and space complexity.",
+        "evaluation": "The participant's explanation of merge sort was incorrect, indicating a misunderstanding of the algorithm.",
+        "highlights": [],
+        "improvements": [
+          "Study the divide-and-conquer approach of merge sort and its complexities."
+        ]
+      },
+      {
+        "score": 5,
+        "question": "Explain how Dijkstra's algorithm finds shortest paths and why negative edge weights are problematic.",
+        "evaluation": "The participant provided a basic explanation but lacked depth and missed some key details.",
+        "highlights": [
+          "Mentioned edge relaxation."
+        ],
+        "improvements": [
+          "Discuss the algorithm's limitations with negative weights in more detail."
+        ]
+      },
+      {
+        "score": 1,
+        "question": "What is the difference between a process and a thread?",
+        "evaluation": "No response was provided.",
+        "highlights": [],
+        "improvements": [
+          "Understand the differences in resource allocation and execution between processes and threads."
+        ]
+      },
+      {
+        "score": 6,
+        "question": "What is a race condition, and how can a mutex prevent it?",
+        "evaluation": "The participant showed a basic understanding of race conditions and mutexes but could have been more detailed.",
+        "highlights": [
+          "Recognized the role of mutexes in preventing race conditions."
+        ],
+        "improvements": [
+          "Provide examples of race conditions and mutex usage."
+        ]
+      },
+      {
+        "score": 5,
+        "question": "What are the four necessary conditions for deadlock, and how can an operating system prevent deadlocks?",
+        "evaluation": "The participant mentioned some conditions but did not provide a complete answer.",
+        "highlights": [
+          "Identified mutual exclusion and circular wait."
+        ],
+        "improvements": [
+          "Learn about all four conditions and prevention strategies."
+        ]
+      },
+      {
+        "score": 8,
+        "question": "What is the difference between a primary key and a foreign key in a relational database?",
+        "evaluation": "The participant gave a clear and accurate explanation of primary and foreign keys.",
+        "highlights": [
+          "Explained referential integrity."
+        ],
+        "improvements": [
+          "Discuss more complex relationships involving keys."
+        ]
+      },
+      {
+        "score": 4,
+        "question": "What is a database index, and how does it affect query performance and write operations?",
+        "evaluation": "The participant showed some understanding but provided inaccurate information about the impact of indexes.",
+        "highlights": [],
+        "improvements": [
+          "Clarify the trade-offs between read and write performance with indexes."
+        ]
+      },
+      {
+        "score": 2,
+        "question": "Explain the ACID properties of database transactions and why isolation levels matter when multiple transactions execute concurrently.",
+        "evaluation": "The response was incorrect, showing a misunderstanding of ACID properties and isolation levels.",
+        "highlights": [],
+        "improvements": [
+          "Review the ACID properties and the importance of isolation levels in transaction management."
+        ]
+      }
+    ]
+  }
+}

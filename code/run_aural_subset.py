@@ -1,27 +1,13 @@
-"""Start Aural locally and create a chat interview with a subset of the study questions.
-
-Steps, each skipped if already done:
-  1. start local Supabase (Docker)            npx supabase@2.122.1 start
-  2. write .env.local from `supabase status`  + OPENAI_API_KEY from code/.env
-  3. start the web app                        npm run dev  (http://localhost:3000)
-  4. create + publish the interview           via Aural's REST API (needs AURAL_API_KEY)
-  5. print the share link, then keep the app running until Ctrl-C
-
-Examples (from the repo root):
-    python code/run_aural_subset.py --ids q01 q05 q08 q11 q15
-    python code/run_aural_subset.py --topics Python Databases --title "Pilot"
-    python code/run_aural_subset.py --difficulty easy --first 3
-    python code/run_aural_subset.py --ids q01 q02 --dry-run   # show the interview, start nothing
-
-AURAL_API_KEY (starts with dlv_) comes from the environment or code/.env. It only
-exists once you have registered at http://localhost:3000/register and created a
-key under Settings > API Keys; on the first run the script starts the app and
-stops there with that instruction.
-
-Follow-ups: the interview uses LIGHT depth (0 follow-ups), but Aural enforces it
-only through the interviewer prompt. Click "Next question" after each answer to
-guarantee the flow, and log any probes the interviewer still asks.
-"""
+# Authors: Mithuna Murugesh, Hemnaath Balasubramani, Brevinh Pham
+# What it does: Starts Aural locally in one command: Supabase in Docker, writes .env.local, starts the web app, creates and publishes the study interview, then keeps the app running.
+# Output: A running Aural at http://localhost:3000 and the interview share link (printed).
+# Pipeline: Stage 4 (Condition B, live sessions): run Aural -> record/import sessions -> export -> analyse. First step of the live sessions.
+#
+# starts supabase + aural locally and makes an interview with some of the questions
+#   python code/run_aural_subset.py --ids q01 q05 q08 q11 q15
+#   python code/run_aural_subset.py --difficulty easy --first 3
+# needs AURAL_API_KEY in code/.env (register at localhost:3000, Settings > API Keys)
+# LIGHT follow ups is only enforced by the prompt, so hit "Next question" after each answer
 import argparse
 import json
 import os
@@ -39,8 +25,7 @@ HERE = Path(__file__).resolve().parent
 REPO = HERE.parent
 ENV_LOCAL = REPO / ".env.local"
 
-# Supabase CLI 3.x (Nov 2026) rejects Aural's supabase/config.toml ("inbucket ... is no
-# longer supported"). Pin the last 2.x release instead of editing Aural's config.
+# supabase cli 3.x breaks on aural's config.toml
 SUPABASE_CLI = "supabase@2.122.1"
 
 
@@ -76,15 +61,14 @@ def read_env_text(text):
 
 def ensure_supabase():
     if not shutil.which("docker"):
-        sys.exit("Docker is not installed or not on PATH; local Supabase needs it.")
+        sys.exit("need docker")
     env = supabase_env()
     if not env or "API_URL" not in env:
         if run(["npx", "--yes", SUPABASE_CLI, "start"]).returncode != 0:
-            sys.exit("`supabase start` failed; see its output above. "
-                     "(If it mentions Docker: is the daemon running and are you in the docker group?)")
+            sys.exit("supabase start failed")
         env = supabase_env()
     if not env or "API_URL" not in env:
-        sys.exit("Could not read `supabase status -o env`.")
+        sys.exit("couldn't read supabase status")
     return env
 
 
@@ -97,10 +81,9 @@ def ensure_env_local(sb, base_url):
         sys.exit(f"`supabase status` printed no publishable/secret keys: {sorted(sb)}")
     openai_key = os.environ.get("OPENAI_API_KEY") or read_env_file(HERE / ".env").get("OPENAI_API_KEY", "")
     if not openai_key:
-        print("WARNING: no OPENAI_API_KEY in the environment or code/.env; "
-              "the interviewer and reports won't work until you add it to .env.local", file=sys.stderr)
+        print("warning: no OPENAI_API_KEY, add it to .env.local", file=sys.stderr)
     lines = [
-        "# Written by code/run_aural_subset.py from `supabase status`. Edit freely.",
+        "# from run_aural_subset.py",
         f"NEXT_PUBLIC_SUPABASE_URL={sb['API_URL']}",
         f"SUPABASE_URL={sb['API_URL']}",
         f"NEXT_PUBLIC_SUPABASE_ANON_KEY={anon}",
@@ -120,7 +103,7 @@ def app_up(base_url):
         with urllib.request.urlopen(base_url.rstrip("/") + "/login", timeout=5):
             return True
     except urllib.error.HTTPError:
-        return True  # server answered
+        return True
     except Exception:
         return False
 
@@ -129,16 +112,16 @@ def start_app(base_url, timeout=240):
     if not (REPO / "node_modules").exists():
         sys.exit("Run `npm ci` in the repo root first.")
     proc = subprocess.Popen(["npm", "run", "dev"], cwd=REPO)
-    print("Waiting for the app (the first compile takes a while)...", file=sys.stderr)
+    print("waiting for app...", file=sys.stderr)
     t0 = time.time()
     while time.time() - t0 < timeout:
         if proc.poll() is not None:
-            sys.exit("`npm run dev` exited early; see its output above.")
+            sys.exit("npm run dev died")
         if app_up(base_url):
             return proc
         time.sleep(3)
     proc.terminate()
-    sys.exit(f"App did not answer at {base_url} within {timeout}s.")
+    sys.exit(f"app not up after {timeout}s")
 
 
 def main():
@@ -168,22 +151,16 @@ def main():
     try:
         key = os.environ.get("AURAL_API_KEY") or read_env_file(HERE / ".env").get("AURAL_API_KEY")
         if not key or not key.startswith("dlv_"):
-            print(
-                "\nNo AURAL_API_KEY yet. One-time setup:\n"
-                f"  1. Register at {args.base_url}/register and sign in\n"
-                "  2. Settings > API Keys > create a key (starts with dlv_)\n"
-                "  3. Add AURAL_API_KEY=dlv_... to code/.env and re-run this script\n",
-                file=sys.stderr,
-            )
+            print(f"\nno AURAL_API_KEY - register at {args.base_url}/register, make a key in "
+                  "Settings > API Keys, put it in code/.env and rerun", file=sys.stderr)
         else:
             iv_id, url = create_interview(args.base_url, key, rows, args.title, not args.no_publish)
             print(f"\nCreated interview {iv_id}")
             print(f"Edit:   {args.base_url}/interviews/{iv_id}")
             if url:
-                print(f"Share:  {url}   <- open this to run a chat session (preview mode can't send answers)")
+                print(f"Share:  {url}")
         if proc:
-            print("\nApp is running. Ctrl-C to stop it (Supabase keeps running: `npx supabase@2.122.1 stop`).",
-                  file=sys.stderr)
+            print("\nrunning, ctrl-c to stop", file=sys.stderr)
             proc.wait()
     except KeyboardInterrupt:
         pass

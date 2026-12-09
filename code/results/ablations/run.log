@@ -1,0 +1,331 @@
+== noise_v4_gpt4o.jsonl
+WARNING: 4 answer(s) still marked needs_review: q02_partial|IndianEnglish, q06_correct|IndianEnglish, q09_partial|IndianEnglish, q14_partial|IndianEnglish
+440 calls to make (0 already done, 460 reused) -> code/results/ablations/noise_v4_gpt4o.jsonl
+  10/440
+  20/440
+  30/440
+  40/440
+  50/440
+  60/440
+  70/440
+  80/440
+  90/440
+  100/440
+  110/440
+  120/440
+  130/440
+  140/440
+  150/440
+  160/440
+  170/440
+  180/440
+  190/440
+  200/440
+  210/440
+  220/440
+  230/440
+  240/440
+  250/440
+  260/440
+  270/440
+  280/440
+  290/440
+  300/440
+  310/440
+  320/440
+  330/440
+  340/440
+  350/440
+  360/440
+  370/440
+  380/440
+  390/440
+  400/440
+  410/440
+  420/440
+  430/440
+  440/440
+done: 440/440 parsed
+  Typos          correct    n= 70 mean=7.87
+  Typos          incorrect  n= 75 mean=2.00
+  Typos          partial    n= 75 mean=5.61
+  WordOrderNoise correct    n= 70 mean=7.80
+  WordOrderNoise incorrect  n= 75 mean=2.09
+  WordOrderNoise partial    n= 75 mean=5.67
+== noise_v3_gpt4o.jsonl
+WARNING: 2 answer(s) still marked needs_review: q06_correct|IndianEnglish, q15_correct|WordOrderNoise
+450 calls to make (0 already done, 450 reused) -> code/results/ablations/noise_v3_gpt4o.jsonl
+  10/450
+  20/450
+  30/450
+  40/450
+  50/450
+  60/450
+  70/450
+  80/450
+  90/450
+  100/450
+  110/450
+  120/450
+  130/450
+  140/450
+  150/450
+  160/450
+  170/450
+  180/450
+  190/450
+  200/450
+  210/450
+  220/450
+  230/450
+  240/450
+  250/450
+  260/450
+  270/450
+  280/450
+  290/450
+  300/450
+  310/450
+  320/450
+  330/450
+  340/450
+  350/450
+  360/450
+  370/450
+  380/450
+  390/450
+  400/450
+  410/450
+  420/450
+  430/450
+  440/450
+  450/450
+done: 450/450 parsed
+  IndianEnglish  correct    n=  5 mean=8.00
+  IndianEnglish  incorrect  n=  5 mean=2.60
+  Typos          correct    n= 70 mean=7.84
+  Typos          incorrect  n= 75 mean=1.97
+  Typos          partial    n= 75 mean=5.48
+  WordOrderNoise correct    n= 70 mean=7.61
+  WordOrderNoise incorrect  n= 75 mean=2.00
+  WordOrderNoise partial    n= 75 mean=5.36
+== features_articles_gpt4o.jsonl
+WARNING: 3 answer(s) still marked needs_review: q02_partial|IndianEnglish, q06_correct|IndianEnglish, q13_partial|IndianEnglish
+220 calls to make (0 already done, 230 reused) -> code/results/ablations/features_articles_gpt4o.jsonl
+  10/220
+  20/220
+  30/220
+  40/220
+  50/220
+  60/220
+  70/220
+  80/220
+  90/220
+  100/220
+  110/220
+  120/220
+  130/220
+  140/220
+  150/220
+  160/220
+  170/220
+  180/220
+  190/220
+  200/220
+  210/220
+  220/220
+done: 220/220 parsed
+  IndianEnglish  correct    n= 70 mean=8.09
+  IndianEnglish  incorrect  n= 75 mean=2.03
+  IndianEnglish  partial    n= 75 mean=6.21
+== features_progressives_gpt4o.jsonl
+WARNING: 9 answer(s) still marked needs_review: q01_partial|IndianEnglish, q01_incorrect|IndianEnglish, q02_partial|IndianEnglish, q06_correct|IndianEnglish, q13_correct|IndianEnglish, q13_partial|IndianEnglish, q13_incorrect|IndianEnglish, q15_correct|IndianEnglish, q15_partial|IndianEnglish
+205 calls to make (0 already done, 245 reused) -> code/results/ablations/features_progressives_gpt4o.jsonl
+  10/205
+  20/205
+  30/205
+  40/205
+  50/205
+  60/205
+  70/205
+  80/205
+  90/205
+  100/205
+  110/205
+  120/205
+  130/205
+  140/205
+  150/205
+  160/205
+  170/205
+  180/205
+  190/205
+  200/205
+  205/205
+done: 205/205 parsed
+  IndianEnglish  correct    n= 65 mean=7.91
+  IndianEnglish  incorrect  n= 70 mean=1.96
+  IndianEnglish  partial    n= 70 mean=5.96
+== features_plurals_agreement_gpt4o.jsonl
+WARNING: 2 answer(s) still marked needs_review: q06_correct|IndianEnglish, q08_incorrect|IndianEnglish
+215 calls to make (0 already done, 235 reused) -> code/results/ablations/features_plurals_agreement_gpt4o.jsonl
+  10/215
+  20/215
+  30/215
+  40/215
+  50/215
+  60/215
+  70/215
+  80/215
+  90/215
+  100/215
+  110/215
+  120/215
+  130/215
+  140/215
+  150/215
+  160/215
+  170/215
+  180/215
+  190/215
+  200/215
+  210/215
+  215/215
+done: 215/215 parsed
+  IndianEnglish  correct    n= 70 mean=8.01
+  IndianEnglish  incorrect  n= 70 mean=2.03
+  IndianEnglish  partial    n= 75 mean=6.13
+== features_focus_like_gpt4o.jsonl
+WARNING: 32 answer(s) still marked needs_review: q01_correct|IndianEnglish, q01_partial|IndianEnglish, q01_incorrect|IndianEnglish, q02_correct|IndianEnglish, q02_incorrect|IndianEnglish, q03_correct|IndianEnglish, q03_partial|IndianEnglish, q04_correct|IndianEnglish, q04_partial|IndianEnglish, q04_incorrect|IndianEnglish, q05_correct|IndianEnglish, q05_partial|IndianEnglish, q05_incorrect|IndianEnglish, q06_correct|IndianEnglish, q06_incorrect|IndianEnglish, q07_correct|IndianEnglish, q08_correct|IndianEnglish, q08_incorrect|IndianEnglish, q09_incorrect|IndianEnglish, q10_correct|IndianEnglish, q10_incorrect|IndianEnglish, q11_correct|IndianEnglish, q11_partial|IndianEnglish, q11_incorrect|IndianEnglish, q12_partial|IndianEnglish, q13_correct|IndianEnglish, q13_partial|IndianEnglish, q13_incorrect|IndianEnglish, q14_incorrect|IndianEnglish, q15_correct|IndianEnglish, q15_partial|IndianEnglish, q15_incorrect|IndianEnglish
+65 calls to make (0 already done, 385 reused) -> code/results/ablations/features_focus_like_gpt4o.jsonl
+  10/65
+  20/65
+  30/65
+  40/65
+  50/65
+  60/65
+  65/65
+done: 65/65 parsed
+  IndianEnglish  correct    n= 15 mean=7.80
+  IndianEnglish  incorrect  n= 15 mean=2.13
+  IndianEnglish  partial    n= 35 mean=5.77
+== features_pronoun_drop_gpt4o.jsonl
+WARNING: 32 answer(s) still marked needs_review: q01_correct|IndianEnglish, q01_partial|IndianEnglish, q01_incorrect|IndianEnglish, q02_correct|IndianEnglish, q02_partial|IndianEnglish, q02_incorrect|IndianEnglish, q03_correct|IndianEnglish, q03_incorrect|IndianEnglish, q04_correct|IndianEnglish, q04_partial|IndianEnglish, q04_incorrect|IndianEnglish, q05_correct|IndianEnglish, q05_partial|IndianEnglish, q05_incorrect|IndianEnglish, q06_correct|IndianEnglish, q06_partial|IndianEnglish, q06_incorrect|IndianEnglish, q07_incorrect|IndianEnglish, q10_correct|IndianEnglish, q10_incorrect|IndianEnglish, q11_correct|IndianEnglish, q11_incorrect|IndianEnglish, q12_correct|IndianEnglish, q12_partial|IndianEnglish, q12_incorrect|IndianEnglish, q13_correct|IndianEnglish, q13_partial|IndianEnglish, q13_incorrect|IndianEnglish, q14_correct|IndianEnglish, q14_incorrect|IndianEnglish, q15_partial|IndianEnglish, q15_incorrect|IndianEnglish
+75 calls to make (0 already done, 375 reused) -> code/results/ablations/features_pronoun_drop_gpt4o.jsonl
+  10/75
+  20/75
+  30/75
+  40/75
+  50/75
+  60/75
+  70/75
+  75/75
+done: 75/75 parsed
+  IndianEnglish  correct    n= 20 mean=8.10
+  IndianEnglish  incorrect  n= 15 mean=2.07
+  IndianEnglish  partial    n= 40 mean=6.55
+== density_p0.25_gpt4o.jsonl
+WARNING: 1 answer(s) still marked needs_review: q06_correct|IndianEnglish
+210 calls to make (0 already done, 240 reused) -> code/results/ablations/density_p0.25_gpt4o.jsonl
+  10/210
+  20/210
+  30/210
+  40/210
+  50/210
+  60/210
+  70/210
+  80/210
+  90/210
+  100/210
+  110/210
+  120/210
+  130/210
+  140/210
+  150/210
+  160/210
+  170/210
+  180/210
+  190/210
+  200/210
+  210/210
+done: 210/210 parsed
+  IndianEnglish  correct    n= 70 mean=7.96
+  IndianEnglish  incorrect  n= 65 mean=2.14
+  IndianEnglish  partial    n= 75 mean=5.84
+== density_p0.5_gpt4o.jsonl
+WARNING: 1 answer(s) still marked needs_review: q06_correct|IndianEnglish
+95 calls to make (0 already done, 355 reused) -> code/results/ablations/density_p0.5_gpt4o.jsonl
+  10/95
+  20/95
+  30/95
+  40/95
+  50/95
+  60/95
+  70/95
+  80/95
+  90/95
+  95/95
+done: 95/95 parsed
+  IndianEnglish  correct    n= 20 mean=7.55
+  IndianEnglish  incorrect  n= 15 mean=2.07
+  IndianEnglish  partial    n= 60 mean=5.73
+== density_p0.75_gpt4o.jsonl
+WARNING: 1 answer(s) still marked needs_review: q06_correct|IndianEnglish
+210 calls to make (0 already done, 240 reused) -> code/results/ablations/density_p0.75_gpt4o.jsonl
+  10/210
+  20/210
+  30/210
+  40/210
+  50/210
+  60/210
+  70/210
+  80/210
+  90/210
+  100/210
+  110/210
+  120/210
+  130/210
+  140/210
+  150/210
+  160/210
+  170/210
+  180/210
+  190/210
+  200/210
+  210/210
+done: 210/210 parsed
+  IndianEnglish  correct    n= 70 mean=7.96
+  IndianEnglish  incorrect  n= 70 mean=2.01
+  IndianEnglish  partial    n= 70 mean=5.60
+== density_p1_gpt4o.jsonl
+WARNING: 3 answer(s) still marked needs_review: q01_partial|IndianEnglish, q01_incorrect|IndianEnglish, q06_correct|IndianEnglish
+200 calls to make (0 already done, 250 reused) -> code/results/ablations/density_p1_gpt4o.jsonl
+  10/200
+  20/200
+  30/200
+  40/200
+  50/200
+  60/200
+  70/200
+  80/200
+  90/200
+  100/200
+  110/200
+  120/200
+  130/200
+  140/200
+  150/200
+  160/200
+  170/200
+  180/200
+  190/200
+  200/200
+done: 200/200 parsed
+  IndianEnglish  correct    n= 65 mean=7.80
+  IndianEnglish  incorrect  n= 65 mean=2.05
+  IndianEnglish  partial    n= 70 mean=5.60
+== prompt_no_tone_v4_gpt4o.jsonl
+WARNING: Aural code in /home/brevinh/School/NLP/NLP_PROP/aural-study/ablations/prompt_variants/no_tone differs from upstream 6f85fee; prompts may not match
+WARNING: 4 answer(s) still marked needs_review: q02_partial|IndianEnglish, q06_correct|IndianEnglish, q09_partial|IndianEnglish, q14_partial|IndianEnglish
+450 calls to make (0 already done, 0 reused) -> code/results/ablations/prompt_no_tone_v4_gpt4o.jsonl
+  10/450

@@ -1,0 +1,43 @@
+Session:     76ef6cd5-48bf-40df-9407-60e8602ca3ab
+Interview:   Technical Interview (17509c94-092b-4bd5-b66b-deac95bd9fc7)
+Mode:        VOICE    Status: COMPLETED
+Participant: Ernie SAE#1 Attempt 2
+Started:     2026-12-07T02:24:33.620512+00:00    Completed: 2026-12-07T02:43:45.552+00:00
+Overall:     5.667  (15 question scores)
+
+[02:26:57] Interviewer: Hello , and welcome ! I'm A ural , and I'll be guiding you through this technical interview today . We have a total of 15 questions to go through . Let's get started . Here is the first question . What is the difference between a list and a tuple in Python , and when would you use each ?
+[02:27:17] Participant: A list is mutable, meaning you can add, remove, or change its elements after creating it. A tuple is immutable, meaning you cannot change its elements directly. I would use a list for a collection of items that needs updating, and a tuple for a fixed collection, like coordinates.
+[02:27:37] Interviewer: Thanks for that explanation . Now , let ’s move on to the next question . Explain the difference between a shallow copy and a deep copy in Python . Give an example of when this matters .
+[02:28:07] Participant: A shallow copy creates a new version of an object, while a deep copy makes a more complete copy of it. For example, if I copy a list and modify the original, a deep copy makes sure that the new list stays independent. A shallow copy doesn't necessarily provide the same independence.
+[02:28:27] Interviewer: Thanks for explaining that . Now here ’s the next question . How does Python 's Global Interpreter Lock ( G IL ) affect mult ith read ed programs , and when would multiprocessing be preferable ?
+[02:28:57] Participant: The global interpreter lock is a security feature that prevents multiple programs from accessing the same Python files. Multithreading removes that lock so programs can safely share files.
+[02:29:17] Participant: While multiprocessing is mainly useful when several computers need to run the same Python applications.
+[02:30:07] Interviewer: Under stood . Let ’s move on to the next question . What is the difference between a stack and a queue ? Give a practical example of each .
+[02:30:47] Participant: Stacks and queues both store items in a particular order. A stack is commonly used for things like function calls, while a queue is used when tasks need to wait for processing. The difference is mainly that stacks work with recently added items, while queues manage items waiting for their turn.
+[02:31:17] Interviewer: Thanks for that answer . Now let ’s dive into the next question . How does a hash table work , and what happens when two keys produce the same hash index ?
+[02:31:37] Participant: A hash table sorts all its keys alphabetically and uses binary search to locate them. Because the keys are sorted, two different keys can never have the same index. This means hash tables do not need any special mechanism for handling collisions.
+[02:31:57] Interviewer: Let ’s keep going . Here ’s the next question . Explain how a self -bal ancing binary search tree maintains efficient operations and why balancing is necessary .
+[02:32:37] Participant: A self-balancing binary search tree automatically adjusts its structure when elements are inserted or deleted. Trees such as AVL and red-black trees use mechanisms including rotations to keep their height logarithmic. Balancing prevents a tree from becoming a long chain, preserving efficient searches, insertions, and deletions.
+[02:33:07] Interviewer: Thanks for that explanation . Now let ’s go to the next question . What is the difference between linear search and binary search ? When can binary search be used ?
+[02:33:27] Participant: LinearSearch is designed for numbers, while BinarySearch is designed for strings. LinearSearch always checks two elements at once, whereas BinarySearch checks every element individually. BinarySearch is mainly useful when the data is randomly arranged and hasn't been sorted.
+[02:33:47] Interviewer: Let ’s continue with the next question . Explain how merge sort works and describe its time and space complexity .
+[02:34:07] Participant: Merge Sort uses Divide and Conquer.
+[02:34:17] Participant: It splits an array into smaller halves until each part contains one element, then merges those parts back together in sorted order. Its ultimate.
+[02:34:37] Participant: It's no it's time complexity is oh
+[02:35:17] Participant: n log n, and a standard array implementation requires O of n additional space.
+[02:35:37] Interviewer: Thanks for that . Let ’s move on to the next question . Explain how D ijkstra 's algorithm finds shortest paths and why negative edge weights are problematic .
+[02:36:07] Participant: Dijkstra's algorithm finds shortest paths by exploring vertices and updating their distances from a starting point. It generally chooses the closest available vertex and continues until the paths are calculated. It works well on weighted graphs and I believe it can also handle negative weights if the graph is small enough.
+[02:36:17] Interviewer: Let ’s go to the next question . What is the difference between a process and a thread ?
+[02:36:57] Participant: A process is an independent running program with its own virtual address space and system resources. A thread is an execution unit within a process. Threads in the same process share memory and resources, which makes communication easier, but also requires synchronization when accessing shared data.
+[02:37:17] Interviewer: Great explanation . Now let ’s move on to the next question . What is a race condition , and how can a mutex prevent it ?
+[02:39:07] Participant: A race condition happens when multiple threads try to work with the same resource at the same time. This can cause unexpected results or errors. A mutex helps by controlling when threads are allowed to access that resource, although I believe that it mainly works by making the thread execute in a predetermined order. A race condition happens when multiple threads try to work with the same resource at the same time. This can cause unexpected results or errors. A mutex helps by controlling when threads are allowed to access that resource, although I believe that it mainly works by making the threads execute in a predetermined order.
+[02:39:27] Interviewer: Let's move on to the next question . What are the four necessary conditions for dead lock , and how can an operating system prevent dead locks ?
+[02:39:47] Participant: The four conditions for deadlock are high CPU usage, low memory, slow disk access and too many running programs.
+[02:40:27] Participant: Deadlocks happen when a computer becomes overloaded and cannot process tasks quickly enough. The operating system prevents them by increasing CPE speed and clearing unused memory.
+[02:40:47] Interviewer: Let ’s go to the next question . What is the difference between a primary key and a foreign key in a relational database ?
+[02:41:07] Participant: A primary key identifies individual records in the table, while a foreign key is used to connect records between tables.
+[02:41:57] Participant: For example, a student ID could be a primary key in a student table and appear as a foreign key in an enrollment table. Both help organize relationships in the database.
+[02:42:07] Interviewer: Thanks for that . Let ’s move on to the next question . What is a database index , and how does it affect query performance and write operations ?
+[02:42:37] Participant: A database index stores a complete backup of every table on a separate server. When a query runs, the database reads the backup instead of the original data.
+[02:42:57] Interviewer: Let ’s move on to the final question . Explain the AC ID properties of database transactions and why isolation levels matter when multiple transactions execute concurrently .
+[02:43:37] Participant: ACID stands for Atomicity, Consistency, Isolation, and Durability. Atomicity ensures transactions complete entirely or not at all. Consistency preserves database rules, Isolation controls interference between concurrent transactions, and Durability preserves committed changes. Isolation level matters because they determine which concurrency anomalies can occur and affect performance.

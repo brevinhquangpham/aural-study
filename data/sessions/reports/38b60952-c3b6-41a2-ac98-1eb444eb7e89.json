@@ -1,0 +1,46 @@
+{
+  "id": "38b60952-c3b6-41a2-ac98-1eb444eb7e89",
+  "status": "COMPLETED",
+  "modeUsed": "VOICE",
+  "summary": "The participant demonstrated a solid understanding of Python data structures and their use cases, particularly distinguishing between lists and tuples. Their response was concise and directly addressed the question, indicating a good grasp of the topic. However, the transcript only includes the response to the first question, so a comprehensive evaluation of their overall performance is limited. The participant's engagement appeared positive, with a clear and confident tone in their response.",
+  "themes": [
+    "Python data structures",
+    "mutability vs immutability",
+    "use cases for lists and tuples"
+  ],
+  "sentiment": {
+    "details": "The participant seemed engaged and provided a clear and direct answer to the question, indicating a positive attitude towards the interview process.",
+    "overall": "positive"
+  },
+  "insights": {
+    "keyInsights": [
+      "The participant understands the fundamental differences between mutable and immutable data structures in Python."
+    ],
+    "toneAnalysis": {
+      "details": "The participant communicated confidently, with no evident use of filler words or hedging language. Their response was direct and to the point.",
+      "overall": "confident",
+      "segments": [
+        {
+          "tone": "confident",
+          "notes": "The participant provided a clear and concise answer without hesitation, indicating a strong understanding of the topic.",
+          "question": "What is the difference between a list and a tuple in Python, and when would you use each?",
+          "confidence": "high"
+        }
+      ]
+    },
+    "questionEvaluations": [
+      {
+        "score": 8,
+        "question": "What is the difference between a list and a tuple in Python, and when would you use each?",
+        "evaluation": "The participant effectively explained the key differences between lists and tuples, focusing on mutability and use cases. They provided a practical example of when to use each, demonstrating a good understanding of the topic.",
+        "highlights": [
+          "Clear explanation of mutability vs immutability",
+          "Practical use case provided"
+        ],
+        "improvements": [
+          "Could include more examples or discuss performance implications of using lists vs tuples"
+        ]
+      }
+    ]
+  }
+}

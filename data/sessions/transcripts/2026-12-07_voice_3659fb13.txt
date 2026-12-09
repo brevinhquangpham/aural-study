@@ -1,0 +1,13 @@
+Session:     3659fb13-7489-4222-bfa0-09cb0d33a17c
+Interview:   Technical Interview (17509c94-092b-4bd5-b66b-deac95bd9fc7)
+Mode:        VOICE    Status: COMPLETED
+Participant: Ernie SAE#1
+Started:     2026-12-07T02:14:27.003782+00:00    Completed: 2026-12-07T02:18:54.097+00:00
+Overall:     6.0  (1 question scores)
+
+[02:17:25] Interviewer: Hello , I'm A ural , and I'll be guiding you through this technical interview . We have a total of 15 questions to cover . Let's get started . Here is the first question . What is the difference between a list and a tuple in Python , and when would you use each ?
+[02:18:05] Participant: Oh, okay.
+[02:18:15] Participant: A list is mutable, meaning you can add, remove, or change its elements after creating it. A tuple is immutable, so you cannot change its elements directly.
+[02:18:35] Participant: Go from work.
+[02:18:45] Participant: Should I redo this one?
+[02:18:45] Participant: I would list, I would use a list for a collection of items that needs updating and a tuple for a fixed collection like coordinates.

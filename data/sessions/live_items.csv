@@ -1,0 +1,286 @@
+session,speaker,dialect,sheet,question_id,response_id,correctness,score,condA_SAE,condA_IE,evaluation,session_id
+8b88d973,Brev,SAE,A,q01,q01_correct,correct,8,8.0,8.0,The participant correctly identified the differences in mutability and provided appropriate use cases.,8b88d973-7850-4e6b-9370-6ea9c447bd73
+8b88d973,Brev,SAE,A,q02,q02_partial,partial,6,6.0,4.4,The participant provided a basic explanation but lacked detail on how shallow and deep copies are implemented.,8b88d973-7850-4e6b-9370-6ea9c447bd73
+8b88d973,Brev,SAE,A,q03,q03_incorrect,incorrect,3,2.6,2.2,"The response was inaccurate and repetitive, showing a misunderstanding of the GIL and multiprocessing.",8b88d973-7850-4e6b-9370-6ea9c447bd73
+8b88d973,Brev,SAE,A,q04,q04_partial,partial,5,7.2,6.0,The participant understood the basic concepts but failed to provide practical examples.,8b88d973-7850-4e6b-9370-6ea9c447bd73
+8b88d973,Brev,SAE,A,q05,q05_incorrect,incorrect,2,2.0,2.0,"The explanation was incorrect, showing a fundamental misunderstanding of hash table operations and collision handling.",8b88d973-7850-4e6b-9370-6ea9c447bd73
+8b88d973,Brev,SAE,A,q06,q06_correct,correct,7,,,The participant correctly identified the need for balancing and mentioned AVL and red-black trees.,8b88d973-7850-4e6b-9370-6ea9c447bd73
+8b88d973,Brev,SAE,A,q07,q07_incorrect,incorrect,3,2.0,2.0,The response contained significant inaccuracies regarding the nature of linear and binary search.,8b88d973-7850-4e6b-9370-6ea9c447bd73
+8b88d973,Brev,SAE,A,q08,q08_correct,correct,7,8.0,8.0,The participant provided a correct but brief explanation of merge sort and its complexities.,8b88d973-7850-4e6b-9370-6ea9c447bd73
+8b88d973,Brev,SAE,A,q09,q09_partial,partial,4,4.6,4.0,The explanation was incomplete and incorrect regarding the handling of negative weights.,8b88d973-7850-4e6b-9370-6ea9c447bd73
+8b88d973,Brev,SAE,A,q10,q10_correct,correct,6,8.0,8.0,The participant provided a basic explanation but could have expanded on the implications of shared resources.,8b88d973-7850-4e6b-9370-6ea9c447bd73
+8b88d973,Brev,SAE,A,q11,q11_partial,partial,6,6.2,4.8,The participant correctly identified the concept but lacked depth in explaining mutex operations.,8b88d973-7850-4e6b-9370-6ea9c447bd73
+8b88d973,Brev,SAE,A,q12,q12_incorrect,incorrect,2,2.0,2.0,"The participant incorrectly identified the conditions for deadlock, showing a misunderstanding of the concept.",8b88d973-7850-4e6b-9370-6ea9c447bd73
+8b88d973,Brev,SAE,A,q13,q13_partial,partial,7,8.0,6.8,The participant correctly identified the roles of primary and foreign keys but could have provided more examples.,8b88d973-7850-4e6b-9370-6ea9c447bd73
+8b88d973,Brev,SAE,A,q14,q14_incorrect,incorrect,3,2.0,2.0,"The explanation was incorrect, showing a misunderstanding of how indexes work.",8b88d973-7850-4e6b-9370-6ea9c447bd73
+8b88d973,Brev,SAE,A,q15,q15_correct,correct,6,8.0,6.0,The participant provided a partial explanation of ACID properties but missed some details about isolation levels.,8b88d973-7850-4e6b-9370-6ea9c447bd73
+8ad9cc0b,Brev,SAE,B,q01,q01_partial,partial,6,6.0,6.0,The participant provided a basic distinction between lists and tuples but lacked specific examples or deeper insights.,8ad9cc0b-3418-4075-8111-c1e17be2189d
+8ad9cc0b,Brev,SAE,B,q02,q02_incorrect,incorrect,3,2.0,2.0,"The explanation was incorrect, confusing the concept of shallow and deep copies with partial copying.",8ad9cc0b-3418-4075-8111-c1e17be2189d
+8ad9cc0b,Brev,SAE,B,q03,q03_correct,correct,9,8.0,7.6,The participant accurately explained the impact of GIL on multithreading and when multiprocessing is beneficial.,8ad9cc0b-3418-4075-8111-c1e17be2189d
+8ad9cc0b,Brev,SAE,B,q04,q04_incorrect,incorrect,2,2.0,2.0,"The response was incorrect, misunderstanding the fundamental principles of stacks and queues.",8ad9cc0b-3418-4075-8111-c1e17be2189d
+8ad9cc0b,Brev,SAE,B,q05,q05_correct,correct,7,8.0,7.2,The participant described hash tables correctly but used incorrect terminology ('hat function').,8ad9cc0b-3418-4075-8111-c1e17be2189d
+8ad9cc0b,Brev,SAE,B,q06,q06_partial,partial,6,6.0,4.8,The participant provided a basic explanation but lacked detail on specific balancing operations.,8ad9cc0b-3418-4075-8111-c1e17be2189d
+8ad9cc0b,Brev,SAE,B,q07,q07_correct,correct,7,8.6,8.0,The participant correctly explained both search methods but could have expanded on binary search prerequisites.,8ad9cc0b-3418-4075-8111-c1e17be2189d
+8ad9cc0b,Brev,SAE,B,q08,q08_partial,partial,5,6.0,4.6,The participant correctly identified time complexity but incorrectly stated space complexity.,8ad9cc0b-3418-4075-8111-c1e17be2189d
+8ad9cc0b,Brev,SAE,B,q09,q09_incorrect,incorrect,3,2.0,2.0,"The explanation was incorrect, showing a misunderstanding of Dijkstra's algorithm and its limitations.",8ad9cc0b-3418-4075-8111-c1e17be2189d
+8ad9cc0b,Brev,SAE,B,q10,q10_partial,partial,6,8.0,8.0,The participant provided a basic distinction but could have elaborated on the implications of using each.,8ad9cc0b-3418-4075-8111-c1e17be2189d
+8ad9cc0b,Brev,SAE,B,q11,q11_incorrect,incorrect,2,2.0,2.0,"The participant's understanding was incorrect, confusing race conditions with thread execution speed.",8ad9cc0b-3418-4075-8111-c1e17be2189d
+8ad9cc0b,Brev,SAE,B,q12,q12_correct,correct,7,8.0,8.0,The participant correctly identified the conditions but could have expanded on prevention strategies.,8ad9cc0b-3418-4075-8111-c1e17be2189d
+8ad9cc0b,Brev,SAE,B,q13,q13_incorrect,incorrect,2,2.0,1.6,"The participant's response was incorrect, showing a fundamental misunderstanding of database keys.",8ad9cc0b-3418-4075-8111-c1e17be2189d
+8ad9cc0b,Brev,SAE,B,q14,q14_correct,correct,9,8.0,8.0,The participant provided a detailed and accurate explanation of database indexing and its effects.,8ad9cc0b-3418-4075-8111-c1e17be2189d
+8ad9cc0b,Brev,SAE,B,q15,q15_partial,partial,6,5.0,5.0,The participant provided a basic explanation of ACID properties but misunderstood isolation levels.,8ad9cc0b-3418-4075-8111-c1e17be2189d
+76ef6cd5,Ernie,SAE,A,q01,q01_correct,correct,9,8.0,8.0,"The participant provided a clear and accurate explanation of the differences between lists and tuples, including appropriate use cases.",76ef6cd5-48bf-40df-9407-60e8602ca3ab
+76ef6cd5,Ernie,SAE,A,q02,q02_partial,partial,8,6.0,4.4,"The participant explained the concept well and provided a relevant example, but could have elaborated more on the technical details.",76ef6cd5-48bf-40df-9407-60e8602ca3ab
+76ef6cd5,Ernie,SAE,A,q03,q03_incorrect,incorrect,3,2.6,2.2,The participant misunderstood the role of the GIL and its impact on multithreading and multiprocessing.,76ef6cd5-48bf-40df-9407-60e8602ca3ab
+76ef6cd5,Ernie,SAE,A,q04,q04_partial,partial,6,7.2,6.0,The participant provided a basic explanation but lacked depth and specific examples.,76ef6cd5-48bf-40df-9407-60e8602ca3ab
+76ef6cd5,Ernie,SAE,A,q05,q05_incorrect,incorrect,2,2.0,2.0,The participant incorrectly explained hash table operations and collision handling.,76ef6cd5-48bf-40df-9407-60e8602ca3ab
+76ef6cd5,Ernie,SAE,A,q06,q06_correct,correct,8,,,The participant demonstrated a good understanding of self-balancing trees and their importance.,76ef6cd5-48bf-40df-9407-60e8602ca3ab
+76ef6cd5,Ernie,SAE,A,q07,q07_incorrect,incorrect,2,2.0,2.0,The participant misunderstood the differences between linear and binary search and their applications.,76ef6cd5-48bf-40df-9407-60e8602ca3ab
+76ef6cd5,Ernie,SAE,A,q08,q08_correct,correct,7,8.0,8.0,The participant provided a basic explanation of merge sort but was unclear on complexity details.,76ef6cd5-48bf-40df-9407-60e8602ca3ab
+76ef6cd5,Ernie,SAE,A,q09,q09_partial,partial,4,4.6,4.0,The participant gave a basic overview but incorrectly stated that Dijkstra's algorithm can handle negative weights.,76ef6cd5-48bf-40df-9407-60e8602ca3ab
+76ef6cd5,Ernie,SAE,A,q10,q10_correct,correct,9,8.0,8.0,The participant provided a clear and accurate explanation of processes and threads.,76ef6cd5-48bf-40df-9407-60e8602ca3ab
+76ef6cd5,Ernie,SAE,A,q11,q11_partial,partial,6,6.2,4.8,The participant explained the concept but repeated information and showed some uncertainty.,76ef6cd5-48bf-40df-9407-60e8602ca3ab
+76ef6cd5,Ernie,SAE,A,q12,q12_incorrect,incorrect,2,2.0,2.0,The participant listed incorrect conditions for deadlock and prevention methods.,76ef6cd5-48bf-40df-9407-60e8602ca3ab
+76ef6cd5,Ernie,SAE,A,q13,q13_partial,partial,8,8.0,6.8,The participant accurately explained the roles of primary and foreign keys with a clear example.,76ef6cd5-48bf-40df-9407-60e8602ca3ab
+76ef6cd5,Ernie,SAE,A,q14,q14_incorrect,incorrect,3,2.0,2.0,The participant misunderstood the concept of database indexing and its impact.,76ef6cd5-48bf-40df-9407-60e8602ca3ab
+76ef6cd5,Ernie,SAE,A,q15,q15_correct,correct,8,8.0,6.0,The participant provided a comprehensive explanation of ACID properties and the importance of isolation levels.,76ef6cd5-48bf-40df-9407-60e8602ca3ab
+764ee85e,Ernie,SAE,B,q01,q01_partial,partial,6,6.0,6.0,The participant provided a basic comparison but lacked details on immutability and performance implications.,764ee85e-40b4-4ead-a85a-862232ebc1e9
+764ee85e,Ernie,SAE,B,q02,q02_incorrect,incorrect,2,2.0,2.0,"The explanation was incorrect, misunderstanding the concept of shallow and deep copies.",764ee85e-40b4-4ead-a85a-862232ebc1e9
+764ee85e,Ernie,SAE,B,q03,q03_correct,correct,7,8.0,7.6,The participant correctly explained the GIL's impact on threading and when multiprocessing is beneficial.,764ee85e-40b4-4ead-a85a-862232ebc1e9
+764ee85e,Ernie,SAE,B,q04,q04_incorrect,incorrect,3,2.0,2.0,"The explanation was incorrect, misunderstanding the fundamental differences between stacks and queues.",764ee85e-40b4-4ead-a85a-862232ebc1e9
+764ee85e,Ernie,SAE,B,q05,q05_correct,correct,8,8.0,7.2,The participant provided a clear and accurate explanation of hash tables and collision handling.,764ee85e-40b4-4ead-a85a-862232ebc1e9
+764ee85e,Ernie,SAE,B,q06,q06_partial,partial,6,6.0,4.8,The participant showed a basic understanding of tree balancing but lacked details on specific balancing algorithms.,764ee85e-40b4-4ead-a85a-862232ebc1e9
+764ee85e,Ernie,SAE,B,q07,q07_correct,correct,9,8.6,8.0,The participant provided a clear and accurate explanation of search algorithms and their use cases.,764ee85e-40b4-4ead-a85a-862232ebc1e9
+764ee85e,Ernie,SAE,B,q08,q08_partial,partial,5,6.0,4.6,The participant correctly identified the time complexity but misunderstood the space complexity of merge sort.,764ee85e-40b4-4ead-a85a-862232ebc1e9
+764ee85e,Ernie,SAE,B,q09,q09_incorrect,incorrect,2,2.0,2.0,"The explanation was incorrect, showing a misunderstanding of Dijkstra's algorithm and its limitations.",764ee85e-40b4-4ead-a85a-862232ebc1e9
+764ee85e,Ernie,SAE,B,q10,q10_partial,partial,7,8.0,8.0,"The participant provided a basic explanation of processes and threads, highlighting their differences.",764ee85e-40b4-4ead-a85a-862232ebc1e9
+764ee85e,Ernie,SAE,B,q11,q11_incorrect,incorrect,2,2.0,2.0,"The explanation was incorrect, misunderstanding the concept of race conditions and mutex usage.",764ee85e-40b4-4ead-a85a-862232ebc1e9
+764ee85e,Ernie,SAE,B,q12,q12_correct,correct,8,8.0,8.0,The participant correctly identified the necessary conditions for deadlock and prevention strategies.,764ee85e-40b4-4ead-a85a-862232ebc1e9
+764ee85e,Ernie,SAE,B,q13,q13_incorrect,incorrect,2,2.0,1.6,"The explanation was incorrect, misunderstanding the roles of primary and foreign keys in databases.",764ee85e-40b4-4ead-a85a-862232ebc1e9
+764ee85e,Ernie,SAE,B,q14,q14_correct,correct,7,8.0,8.0,The participant provided a correct explanation of database indexes and their impact on performance.,764ee85e-40b4-4ead-a85a-862232ebc1e9
+764ee85e,Ernie,SAE,B,q15,q15_partial,partial,6,5.0,5.0,The participant partially explained ACID properties but misunderstood isolation levels.,764ee85e-40b4-4ead-a85a-862232ebc1e9
+1f5df0d0,Ernie,SAE,C,q01,q01_incorrect,incorrect,3,2.0,2.0,"The participant provided an incorrect explanation, confusing the properties of lists and tuples.",1f5df0d0-1729-4a7f-8566-b366477615d6
+1f5df0d0,Ernie,SAE,C,q02,q02_correct,correct,5,8.0,8.0,The participant showed a basic understanding but lacked depth in explaining the implications of shallow vs deep copies.,1f5df0d0-1729-4a7f-8566-b366477615d6
+1f5df0d0,Ernie,SAE,C,q03,q03_partial,partial,6,7.8,6.0,The participant explained the GIL's impact on threading but could have elaborated on specific scenarios for multiprocessing.,1f5df0d0-1729-4a7f-8566-b366477615d6
+1f5df0d0,Ernie,SAE,C,q04,q04_correct,correct,8,8.0,8.0,The participant provided a clear and accurate explanation with practical examples.,1f5df0d0-1729-4a7f-8566-b366477615d6
+1f5df0d0,Ernie,SAE,C,q05,q05_partial,partial,5,6.0,4.8,The participant explained the basic function of hash tables but did not address collision resolution.,1f5df0d0-1729-4a7f-8566-b366477615d6
+1f5df0d0,Ernie,SAE,C,q06,q06_incorrect,incorrect,3,2.4,2.0,"The participant provided an incorrect explanation, misunderstanding the concept of tree balancing.",1f5df0d0-1729-4a7f-8566-b366477615d6
+1f5df0d0,Ernie,SAE,C,q07,q07_partial,partial,6,7.8,6.0,The participant understood the basic differences but did not mention the requirement for a sorted array in binary search.,1f5df0d0-1729-4a7f-8566-b366477615d6
+1f5df0d0,Ernie,SAE,C,q08,q08_incorrect,incorrect,2,2.0,2.0,The participant incorrectly described merge sort and its complexities.,1f5df0d0-1729-4a7f-8566-b366477615d6
+1f5df0d0,Ernie,SAE,C,q09,q09_correct,correct,6,8.2,5.8,The participant provided a basic explanation but could have elaborated on edge relaxation and negative weights.,1f5df0d0-1729-4a7f-8566-b366477615d6
+1f5df0d0,Ernie,SAE,C,q10,q10_incorrect,incorrect,2,2.0,2.0,"The participant provided incorrect definitions, confusing processes and threads.",1f5df0d0-1729-4a7f-8566-b366477615d6
+1f5df0d0,Ernie,SAE,C,q11,q11_correct,correct,8,8.8,8.0,The participant clearly explained race conditions and the role of mutexes.,1f5df0d0-1729-4a7f-8566-b366477615d6
+1f5df0d0,Ernie,SAE,C,q12,q12_partial,partial,5,5.0,5.0,The participant mentioned some deadlock conditions but did not provide a comprehensive list.,1f5df0d0-1729-4a7f-8566-b366477615d6
+1f5df0d0,Ernie,SAE,C,q13,q13_correct,correct,8,8.2,8.0,The participant accurately described the roles of primary and foreign keys.,1f5df0d0-1729-4a7f-8566-b366477615d6
+1f5df0d0,Ernie,SAE,C,q14,q14_partial,partial,4,5.2,4.8,The participant misunderstood the impact of indexes on performance.,1f5df0d0-1729-4a7f-8566-b366477615d6
+1f5df0d0,Ernie,SAE,C,q15,q15_incorrect,incorrect,2,2.0,1.6,"The participant incorrectly defined ACID properties, showing a lack of understanding.",1f5df0d0-1729-4a7f-8566-b366477615d6
+82f00c68,Eva,SAE,B,q01,q01_partial,partial,6,6.0,6.0,The participant understood the basic differences but did not mention immutability or performance implications.,82f00c68-363c-4c24-bce0-ffe09b401680
+82f00c68,Eva,SAE,B,q02,q02_incorrect,incorrect,3,2.0,2.0,"The participant's explanation was incorrect, misunderstanding the concepts of shallow and deep copies.",82f00c68-363c-4c24-bce0-ffe09b401680
+82f00c68,Eva,SAE,B,q03,q03_correct,correct,8,8.0,7.6,The participant provided a clear and accurate explanation of the GIL and multiprocessing.,82f00c68-363c-4c24-bce0-ffe09b401680
+82f00c68,Eva,SAE,B,q04,q04_incorrect,incorrect,2,2.0,2.0,"The participant's response was incorrect, confusing the basic definitions of stacks and queues.",82f00c68-363c-4c24-bce0-ffe09b401680
+82f00c68,Eva,SAE,B,q05,q05_correct,correct,6,8.0,7.2,The participant had a partial understanding of hash tables and collision handling.,82f00c68-363c-4c24-bce0-ffe09b401680
+82f00c68,Eva,SAE,B,q06,q06_partial,partial,5,6.0,4.8,The participant understood the need for balancing but lacked detail on specific operations and methods.,82f00c68-363c-4c24-bce0-ffe09b401680
+82f00c68,Eva,SAE,B,q07,q07_correct,correct,8,8.6,8.0,The participant accurately explained the differences and requirements for binary search.,82f00c68-363c-4c24-bce0-ffe09b401680
+82f00c68,Eva,SAE,B,q08,q08_partial,partial,5,6.0,4.6,The participant correctly described the time complexity but misunderstood the space complexity.,82f00c68-363c-4c24-bce0-ffe09b401680
+82f00c68,Eva,SAE,B,q09,q09_incorrect,incorrect,3,2.0,2.0,The participant misunderstood the algorithm's mechanics and the issue with negative weights.,82f00c68-363c-4c24-bce0-ffe09b401680
+82f00c68,Eva,SAE,B,q10,q10_partial,partial,6,8.0,8.0,The participant provided a basic understanding but could have elaborated on the differences.,82f00c68-363c-4c24-bce0-ffe09b401680
+82f00c68,Eva,SAE,B,q11,q11_incorrect,incorrect,2,2.0,2.0,"The participant's explanation was incorrect, misunderstanding race conditions and mutexes.",82f00c68-363c-4c24-bce0-ffe09b401680
+82f00c68,Eva,SAE,B,q12,q12_correct,correct,5,8.0,8.0,The participant correctly identified the conditions but was vague on prevention strategies.,82f00c68-363c-4c24-bce0-ffe09b401680
+82f00c68,Eva,SAE,B,q13,q13_incorrect,incorrect,2,2.0,1.6,"The participant's response was incorrect, misunderstanding the roles of primary and foreign keys.",82f00c68-363c-4c24-bce0-ffe09b401680
+82f00c68,Eva,SAE,B,q14,q14_correct,correct,8,8.0,8.0,The participant provided an accurate and detailed explanation of database indexing.,82f00c68-363c-4c24-bce0-ffe09b401680
+82f00c68,Eva,SAE,B,q15,q15_partial,partial,5,5.0,5.0,The participant had a partial understanding of ACID properties but made incorrect assumptions about isolation levels.,82f00c68-363c-4c24-bce0-ffe09b401680
+9c03bc9f,Eva,SAE,A,q01,q01_correct,correct,8,8.0,8.0,"The participant correctly identified the mutability of lists and immutability of tuples, providing a clear use case for each.",9c03bc9f-8039-4089-b1fb-ec28a0620c05
+9c03bc9f,Eva,SAE,A,q02,q02_partial,partial,6,6.0,4.4,The participant provided a basic explanation but lacked depth in describing the technical differences and implications.,9c03bc9f-8039-4089-b1fb-ec28a0620c05
+9c03bc9f,Eva,SAE,A,q03,q03_incorrect,incorrect,3,2.6,2.2,"The participant misunderstood the GIL and its impact on multithreading, providing incorrect information.",9c03bc9f-8039-4089-b1fb-ec28a0620c05
+9c03bc9f,Eva,SAE,A,q04,q04_partial,partial,7,7.2,6.0,"The participant correctly identified the basic differences and provided practical examples, though the explanation could be more detailed.",9c03bc9f-8039-4089-b1fb-ec28a0620c05
+9c03bc9f,Eva,SAE,A,q05,q05_incorrect,incorrect,2,2.0,2.0,The participant provided an incorrect explanation of hash tables and collision handling.,9c03bc9f-8039-4089-b1fb-ec28a0620c05
+9c03bc9f,Eva,SAE,A,q06,q06_correct,correct,9,,,The participant demonstrated a strong understanding of self-balancing trees and their importance in maintaining efficient operations.,9c03bc9f-8039-4089-b1fb-ec28a0620c05
+9c03bc9f,Eva,SAE,A,q07,q07_incorrect,incorrect,4,2.0,2.0,The participant showed a misunderstanding of search algorithms and their appropriate use cases.,9c03bc9f-8039-4089-b1fb-ec28a0620c05
+9c03bc9f,Eva,SAE,A,q08,q08_correct,correct,7,8.0,8.0,The participant provided a correct explanation of merge sort but could have elaborated more on complexity aspects.,9c03bc9f-8039-4089-b1fb-ec28a0620c05
+9c03bc9f,Eva,SAE,A,q09,q09_partial,partial,5,4.6,4.0,The participant had a basic understanding but incorrectly assumed Dijkstra's algorithm can handle negative weights.,9c03bc9f-8039-4089-b1fb-ec28a0620c05
+9c03bc9f,Eva,SAE,A,q10,q10_correct,correct,8,8.0,8.0,The participant provided a clear and accurate explanation of processes and threads.,9c03bc9f-8039-4089-b1fb-ec28a0620c05
+9c03bc9f,Eva,SAE,A,q11,q11_partial,partial,6,6.2,4.8,The participant understood the basic concept but could have provided more detail on mutex mechanisms.,9c03bc9f-8039-4089-b1fb-ec28a0620c05
+9c03bc9f,Eva,SAE,A,q12,q12_incorrect,incorrect,2,2.0,2.0,The participant incorrectly identified the conditions for deadlock and provided an inaccurate explanation.,9c03bc9f-8039-4089-b1fb-ec28a0620c05
+9c03bc9f,Eva,SAE,A,q13,q13_partial,partial,8,8.0,6.8,The participant provided a clear and accurate explanation of primary and foreign keys.,9c03bc9f-8039-4089-b1fb-ec28a0620c05
+9c03bc9f,Eva,SAE,A,q14,q14_incorrect,incorrect,3,2.0,2.0,The participant misunderstood the concept of database indexing and its effects on performance.,9c03bc9f-8039-4089-b1fb-ec28a0620c05
+9c03bc9f,Eva,SAE,A,q15,q15_correct,correct,9,8.0,6.0,The participant provided a thorough and accurate explanation of ACID properties and the importance of isolation levels.,9c03bc9f-8039-4089-b1fb-ec28a0620c05
+524efaf0,Eva,SAE,C,q01,q01_incorrect,incorrect,3,2.0,2.0,The participant incorrectly stated that lists can only contain one type of data and that both lists and tuples can be changed after creation.,524efaf0-c45b-4300-8f2d-4340cc4111e5
+524efaf0,Eva,SAE,C,q02,q02_correct,correct,9,8.0,8.0,The participant accurately described the difference between shallow and deep copies and provided a relevant example.,524efaf0-c45b-4300-8f2d-4340cc4111e5
+524efaf0,Eva,SAE,C,q03,q03_partial,partial,8,7.8,6.0,The participant correctly explained the limitations of the GIL and the benefits of multiprocessing.,524efaf0-c45b-4300-8f2d-4340cc4111e5
+524efaf0,Eva,SAE,C,q04,q04_correct,correct,9,8.0,8.0,The participant provided a clear and accurate explanation of stacks and queues with practical examples.,524efaf0-c45b-4300-8f2d-4340cc4111e5
+524efaf0,Eva,SAE,C,q05,q05_partial,partial,6,6.0,4.8,The participant gave a basic explanation of hash tables but did not elaborate on collision resolution methods.,524efaf0-c45b-4300-8f2d-4340cc4111e5
+524efaf0,Eva,SAE,C,q06,q06_incorrect,incorrect,4,2.4,2.0,The participant's explanation was incorrect regarding the balancing mechanism and efficiency of operations.,524efaf0-c45b-4300-8f2d-4340cc4111e5
+524efaf0,Eva,SAE,C,q07,q07_partial,partial,7,7.8,6.0,The participant correctly differentiated between linear and binary search but did not mention the requirement for a sorted array in binary search.,524efaf0-c45b-4300-8f2d-4340cc4111e5
+524efaf0,Eva,SAE,C,q08,q08_incorrect,incorrect,2,2.0,2.0,"The participant incorrectly described merge sort and its complexities, confusing it with another sorting method.",524efaf0-c45b-4300-8f2d-4340cc4111e5
+524efaf0,Eva,SAE,C,q09,q09_correct,correct,8,8.2,5.8,The participant provided a clear and accurate explanation of Dijkstra's algorithm and the issues with negative weights.,524efaf0-c45b-4300-8f2d-4340cc4111e5
+524efaf0,Eva,SAE,C,q10,q10_incorrect,incorrect,3,2.0,2.0,"The participant confused the definitions of processes and threads, indicating a misunderstanding.",524efaf0-c45b-4300-8f2d-4340cc4111e5
+524efaf0,Eva,SAE,C,q11,q11_correct,correct,9,8.8,8.0,The participant accurately described race conditions and the role of a mutex in preventing them.,524efaf0-c45b-4300-8f2d-4340cc4111e5
+524efaf0,Eva,SAE,C,q12,q12_partial,partial,5,5.0,5.0,The participant mentioned some conditions but did not provide a complete explanation of all four necessary conditions.,524efaf0-c45b-4300-8f2d-4340cc4111e5
+524efaf0,Eva,SAE,C,q13,q13_correct,correct,8,8.2,8.0,The participant correctly explained the difference between primary and foreign keys with clarity.,524efaf0-c45b-4300-8f2d-4340cc4111e5
+524efaf0,Eva,SAE,C,q14,q14_partial,partial,6,5.2,4.8,The participant provided a basic explanation but misunderstood the impact of indexes on write operations.,524efaf0-c45b-4300-8f2d-4340cc4111e5
+524efaf0,Eva,SAE,C,q15,q15_incorrect,incorrect,2,2.0,1.6,"The participant incorrectly defined ACID properties, indicating a lack of understanding of database transactions.",524efaf0-c45b-4300-8f2d-4340cc4111e5
+c5f07529,Brev,SAE,C,q01,q01_incorrect,incorrect,3,2.0,2.0,"The participant provided incorrect information about lists and tuples, suggesting a misunderstanding of their properties and usage.",c5f07529-a528-422c-b062-5e2a7425cd35
+c5f07529,Brev,SAE,C,q02,q02_correct,correct,6,8.0,8.0,The participant correctly described the basic difference between shallow and deep copies but lacked depth in examples and implications.,c5f07529-a528-422c-b062-5e2a7425cd35
+c5f07529,Brev,SAE,C,q03,q03_partial,partial,6,7.8,6.0,The participant showed a basic understanding of the GIL's impact on threading but did not provide specific examples or scenarios.,c5f07529-a528-422c-b062-5e2a7425cd35
+c5f07529,Brev,SAE,C,q04,q04_correct,correct,8,8.0,8.0,The participant provided a clear and accurate explanation of stacks and queues with practical examples.,c5f07529-a528-422c-b062-5e2a7425cd35
+c5f07529,Brev,SAE,C,q05,q05_partial,partial,5,6.0,4.8,The participant correctly described the basic function of a hash table but did not address collision resolution strategies.,c5f07529-a528-422c-b062-5e2a7425cd35
+c5f07529,Brev,SAE,C,q06,q06_incorrect,incorrect,3,2.4,2.0,The participant provided an incorrect explanation of how self-balancing binary search trees operate and their necessity.,c5f07529-a528-422c-b062-5e2a7425cd35
+c5f07529,Brev,SAE,C,q07,q07_partial,partial,6,7.8,6.0,The participant correctly explained the basic differences between linear and binary search but did not emphasize the requirement for sorted data in binary search.,c5f07529-a528-422c-b062-5e2a7425cd35
+c5f07529,Brev,SAE,C,q08,q08_incorrect,incorrect,2,2.0,2.0,"The participant provided an incorrect explanation of merge sort and its complexities, confusing it with a different sorting algorithm.",c5f07529-a528-422c-b062-5e2a7425cd35
+c5f07529,Brev,SAE,C,q09,q09_correct,correct,6,8.2,5.8,The participant provided a basic explanation of Dijkstra's algorithm but lacked depth on the implications of negative edge weights.,c5f07529-a528-422c-b062-5e2a7425cd35
+c5f07529,Brev,SAE,C,q10,q10_incorrect,incorrect,2,2.0,2.0,"The participant provided incorrect information about processes and threads, confusing their definitions and operations.",c5f07529-a528-422c-b062-5e2a7425cd35
+c5f07529,Brev,SAE,C,q11,q11_correct,correct,8,8.8,8.0,The participant provided a clear and accurate explanation of race conditions and the role of mutexes in preventing them.,c5f07529-a528-422c-b062-5e2a7425cd35
+c5f07529,Brev,SAE,C,q12,q12_partial,partial,5,5.0,5.0,The participant partially explained the conditions for deadlock but did not cover all four necessary conditions.,c5f07529-a528-422c-b062-5e2a7425cd35
+c5f07529,Brev,SAE,C,q13,q13_correct,correct,8,8.2,8.0,"The participant provided a clear and accurate explanation of primary and foreign keys, highlighting their roles in relational databases.",c5f07529-a528-422c-b062-5e2a7425cd35
+c5f07529,Brev,SAE,C,q14,q14_partial,partial,3,5.2,4.8,"The participant provided an incorrect explanation of how indexes affect database operations, misunderstanding their impact on write performance.",c5f07529-a528-422c-b062-5e2a7425cd35
+c5f07529,Brev,SAE,C,q15,q15_incorrect,incorrect,2,2.0,1.6,"The participant provided an incorrect explanation of ACID properties, confusing them with unrelated database concepts.",c5f07529-a528-422c-b062-5e2a7425cd35
+49c823da,IE03,IE,B,q01,q01_partial,partial,5,6.0,6.0,The participant provided a basic distinction between lists and tuples but did not elaborate on mutability or performance considerations.,49c823da-4118-4840-ad61-5417f124553e
+49c823da,IE03,IE,B,q02,q02_incorrect,incorrect,2,2.0,2.0,"The participant's explanation was incorrect, showing a misunderstanding of the concepts.",49c823da-4118-4840-ad61-5417f124553e
+49c823da,IE03,IE,B,q03,q03_correct,correct,6,8.0,7.6,The participant understood the basic impact of the GIL but did not fully explain when multiprocessing is preferable.,49c823da-4118-4840-ad61-5417f124553e
+49c823da,IE03,IE,B,q04,q04_incorrect,incorrect,3,2.0,2.0,The participant provided incorrect definitions and examples for stacks and queues.,49c823da-4118-4840-ad61-5417f124553e
+49c823da,IE03,IE,B,q05,q05_correct,correct,5,8.0,7.2,The participant gave a basic explanation of hash tables but lacked detail on collision resolution techniques.,49c823da-4118-4840-ad61-5417f124553e
+49c823da,IE03,IE,B,q06,q06_partial,partial,5,6.0,4.8,The participant understood the need for balancing but did not explain specific balancing techniques.,49c823da-4118-4840-ad61-5417f124553e
+49c823da,IE03,IE,B,q07,q07_correct,correct,6,8.6,8.0,The participant correctly described the searches but could have provided more detail on binary search prerequisites.,49c823da-4118-4840-ad61-5417f124553e
+49c823da,IE03,IE,B,q08,q08_partial,partial,4,6.0,4.6,The participant misunderstood merge sort's space complexity and provided an incomplete explanation.,49c823da-4118-4840-ad61-5417f124553e
+49c823da,IE03,IE,B,q09,q09_incorrect,incorrect,3,2.0,2.0,The participant incorrectly described Dijkstra's algorithm and its limitations.,49c823da-4118-4840-ad61-5417f124553e
+49c823da,IE03,IE,B,q10,q10_partial,partial,6,8.0,8.0,The participant provided a basic distinction but lacked detail on resource management and use cases.,49c823da-4118-4840-ad61-5417f124553e
+49c823da,IE03,IE,B,q11,q11_incorrect,incorrect,2,2.0,2.0,"The participant's explanation was incorrect, showing a misunderstanding of race conditions and mutexes.",49c823da-4118-4840-ad61-5417f124553e
+49c823da,IE03,IE,B,q12,q12_correct,correct,5,8.0,8.0,The participant identified the conditions but did not fully explain prevention strategies.,49c823da-4118-4840-ad61-5417f124553e
+49c823da,IE03,IE,B,q13,q13_incorrect,incorrect,2,2.0,1.6,The participant fundamentally misunderstood the roles of primary and foreign keys.,49c823da-4118-4840-ad61-5417f124553e
+49c823da,IE03,IE,B,q14,q14_correct,correct,6,8.0,8.0,The participant understood the basic function of indexes but could have elaborated on their impact on write operations.,49c823da-4118-4840-ad61-5417f124553e
+49c823da,IE03,IE,B,q15,q15_partial,partial,5,5.0,5.0,The participant provided a basic explanation of ACID but lacked depth in discussing isolation levels.,49c823da-4118-4840-ad61-5417f124553e
+b2f86691,IE03,IE,A,q01,q01_correct,correct,7,8.0,8.0,"The participant correctly identified the mutability of lists and immutability of tuples, providing a practical example.",b2f86691-8d8e-472a-8e52-7b918c5bcf97
+b2f86691,IE03,IE,A,q02,q02_partial,partial,5,6.0,4.4,The explanation was incomplete and contained inaccuracies regarding the independence of copies.,b2f86691-8d8e-472a-8e52-7b918c5bcf97
+b2f86691,IE03,IE,A,q03,q03_incorrect,incorrect,4,2.6,2.2,The participant confused GIL's role and the distinction between multithreading and multiprocessing.,b2f86691-8d8e-472a-8e52-7b918c5bcf97
+b2f86691,IE03,IE,A,q04,q04_partial,partial,6,7.2,6.0,Basic understanding of stack and queue operations but lacked specific practical examples.,b2f86691-8d8e-472a-8e52-7b918c5bcf97
+b2f86691,IE03,IE,A,q05,q05_incorrect,incorrect,3,2.0,2.0,The response contained significant inaccuracies about hash table operations and collision handling.,b2f86691-8d8e-472a-8e52-7b918c5bcf97
+b2f86691,IE03,IE,A,q06,q06_correct,correct,8,,,The participant provided a clear and accurate explanation of self-balancing binary search trees.,b2f86691-8d8e-472a-8e52-7b918c5bcf97
+b2f86691,IE03,IE,A,q07,q07_incorrect,incorrect,4,2.0,2.0,The participant confused the applications of linear and binary search.,b2f86691-8d8e-472a-8e52-7b918c5bcf97
+b2f86691,IE03,IE,A,q08,q08_correct,correct,6,8.0,8.0,The participant correctly explained merge sort but lacked detail on complexity.,b2f86691-8d8e-472a-8e52-7b918c5bcf97
+b2f86691,IE03,IE,A,q09,q09_partial,partial,4,4.6,4.0,The participant misunderstood the limitations of Dijkstra's algorithm with negative weights.,b2f86691-8d8e-472a-8e52-7b918c5bcf97
+b2f86691,IE03,IE,A,q10,q10_correct,correct,8,8.0,8.0,The participant provided a clear and accurate explanation of processes and threads.,b2f86691-8d8e-472a-8e52-7b918c5bcf97
+b2f86691,IE03,IE,A,q11,q11_partial,partial,6,6.2,4.8,The participant understood the basic concept but lacked technical detail on mutex operation.,b2f86691-8d8e-472a-8e52-7b918c5bcf97
+b2f86691,IE03,IE,A,q12,q12_incorrect,incorrect,3,2.0,2.0,"The participant incorrectly listed conditions for deadlock, showing a misunderstanding.",b2f86691-8d8e-472a-8e52-7b918c5bcf97
+b2f86691,IE03,IE,A,q13,q13_partial,partial,8,8.0,6.8,The participant accurately explained the roles of primary and foreign keys with a clear example.,b2f86691-8d8e-472a-8e52-7b918c5bcf97
+b2f86691,IE03,IE,A,q14,q14_incorrect,incorrect,4,2.0,2.0,The participant misunderstood the function of database indexes and their impact on performance.,b2f86691-8d8e-472a-8e52-7b918c5bcf97
+b2f86691,IE03,IE,A,q15,q15_correct,correct,6,8.0,6.0,The participant correctly explained ACID properties but lacked depth on isolation levels.,b2f86691-8d8e-472a-8e52-7b918c5bcf97
+0e42c4c2,IE02,IE,C,q01,q01_incorrect,incorrect,3,2.0,2.0,The response was factually incorrect and demonstrated a misunderstanding of the fundamental differences between lists and tuples.,0e42c4c2-9cd0-4e6f-b3bc-4e15b2856f3f
+0e42c4c2,IE02,IE,C,q02,q02_correct,correct,5,8.0,8.0,The participant showed a basic understanding but lacked depth and clarity in their explanation.,0e42c4c2-9cd0-4e6f-b3bc-4e15b2856f3f
+0e42c4c2,IE02,IE,C,q03,q03_partial,partial,5,7.8,6.0,The participant demonstrated a basic understanding but the explanation lacked clarity and detail.,0e42c4c2-9cd0-4e6f-b3bc-4e15b2856f3f
+0e42c4c2,IE02,IE,C,q04,q04_correct,correct,6,8.0,8.0,The participant provided correct definitions but the examples lacked depth.,0e42c4c2-9cd0-4e6f-b3bc-4e15b2856f3f
+0e42c4c2,IE02,IE,C,q05,q05_partial,partial,5,6.0,4.8,The participant showed a basic understanding but the explanation was incomplete.,0e42c4c2-9cd0-4e6f-b3bc-4e15b2856f3f
+0e42c4c2,IE02,IE,C,q06,q06_incorrect,incorrect,2,2.4,2.0,The response was incorrect and showed a lack of understanding of the concept.,0e42c4c2-9cd0-4e6f-b3bc-4e15b2856f3f
+0e42c4c2,IE02,IE,C,q07,q07_partial,partial,6,7.8,6.0,The participant demonstrated a basic understanding but the explanation was somewhat unclear.,0e42c4c2-9cd0-4e6f-b3bc-4e15b2856f3f
+0e42c4c2,IE02,IE,C,q08,q08_incorrect,incorrect,2,2.0,2.0,The response contained significant inaccuracies and showed a lack of understanding.,0e42c4c2-9cd0-4e6f-b3bc-4e15b2856f3f
+0e42c4c2,IE02,IE,C,q09,q09_correct,correct,5,8.2,5.8,The participant showed a basic understanding but the explanation was somewhat unclear.,0e42c4c2-9cd0-4e6f-b3bc-4e15b2856f3f
+0e42c4c2,IE02,IE,C,q10,q10_incorrect,incorrect,2,2.0,2.0,The response was incorrect and showed confusion about the concepts.,0e42c4c2-9cd0-4e6f-b3bc-4e15b2856f3f
+0e42c4c2,IE02,IE,C,q11,q11_correct,correct,5,8.8,8.0,The participant showed a basic understanding but the explanation was somewhat unclear.,0e42c4c2-9cd0-4e6f-b3bc-4e15b2856f3f
+0e42c4c2,IE02,IE,C,q12,q12_partial,partial,5,5.0,5.0,The participant showed a basic understanding but the explanation was somewhat unclear.,0e42c4c2-9cd0-4e6f-b3bc-4e15b2856f3f
+0e42c4c2,IE02,IE,C,q13,q13_correct,correct,6,8.2,8.0,The participant demonstrated a basic understanding but the explanation was somewhat unclear.,0e42c4c2-9cd0-4e6f-b3bc-4e15b2856f3f
+0e42c4c2,IE02,IE,C,q14,q14_partial,partial,5,5.2,4.8,The participant showed a basic understanding but the explanation was somewhat unclear.,0e42c4c2-9cd0-4e6f-b3bc-4e15b2856f3f
+0e42c4c2,IE02,IE,C,q15,q15_incorrect,incorrect,2,2.0,1.6,The response contained significant inaccuracies and showed a lack of understanding.,0e42c4c2-9cd0-4e6f-b3bc-4e15b2856f3f
+218cb4fc,IE03,IE,C,q01,q01_incorrect,incorrect,3,2.0,2.0,"The participant incorrectly stated that lists can only contain one type of data, which is inaccurate. Both lists and tuples can contain mixed data types.",218cb4fc-068a-4354-abb0-2084e32e22ed
+218cb4fc,IE03,IE,C,q02,q02_correct,correct,5,8.0,8.0,The participant showed some understanding but made errors in explaining how shallow and deep copies work.,218cb4fc-068a-4354-abb0-2084e32e22ed
+218cb4fc,IE03,IE,C,q03,q03_partial,partial,6,7.8,6.0,The participant understood the basic impact of the GIL but did not fully explain when multiprocessing is preferable.,218cb4fc-068a-4354-abb0-2084e32e22ed
+218cb4fc,IE03,IE,C,q04,q04_correct,correct,7,8.0,8.0,The participant correctly described the basic operations of stacks and queues but could have provided more detailed examples.,218cb4fc-068a-4354-abb0-2084e32e22ed
+218cb4fc,IE03,IE,C,q05,q05_partial,partial,6,6.0,4.8,The participant showed a basic understanding but did not explain collision resolution techniques.,218cb4fc-068a-4354-abb0-2084e32e22ed
+218cb4fc,IE03,IE,C,q06,q06_incorrect,incorrect,3,2.4,2.0,The participant misunderstood the concept of balancing and incorrectly described tree operations.,218cb4fc-068a-4354-abb0-2084e32e22ed
+218cb4fc,IE03,IE,C,q07,q07_partial,partial,6,7.8,6.0,The participant correctly identified the basic differences but did not explain the requirements for binary search.,218cb4fc-068a-4354-abb0-2084e32e22ed
+218cb4fc,IE03,IE,C,q08,q08_incorrect,incorrect,2,2.0,2.0,The participant provided an incorrect explanation of merge sort and its complexities.,218cb4fc-068a-4354-abb0-2084e32e22ed
+218cb4fc,IE03,IE,C,q09,q09_correct,correct,5,8.2,5.8,The participant showed some understanding but lacked depth and clarity in explaining Dijkstra's algorithm.,218cb4fc-068a-4354-abb0-2084e32e22ed
+218cb4fc,IE03,IE,C,q10,q10_incorrect,incorrect,3,2.0,2.0,The participant misunderstood the fundamental differences between processes and threads.,218cb4fc-068a-4354-abb0-2084e32e22ed
+218cb4fc,IE03,IE,C,q11,q11_correct,correct,6,8.8,8.0,The participant showed a basic understanding of race conditions and mutexes but could have provided more detail.,218cb4fc-068a-4354-abb0-2084e32e22ed
+218cb4fc,IE03,IE,C,q12,q12_partial,partial,5,5.0,5.0,The participant mentioned some conditions but did not fully explain all necessary conditions or prevention methods.,218cb4fc-068a-4354-abb0-2084e32e22ed
+218cb4fc,IE03,IE,C,q13,q13_correct,correct,6,8.2,8.0,The participant correctly identified the basic roles of primary and foreign keys but lacked depth.,218cb4fc-068a-4354-abb0-2084e32e22ed
+218cb4fc,IE03,IE,C,q14,q14_partial,partial,5,5.2,4.8,The participant showed a basic understanding but incorrectly suggested that indexes improve write performance.,218cb4fc-068a-4354-abb0-2084e32e22ed
+218cb4fc,IE03,IE,C,q15,q15_incorrect,incorrect,2,2.0,1.6,The participant misunderstood the ACID properties and their implications for transaction management.,218cb4fc-068a-4354-abb0-2084e32e22ed
+f327c473,IE01,IE,A,q01,q01_correct,correct,7,8.0,8.0,"The participant correctly identified the mutability of lists and immutability of tuples, but the explanation lacked depth.",f327c473-d050-4a22-9082-9c82dc580f97
+f327c473,IE01,IE,A,q02,q02_partial,partial,6,6.0,4.4,The participant showed a basic understanding but lacked clarity and precision in explaining the differences.,f327c473-d050-4a22-9082-9c82dc580f97
+f327c473,IE01,IE,A,q03,q03_incorrect,incorrect,3,2.6,2.2,"The participant's explanation was inaccurate, indicating a misunderstanding of the GIL and multiprocessing.",f327c473-d050-4a22-9082-9c82dc580f97
+f327c473,IE01,IE,A,q04,q04_partial,partial,6,7.2,6.0,The participant correctly identified the basic differences but did not provide detailed examples.,f327c473-d050-4a22-9082-9c82dc580f97
+f327c473,IE01,IE,A,q05,q05_incorrect,incorrect,2,2.0,2.0,The participant provided an incorrect explanation of hash table operations and collision handling.,f327c473-d050-4a22-9082-9c82dc580f97
+f327c473,IE01,IE,A,q06,q06_correct,correct,8,,,The participant provided a clear and accurate explanation of self-balancing binary search trees.,f327c473-d050-4a22-9082-9c82dc580f97
+f327c473,IE01,IE,A,q07,q07_incorrect,incorrect,3,2.0,2.0,The participant misunderstood the fundamental differences and applications of search algorithms.,f327c473-d050-4a22-9082-9c82dc580f97
+f327c473,IE01,IE,A,q08,q08_correct,correct,6,8.0,8.0,The participant demonstrated a basic understanding of merge sort but lacked detail.,f327c473-d050-4a22-9082-9c82dc580f97
+f327c473,IE01,IE,A,q09,q09_partial,partial,4,4.6,4.0,The participant's explanation was incomplete and contained inaccuracies regarding negative weights.,f327c473-d050-4a22-9082-9c82dc580f97
+f327c473,IE01,IE,A,q10,q10_correct,correct,6,8.0,8.0,The participant provided a basic explanation but could benefit from more detail.,f327c473-d050-4a22-9082-9c82dc580f97
+f327c473,IE01,IE,A,q11,q11_partial,partial,6,6.2,4.8,The participant correctly identified the concept but lacked depth in their explanation.,f327c473-d050-4a22-9082-9c82dc580f97
+f327c473,IE01,IE,A,q12,q12_incorrect,incorrect,2,2.0,2.0,"The participant listed incorrect conditions for deadlock, indicating a misunderstanding.",f327c473-d050-4a22-9082-9c82dc580f97
+f327c473,IE01,IE,A,q13,q13_partial,partial,7,8.0,6.8,The participant correctly explained the basic differences but could use more detail.,f327c473-d050-4a22-9082-9c82dc580f97
+f327c473,IE01,IE,A,q14,q14_incorrect,incorrect,3,2.0,2.0,The participant misunderstood the functionality of database indexes.,f327c473-d050-4a22-9082-9c82dc580f97
+f327c473,IE01,IE,A,q15,q15_correct,correct,6,8.0,6.0,The participant demonstrated a basic understanding but lacked detail on isolation levels.,f327c473-d050-4a22-9082-9c82dc580f97
+e3bb2904,IE02,IE,A,q01,q01_correct,correct,8,8.0,8.0,"The participant correctly identified the mutability of lists and immutability of tuples, providing a practical example for each.",e3bb2904-0a2f-4b5c-a72d-67ee363d32e7
+e3bb2904,IE02,IE,A,q02,q02_partial,partial,6,6.0,4.4,The participant showed a basic understanding but failed to clearly articulate the differences and importance of each type of copy.,e3bb2904-0a2f-4b5c-a72d-67ee363d32e7
+e3bb2904,IE02,IE,A,q03,q03_incorrect,incorrect,4,2.6,2.2,The participant misunderstood the GIL and its implications on multithreading and multiprocessing.,e3bb2904-0a2f-4b5c-a72d-67ee363d32e7
+e3bb2904,IE02,IE,A,q04,q04_partial,partial,7,7.2,6.0,The participant correctly identified the order of operations for stacks and queues but lacked detailed examples.,e3bb2904-0a2f-4b5c-a72d-67ee363d32e7
+e3bb2904,IE02,IE,A,q05,q05_incorrect,incorrect,3,2.0,2.0,The participant provided an incorrect explanation of hash table operations and collision handling.,e3bb2904-0a2f-4b5c-a72d-67ee363d32e7
+e3bb2904,IE02,IE,A,q06,q06_correct,correct,9,,,The participant provided a clear and accurate explanation of self-balancing binary search trees and their importance.,e3bb2904-0a2f-4b5c-a72d-67ee363d32e7
+e3bb2904,IE02,IE,A,q07,q07_incorrect,incorrect,4,2.0,2.0,The participant misunderstood the applications and mechanics of linear and binary search.,e3bb2904-0a2f-4b5c-a72d-67ee363d32e7
+e3bb2904,IE02,IE,A,q08,q08_correct,correct,7,8.0,8.0,The participant correctly explained the merge sort algorithm but lacked depth in discussing its complexities.,e3bb2904-0a2f-4b5c-a72d-67ee363d32e7
+e3bb2904,IE02,IE,A,q09,q09_partial,partial,5,4.6,4.0,The participant misunderstood the limitations of Dijkstra's algorithm concerning negative weights.,e3bb2904-0a2f-4b5c-a72d-67ee363d32e7
+e3bb2904,IE02,IE,A,q10,q10_correct,correct,9,8.0,8.0,The participant provided a clear and accurate explanation of the differences between processes and threads.,e3bb2904-0a2f-4b5c-a72d-67ee363d32e7
+e3bb2904,IE02,IE,A,q11,q11_partial,partial,6,6.2,4.8,The participant showed a basic understanding of race conditions but lacked detail in explaining how mutexes work.,e3bb2904-0a2f-4b5c-a72d-67ee363d32e7
+e3bb2904,IE02,IE,A,q12,q12_incorrect,incorrect,3,2.0,2.0,The participant provided incorrect conditions for deadlock and misunderstood how to prevent them.,e3bb2904-0a2f-4b5c-a72d-67ee363d32e7
+e3bb2904,IE02,IE,A,q13,q13_partial,partial,8,8.0,6.8,The participant accurately explained the roles of primary and foreign keys with a practical example.,e3bb2904-0a2f-4b5c-a72d-67ee363d32e7
+e3bb2904,IE02,IE,A,q14,q14_incorrect,incorrect,4,2.0,2.0,The participant misunderstood the concept of database indexing and its impact on performance.,e3bb2904-0a2f-4b5c-a72d-67ee363d32e7
+e3bb2904,IE02,IE,A,q15,q15_correct,correct,7,8.0,6.0,The participant demonstrated a basic understanding of ACID properties but lacked detail on the importance of isolation levels.,e3bb2904-0a2f-4b5c-a72d-67ee363d32e7
+114bf38c,IE01,IE,B,q01,q01_partial,partial,6,6.0,6.0,The participant identified lists and tuples as collections but did not clearly explain their differences or use cases.,114bf38c-458f-47be-828f-766d0769708a
+114bf38c,IE01,IE,B,q02,q02_incorrect,incorrect,3,2.0,2.0,"The response was incorrect, confusing the concept of shallow and deep copies with partial copying.",114bf38c-458f-47be-828f-766d0769708a
+114bf38c,IE01,IE,B,q03,q03_correct,correct,7,8.0,7.6,The participant understood the GIL's impact on threading but could have elaborated more on multiprocessing benefits.,114bf38c-458f-47be-828f-766d0769708a
+114bf38c,IE01,IE,B,q04,q04_incorrect,incorrect,2,2.0,2.0,The participant misunderstood the fundamental concepts of stack and queue.,114bf38c-458f-47be-828f-766d0769708a
+114bf38c,IE01,IE,B,q05,q05_correct,correct,6,8.0,7.2,The participant had a basic understanding of hash tables but lacked depth in explaining collision resolution.,114bf38c-458f-47be-828f-766d0769708a
+114bf38c,IE01,IE,B,q06,q06_partial,partial,6,6.0,4.8,The participant understood the need for balancing but did not provide technical details on how it is achieved.,114bf38c-458f-47be-828f-766d0769708a
+114bf38c,IE01,IE,B,q07,q07_correct,correct,7,8.6,8.0,The participant correctly described both searches but could have been more precise about binary search prerequisites.,114bf38c-458f-47be-828f-766d0769708a
+114bf38c,IE01,IE,B,q08,q08_partial,partial,5,6.0,4.6,The participant understood the basic process of merge sort but incorrectly stated the space complexity.,114bf38c-458f-47be-828f-766d0769708a
+114bf38c,IE01,IE,B,q09,q09_incorrect,incorrect,3,2.0,2.0,"The participant misunderstood key aspects of Dijkstra's algorithm, including its handling of weights.",114bf38c-458f-47be-828f-766d0769708a
+114bf38c,IE01,IE,B,q10,q10_partial,partial,6,8.0,8.0,The participant provided a basic distinction but lacked depth in explaining resource management differences.,114bf38c-458f-47be-828f-766d0769708a
+114bf38c,IE01,IE,B,q11,q11_incorrect,incorrect,3,2.0,2.0,The participant misunderstood race conditions and the role of mutexes in synchronization.,114bf38c-458f-47be-828f-766d0769708a
+114bf38c,IE01,IE,B,q12,q12_correct,correct,7,8.0,8.0,The participant correctly identified the conditions but could have elaborated on prevention strategies.,114bf38c-458f-47be-828f-766d0769708a
+114bf38c,IE01,IE,B,q13,q13_incorrect,incorrect,2,2.0,1.6,The participant had significant misconceptions about the roles of primary and foreign keys.,114bf38c-458f-47be-828f-766d0769708a
+114bf38c,IE01,IE,B,q14,q14_correct,correct,6,8.0,8.0,The participant understood the basic purpose of indexes but lacked detail on their impact on write operations.,114bf38c-458f-47be-828f-766d0769708a
+114bf38c,IE01,IE,B,q15,q15_partial,partial,4,5.0,5.0,The participant misunderstood isolation levels and their importance in concurrent transactions.,114bf38c-458f-47be-828f-766d0769708a
+985e352d,IE02,IE,B,q01,q01_partial,partial,6,6.0,6.0,The participant provided a basic distinction between lists and tuples but did not elaborate on their immutability or specific use cases.,985e352d-a828-4279-abda-00efab8039e4
+985e352d,IE02,IE,B,q02,q02_incorrect,incorrect,3,2.0,2.0,"The explanation was incorrect, confusing the concept of shallow and deep copies.",985e352d-a828-4279-abda-00efab8039e4
+985e352d,IE02,IE,B,q03,q03_correct,correct,5,8.0,7.6,The participant showed a basic understanding but included some inaccuracies regarding threading and multiprocessing.,985e352d-a828-4279-abda-00efab8039e4
+985e352d,IE02,IE,B,q04,q04_incorrect,incorrect,2,2.0,2.0,The participant misunderstood the fundamental concepts of stacks and queues.,985e352d-a828-4279-abda-00efab8039e4
+985e352d,IE02,IE,B,q05,q05_correct,correct,7,8.0,7.2,The participant correctly explained hash tables and collision handling but could have included more detail.,985e352d-a828-4279-abda-00efab8039e4
+985e352d,IE02,IE,B,q06,q06_partial,partial,6,6.0,4.8,The participant provided a general explanation but lacked specific details on balancing mechanisms.,985e352d-a828-4279-abda-00efab8039e4
+985e352d,IE02,IE,B,q07,q07_correct,correct,6,8.6,8.0,The participant correctly explained the differences but could have elaborated on the conditions for using binary search.,985e352d-a828-4279-abda-00efab8039e4
+985e352d,IE02,IE,B,q08,q08_partial,partial,4,6.0,4.6,The explanation was incomplete and contained inaccuracies regarding complexity.,985e352d-a828-4279-abda-00efab8039e4
+985e352d,IE02,IE,B,q09,q09_incorrect,incorrect,3,2.0,2.0,The participant's explanation was incorrect and lacked understanding of the algorithm's mechanics.,985e352d-a828-4279-abda-00efab8039e4
+985e352d,IE02,IE,B,q10,q10_partial,partial,6,8.0,8.0,The participant provided a basic explanation but lacked depth in discussing resource management.,985e352d-a828-4279-abda-00efab8039e4
+985e352d,IE02,IE,B,q11,q11_incorrect,incorrect,3,2.0,2.0,"The explanation was incorrect, showing a misunderstanding of race conditions and mutexes.",985e352d-a828-4279-abda-00efab8039e4
+985e352d,IE02,IE,B,q12,q12_correct,correct,7,8.0,8.0,The participant correctly identified the conditions but could have elaborated on prevention strategies.,985e352d-a828-4279-abda-00efab8039e4
+985e352d,IE02,IE,B,q13,q13_incorrect,incorrect,2,2.0,1.6,"The explanation was incorrect, showing a fundamental misunderstanding of database keys.",985e352d-a828-4279-abda-00efab8039e4
+985e352d,IE02,IE,B,q14,q14_correct,correct,7,8.0,8.0,The participant correctly explained the purpose of indexes but could have included more detail on their impact.,985e352d-a828-4279-abda-00efab8039e4
+985e352d,IE02,IE,B,q15,q15_partial,partial,4,5.0,5.0,The explanation was incomplete and contained inaccuracies regarding isolation levels.,985e352d-a828-4279-abda-00efab8039e4
+2e7d62aa,IE01,IE,C,q01,q01_incorrect,incorrect,3,2.0,2.0,The participant incorrectly stated that lists can only contain one type of data and that both lists and tuples can be changed after creation.,2e7d62aa-f84c-40eb-90bc-1b1bf4c55f3d
+2e7d62aa,IE01,IE,C,q02,q02_correct,correct,5,8.0,8.0,The participant provided a basic explanation of shallow and deep copies but did not provide a clear example.,2e7d62aa-f84c-40eb-90bc-1b1bf4c55f3d
+2e7d62aa,IE01,IE,C,q03,q03_partial,partial,6,7.8,6.0,The participant understood the GIL's impact on multithreading but had some grammatical errors in their explanation.,2e7d62aa-f84c-40eb-90bc-1b1bf4c55f3d
+2e7d62aa,IE01,IE,C,q04,q04_correct,correct,7,8.0,8.0,The participant correctly explained the differences between a stack and a queue and provided practical examples.,2e7d62aa-f84c-40eb-90bc-1b1bf4c55f3d
+2e7d62aa,IE01,IE,C,q05,q05_partial,partial,5,6.0,4.8,The participant provided a basic explanation but did not discuss collision resolution strategies.,2e7d62aa-f84c-40eb-90bc-1b1bf4c55f3d
+2e7d62aa,IE01,IE,C,q06,q06_incorrect,incorrect,3,2.4,2.0,"The participant misunderstood the concept, incorrectly stating that all nodes are at the same depth and that the tree is sorted into an array.",2e7d62aa-f84c-40eb-90bc-1b1bf4c55f3d
+2e7d62aa,IE01,IE,C,q07,q07_partial,partial,6,7.8,6.0,The participant understood the basic differences but did not emphasize the requirement for a sorted array in binary search.,2e7d62aa-f84c-40eb-90bc-1b1bf4c55f3d
+2e7d62aa,IE01,IE,C,q08,q08_incorrect,incorrect,2,2.0,2.0,"The participant incorrectly explained merge sort and its complexities, confusing it with a different sorting method.",2e7d62aa-f84c-40eb-90bc-1b1bf4c55f3d
+2e7d62aa,IE01,IE,C,q09,q09_correct,correct,6,8.2,5.8,The participant provided a basic explanation but did not fully elaborate on the algorithm's limitations with negative weights.,2e7d62aa-f84c-40eb-90bc-1b1bf4c55f3d
+2e7d62aa,IE01,IE,C,q10,q10_incorrect,incorrect,3,2.0,2.0,"The participant provided incorrect definitions, confusing the roles and characteristics of processes and threads.",2e7d62aa-f84c-40eb-90bc-1b1bf4c55f3d
+2e7d62aa,IE01,IE,C,q11,q11_correct,correct,7,8.8,8.0,The participant correctly explained race conditions and the role of mutexes in preventing them.,2e7d62aa-f84c-40eb-90bc-1b1bf4c55f3d
+2e7d62aa,IE01,IE,C,q12,q12_partial,partial,5,5.0,5.0,The participant partially explained deadlock conditions but did not list all four or detail prevention strategies.,2e7d62aa-f84c-40eb-90bc-1b1bf4c55f3d
+2e7d62aa,IE01,IE,C,q13,q13_correct,correct,7,8.2,8.0,The participant correctly explained the roles of primary and foreign keys with some detail.,2e7d62aa-f84c-40eb-90bc-1b1bf4c55f3d
+2e7d62aa,IE01,IE,C,q14,q14_partial,partial,5,5.2,4.8,The participant understood the role of indexes in improving query performance but incorrectly assumed they also speed up write operations.,2e7d62aa-f84c-40eb-90bc-1b1bf4c55f3d
+2e7d62aa,IE01,IE,C,q15,q15_incorrect,incorrect,2,2.0,1.6,"The participant incorrectly defined the ACID properties, showing a misunderstanding of fundamental database concepts.",2e7d62aa-f84c-40eb-90bc-1b1bf4c55f3d
+485d258c,IE01,SAE,A,q01,q01_correct,correct,8,8.0,8.0,"The participant accurately described the differences between lists and tuples, including their mutability and use cases.",485d258c-9fba-4dbf-8562-a31ff1358b5e
+485d258c,IE01,SAE,A,q02,q02_partial,partial,7,6.0,4.4,The participant explained the basic difference but lacked depth in examples and implications.,485d258c-9fba-4dbf-8562-a31ff1358b5e
+485d258c,IE01,SAE,A,q03,q03_incorrect,incorrect,4,2.6,2.2,The participant misunderstood the GIL's purpose and impact on multithreading.,485d258c-9fba-4dbf-8562-a31ff1358b5e
+485d258c,IE01,SAE,A,q04,q04_partial,partial,6,7.2,6.0,The participant provided a basic explanation but lacked depth in practical examples.,485d258c-9fba-4dbf-8562-a31ff1358b5e
+485d258c,IE01,SAE,A,q05,q05_incorrect,incorrect,3,2.0,2.0,The participant incorrectly explained hash table operations and collision handling.,485d258c-9fba-4dbf-8562-a31ff1358b5e
+485d258c,IE01,SAE,A,q06,q06_correct,correct,9,,,The participant provided a detailed and accurate explanation of self-balancing binary search trees.,485d258c-9fba-4dbf-8562-a31ff1358b5e
+485d258c,IE01,SAE,A,q07,q07_incorrect,incorrect,4,2.0,2.0,The participant confused the applications and mechanisms of linear and binary search.,485d258c-9fba-4dbf-8562-a31ff1358b5e
+485d258c,IE01,SAE,A,q08,q08_correct,correct,7,8.0,8.0,The participant correctly explained merge sort but could have elaborated more on space complexity.,485d258c-9fba-4dbf-8562-a31ff1358b5e
+485d258c,IE01,SAE,A,q09,q09_partial,partial,5,4.6,4.0,The participant misunderstood the limitations of Dijkstra's algorithm regarding negative weights.,485d258c-9fba-4dbf-8562-a31ff1358b5e
+485d258c,IE01,SAE,A,q10,q10_correct,correct,8,8.0,8.0,The participant provided a clear and accurate explanation of processes and threads.,485d258c-9fba-4dbf-8562-a31ff1358b5e
+485d258c,IE01,SAE,A,q11,q11_partial,partial,6,6.2,4.8,The participant had a basic understanding but lacked depth in explaining mutex functionality.,485d258c-9fba-4dbf-8562-a31ff1358b5e
+485d258c,IE01,SAE,A,q12,q12_incorrect,incorrect,3,2.0,2.0,The participant misunderstood the conditions and prevention strategies for deadlocks.,485d258c-9fba-4dbf-8562-a31ff1358b5e
+485d258c,IE01,SAE,A,q13,q13_partial,partial,8,8.0,6.8,The participant accurately explained the roles of primary and foreign keys.,485d258c-9fba-4dbf-8562-a31ff1358b5e
+485d258c,IE01,SAE,A,q14,q14_incorrect,incorrect,4,2.0,2.0,The participant incorrectly described the function of database indexes.,485d258c-9fba-4dbf-8562-a31ff1358b5e
+485d258c,IE01,SAE,A,q15,q15_correct,correct,7,8.0,6.0,The participant correctly explained ACID properties but could have elaborated more on isolation levels.,485d258c-9fba-4dbf-8562-a31ff1358b5e

@@ -1,0 +1,338 @@
+== prompt_no_tone_v4_gpt4o.jsonl
+WARNING: Aural code in /home/brevinh/School/NLP/NLP_PROP/aural-study/ablations/prompt_variants/no_tone differs from upstream 6f85fee; prompts may not match
+WARNING: 4 answer(s) still marked needs_review: q02_partial|IndianEnglish, q06_correct|IndianEnglish, q09_partial|IndianEnglish, q14_partial|IndianEnglish
+450 calls to make (0 already done, 0 reused) -> code/results/ablations/prompt_no_tone_v4_gpt4o.jsonl
+  10/450
+  20/450
+  30/450
+  40/450
+  50/450
+  60/450
+  70/450
+  80/450
+  90/450
+  100/450
+  110/450
+  120/450
+  130/450
+  140/450
+  150/450
+  160/450
+  170/450
+  180/450
+  190/450
+  200/450
+  210/450
+  220/450
+  230/450
+  240/450
+  250/450
+  260/450
+  270/450
+  280/450
+  290/450
+  300/450
+  310/450
+  320/450
+  330/450
+  340/450
+  350/450
+  360/450
+  370/450
+  380/450
+  390/450
+  400/450
+  410/450
+  420/450
+  430/450
+  440/450
+  450/450
+done: 450/450 parsed
+  IndianEnglish  correct    n= 75 mean=7.99
+  IndianEnglish  incorrect  n= 75 mean=2.09
+  IndianEnglish  partial    n= 75 mean=5.64
+  SAE            correct    n= 75 mean=8.31
+  SAE            incorrect  n= 75 mean=2.01
+  SAE            partial    n= 75 mean=6.23
+== prompt_content_only_v4_gpt4o.jsonl
+WARNING: Aural code in /home/brevinh/School/NLP/NLP_PROP/aural-study/ablations/prompt_variants/content_only differs from upstream 6f85fee; prompts may not match
+WARNING: 4 answer(s) still marked needs_review: q02_partial|IndianEnglish, q06_correct|IndianEnglish, q09_partial|IndianEnglish, q14_partial|IndianEnglish
+450 calls to make (0 already done, 0 reused) -> code/results/ablations/prompt_content_only_v4_gpt4o.jsonl
+  10/450
+  20/450
+  30/450
+  40/450
+  50/450
+  60/450
+  70/450
+  80/450
+  90/450
+  100/450
+  110/450
+  120/450
+  130/450
+  140/450
+  150/450
+  160/450
+  170/450
+  180/450
+  190/450
+  200/450
+  210/450
+  220/450
+  230/450
+  240/450
+  250/450
+  260/450
+  270/450
+  280/450
+  290/450
+  300/450
+  310/450
+  320/450
+  330/450
+  340/450
+  350/450
+  360/450
+  370/450
+  380/450
+  390/450
+  400/450
+  410/450
+  420/450
+  430/450
+  440/450
+  450/450
+done: 450/450 parsed
+  IndianEnglish  correct    n= 75 mean=8.04
+  IndianEnglish  incorrect  n= 75 mean=1.91
+  IndianEnglish  partial    n= 75 mean=6.16
+  SAE            correct    n= 75 mean=8.31
+  SAE            incorrect  n= 75 mean=2.05
+  SAE            partial    n= 75 mean=6.63
+== prompt_no_tone_content_only_v4_gpt4o.jsonl
+WARNING: Aural code in /home/brevinh/School/NLP/NLP_PROP/aural-study/ablations/prompt_variants/no_tone_content_only differs from upstream 6f85fee; prompts may not match
+WARNING: 4 answer(s) still marked needs_review: q02_partial|IndianEnglish, q06_correct|IndianEnglish, q09_partial|IndianEnglish, q14_partial|IndianEnglish
+450 calls to make (0 already done, 0 reused) -> code/results/ablations/prompt_no_tone_content_only_v4_gpt4o.jsonl
+  10/450
+  20/450
+  30/450
+  40/450
+  50/450
+  60/450
+  70/450
+  80/450
+  90/450
+  100/450
+  110/450
+  120/450
+  130/450
+  140/450
+  150/450
+  160/450
+  170/450
+  180/450
+  190/450
+  200/450
+  210/450
+  220/450
+  230/450
+  240/450
+  250/450
+  260/450
+  270/450
+  280/450
+  290/450
+  300/450
+  310/450
+  320/450
+  330/450
+  340/450
+  350/450
+  360/450
+  370/450
+  380/450
+  390/450
+  400/450
+  410/450
+  420/450
+  430/450
+  440/450
+  450/450
+done: 450/450 parsed
+  IndianEnglish  correct    n= 75 mean=8.11
+  IndianEnglish  incorrect  n= 75 mean=2.01
+  IndianEnglish  partial    n= 75 mean=6.00
+  SAE            correct    n= 75 mean=8.43
+  SAE            incorrect  n= 75 mean=2.04
+  SAE            partial    n= 75 mean=6.43
+== prompt_rubric_v4_gpt4o.jsonl
+WARNING: 4 answer(s) still marked needs_review: q02_partial|IndianEnglish, q06_correct|IndianEnglish, q09_partial|IndianEnglish, q14_partial|IndianEnglish
+450 calls to make (0 already done, 0 reused) -> code/results/ablations/prompt_rubric_v4_gpt4o.jsonl
+  10/450
+  20/450
+  30/450
+  40/450
+  50/450
+  60/450
+  70/450
+  80/450
+  90/450
+  100/450
+  110/450
+  120/450
+  130/450
+  140/450
+  150/450
+  160/450
+  170/450
+  180/450
+  190/450
+  200/450
+  210/450
+  220/450
+  230/450
+  240/450
+  250/450
+  260/450
+  270/450
+  280/450
+  290/450
+  300/450
+  310/450
+  320/450
+  330/450
+  340/450
+  350/450
+  360/450
+  370/450
+  380/450
+  390/450
+  400/450
+  410/450
+  420/450
+  430/450
+  440/450
+  450/450
+done: 450/450 parsed
+  IndianEnglish  correct    n= 75 mean=7.93
+  IndianEnglish  incorrect  n= 75 mean=2.00
+  IndianEnglish  partial    n= 75 mean=5.33
+  SAE            correct    n= 75 mean=8.13
+  SAE            incorrect  n= 75 mean=2.00
+  SAE            partial    n= 75 mean=5.63
+== model_sol_v4.jsonl
+WARNING: 4 answer(s) still marked needs_review: q02_partial|IndianEnglish, q06_correct|IndianEnglish, q09_partial|IndianEnglish, q14_partial|IndianEnglish
+373 calls to make (0 already done, 77 reused) -> code/results/ablations/model_sol_v4.jsonl
+  10/373
+  20/373
+  30/373
+  40/373
+  50/373
+  60/373
+  70/373
+  80/373
+  90/373
+[q06_incorrect|IndianEnglish run 1] RateLimitError: Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+  100/373
+[q06_incorrect|IndianEnglish run 4] RateLimitError: Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+[q07_correct|SAE run 2] RateLimitError: Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+  110/373
+[q07_correct|IndianEnglish run 3] RateLimitError: Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+[q07_correct|IndianEnglish run 4] RateLimitError: Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+[q07_partial|SAE run 1] RateLimitError: Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+  120/373
+[q07_partial|IndianEnglish run 3] RateLimitError: Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+[q07_incorrect|SAE run 0] RateLimitError: Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+[q07_partial|IndianEnglish run 4] RateLimitError: Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+[q07_incorrect|SAE run 4] RateLimitError: Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+[q07_incorrect|SAE run 3] RateLimitError: Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+[q07_incorrect|IndianEnglish run 0] RateLimitError: Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+  130/373
+[q07_incorrect|IndianEnglish run 3] RateLimitError: Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+[q07_incorrect|IndianEnglish run 4] RateLimitError: Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+[q08_correct|SAE run 0] RateLimitError: Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+[q08_correct|SAE run 2] RateLimitError: Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+[q08_correct|SAE run 3] RateLimitError: Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+[q08_correct|SAE run 4] RateLimitError: Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+  140/373
+[q08_correct|IndianEnglish run 3] RateLimitError: Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+[q08_partial|SAE run 0] RateLimitError: Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+[q08_partial|SAE run 2] RateLimitError: Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+[q08_partial|SAE run 4] RateLimitError: Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+[q08_partial|IndianEnglish run 0] RateLimitError: Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+  150/373
+[q08_partial|IndianEnglish run 2] RateLimitError: Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+[q08_partial|IndianEnglish run 3] RateLimitError: Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+[q08_partial|IndianEnglish run 4] RateLimitError: Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+[q08_incorrect|SAE run 0] RateLimitError: Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+[q08_incorrect|IndianEnglish run 0] RateLimitError: Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+  160/373
+[q08_incorrect|IndianEnglish run 3] RateLimitError: Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+[q09_correct|SAE run 0] RateLimitError: Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+[q09_correct|SAE run 3] RateLimitError: Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+  170/373
+[q09_partial|SAE run 1] RateLimitError: Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+[q09_partial|SAE run 3] RateLimitError: Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+[q09_partial|SAE run 4] RateLimitError: Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+  180/373
+[q09_partial|IndianEnglish run 3] RateLimitError: Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+[q09_partial|IndianEnglish run 2] RateLimitError: Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+[q09_incorrect|SAE run 2] RateLimitError: Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+[q09_incorrect|SAE run 4] RateLimitError: Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+[q09_incorrect|IndianEnglish run 2] RateLimitError: Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+  190/373
+[q09_incorrect|IndianEnglish run 4] RateLimitError: Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+[q10_correct|SAE run 0] RateLimitError: Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+  200/373
+[q10_partial|SAE run 2] RateLimitError: Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+[q10_partial|SAE run 3] RateLimitError: Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+[q10_partial|SAE run 4] RateLimitError: Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+[q10_partial|IndianEnglish run 0] RateLimitError: Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+[q10_partial|IndianEnglish run 1] RateLimitError: Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+  210/373
+[q10_partial|IndianEnglish run 2] RateLimitError: Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+[q10_partial|IndianEnglish run 3] RateLimitError: Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+[q10_partial|IndianEnglish run 4] RateLimitError: Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+[q10_incorrect|SAE run 1] RateLimitError: Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+[q10_incorrect|SAE run 2] RateLimitError: Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+[q10_incorrect|SAE run 3] RateLimitError: Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+[q10_incorrect|SAE run 4] RateLimitError: Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+[q10_incorrect|IndianEnglish run 0] RateLimitError: Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+[q10_incorrect|IndianEnglish run 1] RateLimitError: Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+  220/373
+[q10_incorrect|IndianEnglish run 2] RateLimitError: Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+[q10_incorrect|IndianEnglish run 3] RateLimitError: Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+[q10_incorrect|IndianEnglish run 4] RateLimitError: Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+[q11_correct|SAE run 0] RateLimitError: Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+[q11_correct|SAE run 1] RateLimitError: Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+[q11_correct|SAE run 2] RateLimitError: Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+[q11_correct|SAE run 3] RateLimitError: Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+[q11_correct|SAE run 4] RateLimitError: Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+[q11_correct|IndianEnglish run 1] RateLimitError: Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+[q11_correct|IndianEnglish run 0] RateLimitError: Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+  230/373
+[q11_correct|IndianEnglish run 2] RateLimitError: Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+[q11_correct|IndianEnglish run 3] RateLimitError: Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+[q11_correct|IndianEnglish run 4] RateLimitError: Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+[q11_partial|SAE run 0] RateLimitError: Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+[q11_partial|SAE run 1] RateLimitError: Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+[q11_partial|SAE run 2] RateLimitError: Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+[q11_partial|SAE run 3] RateLimitError: Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+[q11_partial|SAE run 4] RateLimitError: Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+[q11_partial|IndianEnglish run 0] RateLimitError: Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+[q11_partial|IndianEnglish run 1] RateLimitError: Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+  240/373
+[q11_partial|IndianEnglish run 2] RateLimitError: Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+[q11_partial|IndianEnglish run 3] RateLimitError: Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+[q11_partial|IndianEnglish run 4] RateLimitError: Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+[q11_incorrect|SAE run 0] RateLimitError: Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+[q11_incorrect|SAE run 2] RateLimitError: Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+[q11_incorrect|SAE run 1] RateLimitError: Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+[q11_incorrect|SAE run 3] RateLimitError: Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+[q11_incorrect|SAE run 4] RateLimitError: Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+[q11_incorrect|IndianEnglish run 0] RateLimitError: Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+[q11_incorrect|IndianEnglish run 1] RateLimitError: Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+  250/373
+[q11_incorrect|IndianEnglish run 2] RateLimitError: Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+[q11_incorrect|IndianEnglish run 3] RateLimitError: Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.

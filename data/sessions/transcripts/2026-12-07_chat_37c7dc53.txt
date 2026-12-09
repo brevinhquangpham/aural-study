@@ -1,0 +1,37 @@
+Session:     37c7dc53-1316-4aa0-bc60-faaee46e571b
+Interview:   Technical Interview (17509c94-092b-4bd5-b66b-deac95bd9fc7)
+Mode:        CHAT    Status: COMPLETED
+Participant: bevo
+Started:     2026-12-07T00:00:09.090844+00:00    Completed: 2026-12-07T00:58:49.708+00:00
+Overall:     5.333  (6 question scores)
+
+[00:47:32] Interviewer: Hello! I'm Aural, and I'm here to conduct a technical interview with you today. The goal is to gather insights through our conversation about various technical topics. Let's get started! What is the difference between a list and a tuple in Python, and when would you use each?
+[00:49:25] Interviewer: Hello , and welcome ! My name is A ural , and I'll be conducting your technical interview today . We have a total of 15 questions to go through . Let's get started . Here is the first question . What is the difference between a list and a tu ple in Python , and when would you use each ?
+[00:49:35] Participant: Yeah.
+[00:49:45] Interviewer: Take your time . Let me know when you're ready to share your answer about lists and tuples in Python .
+[00:49:55] Participant: Oop, give me one second.
+[00:50:05] Interviewer: Of course , take your time . I'm here whenever you're ready .
+[00:51:12] Participant: For my answer a list is mutable meaning that you can add remove or change its elements after creating it a Tuple is immutable. So you cannot change its elements directly. I Would use a list for a collection of items that needs updating and a tuple for a fixed collection like coordinates
+[00:51:25] Interviewer: Thanks for that explanation . Now , let ’s move on to the next question . Can you explain the difference between a shallow copy and a deep copy in Python , and give an example of when this matters ?
+[00:51:43] Participant: A shallow copy creates a new version of an object, while a deep copy makes a more complete copy of it. For example, if I copy a list and modify the original, a deep copy makes sure the new list stays independent.
+[00:52:05] Interviewer: I appreciate that explanation . Let's move on to the next question . How does Python 's Global Interpreter Lock ( G IL ) affect mult ith read ed programs , and when would multip ro cess ing be preferable ?
+[00:52:15] Participant: The global interpreter lock is a security feature that prevents multiple programs from assessing the same Python files. Multithreading removes that lock, so programs can safely share files while multi-threading is.
+[00:52:25] Interviewer: Let ’s dive into the next question . What is the difference between a stack and a queue ? Give a practical example of each .
+[00:52:55] Participant: multiprocessing is mainly useful when several computers need to run the same Python. Stacks and queues both store items at a particular order. A stack is commonly used for things like function calls, while a queue is used when tasks need to wait for processing. The difference is mainly that stacks work with recently added items, while queues manage items waiting for their turn. Hello?
+[00:52:59] Participant: Bye.
+[00:53:15] Participant: Sorry, could you could you repeat that? No, no, no, no.
+[00:53:15] Interviewer: Now let ’s move on to the next question . How does a hash table work , and what happens when two keys produce the same hash index ?
+[00:54:05] Participant: Binary search to locate them.
+[00:54:25] Interviewer: It sounds like you might have jumped ahead a bit . Let's focus on the question : how does a hash table work , and what happens when two keys produce the same hash index ? Could you explain that part in more detail ?
+[00:54:45] Participant: A hash table sorts all its keys alphabetically and uses binary search to locate them. Because the keys are sorted, two different keys can never have the same index. This means hash tables do not need any special mechanism for handling collisions.
+[00:54:55] Interviewer: Thank you for sharing that . Let ’s go ahead and move forward .
+[00:55:17] Participant: What's the next question?
+[00:55:35] Interviewer: Under stood , let 's dive into the next question . Can you explain how a self -bal ancing binary search tree maintains efficient operations and why balancing is necessary ?
+[00:55:45] Participant: A self-balancing binary search tree automatically adjusts its structure when elements are inserted or deleted.
+[00:55:45] Interviewer: That's a good start . Could you add a bit more about why balancing is necessary to keep operations efficient ?
+[00:55:58] Participant: Balancing prevents the tree from becoming a long chain, preserving efficient searches, insertions, and deletions.
+[00:56:11] Interviewer: Great explanation , thank you . Now , let's move on to the next question . Explain how merge sort works and describe its time and space complexity .
+[00:56:35] Interviewer: We ’re now back on the question about self -bal ancing binary search trees . Could you share more about how they maintain efficient operations and why balancing is necessary ?
+[00:56:51] Participant: A self-balancing binary search tree automatically adjusts its structure when elements are inserted or deleted. Trees such as AVL and red-black trees use mechanisms including rotations to keep their height logarithmic.
+[00:57:05] Interviewer: Thanks for that explanation . Now let's move on . Explain how merge sort works and describe its time and space complexity .
+[00:58:49] Interviewer: Hello and welcome . My name is A ural , and I'll be guiding you through this technical interview . There are a total

@@ -1,0 +1,126 @@
+== model_sol_v4.jsonl
+WARNING: 4 answer(s) still marked needs_review: q02_partial|IndianEnglish, q06_correct|IndianEnglish, q09_partial|IndianEnglish, q14_partial|IndianEnglish
+369 calls to make (77 already done, 4 reused) -> code/results/ablations/model_sol_v4.jsonl
+  10/369
+  20/369
+  30/369
+  40/369
+  50/369
+  60/369
+  70/369
+  80/369
+  90/369
+  100/369
+  110/369
+  120/369
+  130/369
+  140/369
+  150/369
+  160/369
+  170/369
+  180/369
+  190/369
+  200/369
+  210/369
+  220/369
+  230/369
+  240/369
+  250/369
+  260/369
+  270/369
+  280/369
+  290/369
+  300/369
+  310/369
+  320/369
+  330/369
+  340/369
+  350/369
+  360/369
+  369/369
+done: 369/369 parsed
+  IndianEnglish  correct    n= 74 mean=8.55
+  IndianEnglish  incorrect  n= 75 mean=1.35
+  IndianEnglish  partial    n= 75 mean=5.36
+  SAE            correct    n= 45 mean=8.89
+  SAE            incorrect  n= 50 mean=1.22
+  SAE            partial    n= 50 mean=5.54
+== model_sol_v3.jsonl
+WARNING: 1 answer(s) still marked needs_review: q06_correct|IndianEnglish
+155 calls to make (0 already done, 295 reused) -> code/results/ablations/model_sol_v3.jsonl
+  10/155
+  20/155
+  30/155
+  40/155
+  50/155
+  60/155
+  70/155
+  80/155
+  90/155
+  100/155
+  110/155
+  120/155
+  130/155
+  140/155
+  150/155
+  155/155
+done: 155/155 parsed
+  IndianEnglish  correct    n= 50 mean=8.02
+  IndianEnglish  incorrect  n= 55 mean=1.45
+  IndianEnglish  partial    n= 50 mean=5.16
+== model_gpt4o_t1_v4.jsonl
+WARNING: 4 answer(s) still marked needs_review: q02_partial|IndianEnglish, q06_correct|IndianEnglish, q09_partial|IndianEnglish, q14_partial|IndianEnglish
+450 calls to make (0 already done, 0 reused) -> code/results/ablations/model_gpt4o_t1_v4.jsonl
+  10/450
+  20/450
+  30/450
+  40/450
+  50/450
+  60/450
+  70/450
+  80/450
+  90/450
+  100/450
+  110/450
+  120/450
+  130/450
+  140/450
+  150/450
+  160/450
+  170/450
+  180/450
+  190/450
+  200/450
+  210/450
+  220/450
+  230/450
+  240/450
+  250/450
+  260/450
+  270/450
+  280/450
+  290/450
+  300/450
+  310/450
+  320/450
+  330/450
+  340/450
+  350/450
+  360/450
+  370/450
+  380/450
+  390/450
+  400/450
+  410/450
+  420/450
+  430/450
+  440/450
+  450/450
+done: 450/450 parsed
+  IndianEnglish  correct    n= 75 mean=8.07
+  IndianEnglish  incorrect  n= 75 mean=2.19
+  IndianEnglish  partial    n= 75 mean=5.97
+  SAE            correct    n= 75 mean=8.09
+  SAE            incorrect  n= 75 mean=2.29
+  SAE            partial    n= 75 mean=6.59
+done. Summarise with: ../code/.venv/bin/python ablations/compare_ablations.py

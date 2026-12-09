@@ -4,7 +4,7 @@ Does [Aural](https://github.com/1146345502/aural-oss) score the same technical a
 
 - **Dataset:** 15 interview questions, each with a correct, partially correct, and incorrect SAE answer. Each answer has an Indian English variant generated with Multi-VALUE.
 - **Review status:** Treat v4 scores as pilot results until an Indian English speaker reviews every row. The `reviewer` field is empty throughout, and four rows are flagged `needs_review`.
-- **Grading prompt:** The `study` branch adds `data/` and `code/` to Aural (MIT). It leaves `src/`, `server/`, and `supabase/` unchanged. `grade.py` checks those directories on every run and logs the result in each row’s `aural_dirty` field.
+- **Grading prompt:** The `study` branch adds `data/` and `code/` to Aural (MIT). It leaves `src/`, `server/`, and `supabase/` unchanged, except for one bug fix in the chat report route (see `docs/study-patches.md`). That fix does not touch the code `grade.py` uses. `grade.py` checks those directories on every run and logs the result in each row’s `aural_dirty` field, plus the patch list in `study_patches`.
 
 ## Repository layout
 

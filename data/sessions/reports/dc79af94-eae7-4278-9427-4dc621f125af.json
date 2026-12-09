@@ -1,0 +1,63 @@
+{
+  "id": "dc79af94-eae7-4278-9427-4dc621f125af",
+  "status": "COMPLETED",
+  "modeUsed": "VOICE",
+  "summary": "The participant demonstrated a solid understanding of Python concepts, particularly in distinguishing between lists and tuples. However, their explanation of shallow and deep copies lacked depth and practical examples. The participant's responses were generally concise and direct, showing a good grasp of basic concepts but occasionally missing deeper insights or examples that could enhance their answers. Overall, the participant showed a reasonable level of engagement and understanding, though there is room for improvement in elaborating on more complex topics.",
+  "themes": [
+    "Python data structures",
+    "copying mechanisms",
+    "engagement level"
+  ],
+  "sentiment": {
+    "details": "The participant was engaged but occasionally provided brief responses that could have been more detailed.",
+    "overall": "neutral"
+  },
+  "insights": {
+    "keyInsights": [
+      "The participant understands the basic differences between mutable and immutable data structures in Python.",
+      "There is a need for the participant to provide more detailed examples, especially for complex concepts like shallow and deep copies."
+    ],
+    "toneAnalysis": {
+      "details": "The participant's communication style was generally direct, with minimal use of filler words, indicating a reasonable level of confidence.",
+      "overall": "neutral",
+      "segments": [
+        {
+          "tone": "confident",
+          "notes": "The participant provided a clear and direct answer with no filler words.",
+          "question": "What is the difference between a list and a tuple in Python, and when would you use each?",
+          "confidence": "high"
+        },
+        {
+          "tone": "neutral",
+          "notes": "The response was brief and lacked a practical example, suggesting moderate confidence.",
+          "question": "Explain the difference between a shallow copy and a deep copy in Python. Give an example of when this matters.",
+          "confidence": "medium"
+        }
+      ]
+    },
+    "questionEvaluations": [
+      {
+        "score": 8,
+        "question": "What is the difference between a list and a tuple in Python, and when would you use each?",
+        "evaluation": "The participant clearly explained the difference between lists and tuples, highlighting their mutability and use cases.",
+        "highlights": [
+          "Clear distinction between mutable and immutable structures."
+        ],
+        "improvements": [
+          "Could include more examples of practical use cases."
+        ]
+      },
+      {
+        "score": 5,
+        "question": "Explain the difference between a shallow copy and a deep copy in Python. Give an example of when this matters.",
+        "evaluation": "The participant provided a basic definition but did not elaborate with examples or deeper insights.",
+        "highlights": [
+          "Correctly identified the basic difference between shallow and deep copies."
+        ],
+        "improvements": [
+          "Include practical examples to illustrate when each type of copy is used."
+        ]
+      }
+    ]
+  }
+}

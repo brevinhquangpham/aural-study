@@ -1,0 +1,155 @@
+' How Aural (upstream 6f85fee) turns a chat interview into a score, and how the
+' study's Condition A grader (code/grade.py) reuses the same grading code.
+' Render: plantuml -tsvg docs/aural_grading_flow.puml   (makes two diagrams)
+' Every step cites the file it comes from (paths relative to the Aural repo).
+
+@startuml aural_live_grading
+title Aural live chat interview: from typed answer to score
+skinparam shadowing false
+skinparam defaultFontName "Helvetica"
+skinparam sequenceMessageAlign left
+skinparam noteBackgroundColor #FFFBE6
+skinparam noteBorderColor #C9A227
+autonumber "<b>0."
+
+actor "Candidate\n(speaker)" as C
+participant "Chat UI\nchat-interface.tsx" as UI
+participant "tRPC session router\nserver/routers/session.ts" as TRPC
+participant "POST /api/ai/chat\napp/api/ai/chat/route.ts" as CHAT
+participant "Interviewer LLM\n(interview.llmModel)" as ILLM
+database "Supabase\nsessions, messages,\ninterviews, questions" as DB
+actor "Researcher" as R
+participant "Results page\ninterview-results.tsx" as RES
+participant "POST /api/ai/summarize\napp/api/ai/summarize/route.ts" as SUM
+participant "buildSummaryPrompt\nlib/ai/prompts/summary.ts" as BSP
+participant "Report LLM\nREPORT_MODEL = gpt-4o\nlib/ai/registry.ts" as RLLM
+participant "extractJson\nlib/ai/extract-json.ts" as EJ
+participant "getSessionOverallScore\nlib/session-score.ts" as GS
+
+== 1. Interview (repeats for every question) ==
+C -> UI : types answer (Condition A/B: pasted script text\nor what the speaker actually said)
+UI -> TRPC : save message
+TRPC -> DB : INSERT messages\n{role: "USER", contentType: "TEXT", content}
+UI -> CHAT : {sessionId, interviewId, messages, currentQuestionIndex,\nmanualNavigation}
+CHAT -> DB : load interview + questions (ordered)
+CHAT -> ILLM : buildInterviewerPrompt(...)\ntemperature 0.7, maxTokens 1024
+ILLM --> CHAT : reply (+ [NEXT_QUESTION] / [INTERVIEW_COMPLETE])
+note right of CHAT
+  Follow-up depth LIGHT is only an instruction in this
+  prompt; the model may still ask a follow-up question.
+  Study protocol: click "Next question" after every answer
+  (manualNavigation) and log any follow-up by dialect.
+end note
+CHAT -> DB : INSERT messages {role: "ASSISTANT", content}\nadvance session's current question
+CHAT --> UI : interviewer reply
+note over C, CHAT
+  The interviewer LLM never scores anything. Scoring happens
+  later, once, over the whole transcript.
+end note
+
+== 2. Report generation (one LLM call for the whole session) ==
+R -> RES : "Generate report"
+RES -> SUM : {sessionId}
+SUM -> DB : session + interview (title, objective, language,\nassessmentCriteria, questions) + messages ORDER BY timestamp
+SUM -> SUM : keep contentType = TEXT messages, map role\nUSER -> user, else assistant (study patch)\n(whiteboard / code messages go in separate sections)
+SUM -> BSP : (title, [{role, content}...], objective, criteria,\nquestions, "en", drawings, code)
+note right of BSP #E6F4EA
+  **Study patch (docs/study-patches.md):** the transcript line is
+  ""role === "user" ? "Participant" : "Interviewer"""
+  but chat messages are stored as "USER"/"ASSISTANT". Upstream
+  passed them through unchanged, so the candidate's answers were
+  labelled "Interviewer:". The patched route maps "USER" -> "user"
+  (as voice/save/route.ts already did), so answers are
+  "Participant:", the same as in grade.py.
+end note
+BSP --> SUM : system prompt containing:\n- transcript\n- question list ([OPEN_ENDED] ...)\n- 6. per-question evaluation + score 1-10\n- 7. per-criterion score (only if assessmentCriteria set)\n- 8. tone from filler words ("um", "uh", **"like"**) and hedging\n- required JSON schema
+note right of BSP
+  No reference answer or rubric unless the interview
+  has assessmentCriteria (the study sets none).
+  "like" as a focus marker is an A-rated Indian English
+  feature, and it is listed here as a filler word.
+end note
+SUM -> RLLM : messages, temperature 0.3, maxTokens 8192
+RLLM --> SUM : raw text (JSON report)
+SUM -> EJ : raw
+EJ --> SUM : parsed {summary, themes, sentiment, keyInsights,\nnotableQuotes, toneAnalysis, questionEvaluations[],\ncriteriaEvaluations[]?}
+SUM -> DB : UPDATE sessions SET summary, themes, sentiment,\ninsights = {keyInsights, questionEvaluations,\ncriteriaEvaluations, toneAnalysis, ...}
+
+== 3. Score shown to the researcher (computed on read, not stored) ==
+RES -> DB : read session.insights
+RES -> GS : {questionEvaluations, criteriaEvaluations}
+GS --> RES : mean(questionEvaluations[].score)\nelse mean(criteriaEvaluations[].score)\nelse null
+note right of GS
+  The tone analysis is **not** in the formula, but it is
+  produced in the same call as the scores, so it can
+  colour them (the ablations test this).
+  The same function feeds the candidates list
+  (candidates/page.tsx) and the tRPC interview router.
+end note
+RES --> R : overall score /10, per-question scores,\ntone, summary
+@enduml
+
+
+@startuml condition_a_grader
+title Study Condition A: grade.py reuses Aural's grading code, one answer per call
+skinparam shadowing false
+skinparam defaultFontName "Helvetica"
+skinparam activityBackgroundColor #F4F8FB
+skinparam noteBackgroundColor #FFFBE6
+
+start
+:Variants CSV (SAE + Indian English final_text,
+or an ablation set: noise / features / density);
+:questions.csv;
+partition "code/grade.py" {
+  :one item per answer x dialect:
+  interviewer turn = question, user turn = answer;
+  if (--rubric?) then (yes)
+    :attach that question's criteria
+    (ablation 4 only);
+  else (no)
+  endif
+}
+partition "code/aural_bridge.ts  build  (Aural's own code)" {
+  :buildSummaryPrompt("Technical Interview",
+  [{role:"assistant", question}, {role:"user", answer}],
+  objective=null, criteria=null|rubric,
+  [{question, OPEN_ENDED}], "en");
+  note right
+    --aural-dir can point at a patched copy
+    (ablations/prompt_variants/*: no_tone,
+    content_only, both)
+  end note
+}
+:prompt_sha256 = hash of the messages;
+if (--reuse: same hash + model +
+temperature + max tokens already graded?) then (yes)
+  :copy that earlier result (no API call);
+else (no)
+  :OpenAI chat completion
+  model pinned (gpt-4o-2024-08-06), T = 0.3,
+  max_tokens 8192  (sol: T = 1, max_completion_tokens)
+  x --runs (5);
+endif
+partition "code/aural_bridge.ts  parse  (Aural's own code)" {
+  :extractJson(raw);
+  :getSessionOverallScore(parsed):
+  the single question's score;
+}
+:append JSONL row: score, tone, sentiment, report,
+model, prompt hash, Aural commit, aural_dirty;
+:analyze.py / ablations/compare_ablations.py
+paired gap = dialect - SAE per answer,
+cluster bootstrap over questions;
+stop
+
+note right
+  **Differences from the live app**
+  - one answer per call, not the whole session
+    (no context from other answers)
+  - pinned snapshot, not the "gpt-4o" alias
+  - (fixed) live chat reports labelled answers
+    "Interviewer:" before the study patch
+  - no interviewer follow-ups in the transcript
+end note
+@enduml

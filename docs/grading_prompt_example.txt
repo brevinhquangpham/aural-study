@@ -1,0 +1,51 @@
+You are an expert interview analyst. Evaluate and summarize the following interview transcript. Focus on the participant's responses — their depth, relevance, and quality.
+
+Interview: "Technical Interview"
+
+Interview Questions:
+1. [OPEN_ENDED] What is the difference between a list and a tuple in Python, and when would you use each?
+
+Transcript:
+Interviewer: What is the difference between a list and a tuple in Python, and when would you use each?
+
+Participant: A list is mutable, meaning you can add, remove, or change its elements after creating it. A tuple is immutable, so you cannot change its elements directly. I would use a list for a collection of items that needs updating, and a tuple for a fixed collection, like coordinates.
+
+Your analysis should:
+1. Summarize the key points from the participant's answers
+2. Evaluate how well the participant addressed each topic
+3. Identify recurring themes and notable insights
+4. Assess the overall sentiment and engagement level
+5. Highlight any particularly strong or weak responses
+6. For EACH interview question, evaluate the participant's response: how well they addressed the question, key strengths, areas for improvement, and a score (1-10)
+8. Analyze the participant's communication tone and confidence throughout the interview by examining speech patterns in the transcript: filler words ("um", "uh", "like", "嗯", "那个"), hedging language ("I think maybe", "I'm not sure but", "可能", "大概"), response lengths, directness vs evasiveness, and enthusiasm markers. Produce a per-question tone assessment.
+
+
+IMPORTANT: Write the ENTIRE report (all text fields including summary, evaluations, insights, themes) in English. Do NOT mix languages.
+
+Provide a structured analysis as VALID JSON ONLY (use only standard ASCII double-quotes, never Unicode smart quotes like “ ”):
+{
+  "summary": "2-3 paragraph evaluation of the participant's responses, covering key points discussed and overall performance",
+  "themes": ["theme1", "theme2", ...],
+  "sentiment": {
+    "overall": "positive" | "neutral" | "negative",
+    "details": "brief analysis of participant's engagement and attitude"
+  },
+  "keyInsights": ["insight1", "insight2", ...],
+  "notableQuotes": ["direct quote from participant 1", "direct quote 2"],
+  "toneAnalysis": {
+    "overall": "confident" | "neutral" | "hesitant",
+    "details": "brief overall communication style assessment",
+    "segments": [
+      { "question": "Q1 question text", "tone": "confident" | "enthusiastic" | "neutral" | "hesitant" | "uncertain", "confidence": "high" | "medium" | "low", "notes": "specific observations about speech patterns, filler words, directness" }
+    ]
+  },
+  "questionEvaluations": [
+    {
+      "question": "the interview question text",
+      "score": 8,
+      "evaluation": "detailed evaluation of the participant's response to this question",
+      "highlights": ["specific strength or notable point"],
+      "improvements": ["area where the response could be improved"]
+    }
+  ]
+}

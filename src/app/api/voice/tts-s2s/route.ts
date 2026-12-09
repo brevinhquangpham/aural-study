@@ -124,6 +124,65 @@ function toArrayBuffer(input: Uint8Array): ArrayBuffer {
 }
 
 /**
+ * STUDY PATCH: OpenAI text-to-speech fallback for environments without Doubao
+ * credentials. Same response contract as the Seed TTS path (wav, mp3 or raw
+ * float32 PCM). Model and voice: OPENAI_TTS_MODEL (default gpt-4o-mini-tts),
+ * OPENAI_TTS_VOICE (default AZURE_OPENAI_VOICE or "ash").
+ */
+async function synthesizeWithOpenAI(
+  text: string,
+  clientFormat: TtsClientFormat,
+  signal: AbortSignal,
+): Promise<Response> {
+  const baseUrl = (process.env.OPENAI_BASE_URL || "https://api.openai.com/v1").replace(/\/+$/, "");
+  const model = process.env.OPENAI_TTS_MODEL || "gpt-4o-mini-tts";
+  const voice = (process.env.OPENAI_TTS_VOICE || process.env.AZURE_OPENAI_VOICE || "ash").toLowerCase();
+  const wireFormat = clientFormat === "pcm_f32le" ? "pcm" : clientFormat;
+
+  try {
+    const startedAt = Date.now();
+    const res = await fetch(`${baseUrl}/audio/speech`, {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${process.env.OPENAI_API_KEY}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ model, voice, input: text, response_format: wireFormat }),
+      signal,
+    });
+    if (!res.ok) {
+      const detail = (await res.text()).slice(0, 300);
+      log.error(`OpenAI TTS HTTP ${res.status}: ${detail}`);
+      return NextResponse.json(
+        { error: "OpenAI TTS synthesis failed", fallback: "browser" },
+        { status: 502 },
+      );
+    }
+    const audio = Buffer.from(await res.arrayBuffer());
+    // OpenAI "pcm" = 24 kHz mono signed 16-bit little-endian.
+    const body = clientFormat === "pcm_f32le" ? s16leToF32le(audio) : new Uint8Array(audio);
+    const contentType =
+      clientFormat === "mp3" ? "audio/mpeg" : clientFormat === "wav" ? "audio/wav" : "application/octet-stream";
+    log.info(`OpenAI TTS (${model}, ${voice}) synthesized ${clientFormat}: ${body.byteLength}B, ${Date.now() - startedAt}ms`);
+    return new Response(toArrayBuffer(body), {
+      status: 200,
+      headers: {
+        "Content-Type": contentType,
+        "Cache-Control": "no-store",
+        "X-Aural-TTS-Format": clientFormat,
+        "X-Aural-TTS-Provider": `openai:${model}`,
+      },
+    });
+  } catch (err) {
+    if (signal.aborted || isAbortError(err)) {
+      return new Response(null, { status: 499 });
+    }
+    log.error("OpenAI TTS synthesis failed:", err instanceof Error ? err.message : String(err));
+    return NextResponse.json({ error: "OpenAI TTS synthesis failed" }, { status: 502 });
+  }
+}
+
+/**
  * POST /api/voice/tts-s2s
  *
  * Seed TTS 2.0 mic-test synthesis. Returns WAV by default (browser-safe). Use
@@ -151,6 +210,11 @@ export async function POST(req: Request) {
       apiKey: TTS_API_KEY,
     })
   ) {
+    // STUDY PATCH: no Doubao credentials -> use OpenAI TTS with OPENAI_API_KEY.
+    // See docs/study-patches.md.
+    if (process.env.OPENAI_API_KEY) {
+      return synthesizeWithOpenAI(rawText, resolveClientFormat(req), req.signal);
+    }
     return NextResponse.json(
       { error: "Doubao TTS credentials not configured" },
       { status: 503 }

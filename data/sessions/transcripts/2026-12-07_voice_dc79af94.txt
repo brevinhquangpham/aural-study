@@ -1,0 +1,16 @@
+Session:     dc79af94-eae7-4278-9427-4dc621f125af
+Interview:   Technical Interview (17509c94-092b-4bd5-b66b-deac95bd9fc7)
+Mode:        VOICE    Status: COMPLETED
+Participant: bev
+Started:     2026-12-07T01:05:28.906002+00:00    Completed: 2026-12-07T01:10:49.05+00:00
+Overall:     6.5  (2 question scores)
+
+[01:06:37] Interviewer: Hello , and welcome ! My name is A ural , and I ’ll be conducting your technical interview today . We have a total of 15 questions . Let 's get started . Here is the first question . What is the difference between a list and a tuple in Python , and when would you use each ?
+[01:06:47] Participant: A list is mutable, meaning you can add, remove, or change its elements after creating it.
+[01:07:07] Participant: A tuple is immutable, so you cannot change its elements directly. I would use a list for a collection of items that needs updating and a tuple for a fixed collection like coordinates.
+[01:07:07] Interviewer: I also want to hear about tuples . Can you share how they differ from lists and when you ’d use them ?
+[01:08:36] Interviewer: Hello , my name is A ural , and I ’ll be your interviewer today . This is a technical interview with a total of 15 questions . Let's get started . Here is the first question . What is the difference between a list and a tuple in Python , and when would you use each ?
+[01:09:06] Participant: A list is mutable, meaning that you can add, remove, or change its elements after creating it. A tuple is immutable, so you cannot change its elements directly. I would use a list for a collection of items that needs updating, and a tuple for a fixed collection like coordinates.
+[01:09:26] Interviewer: Thanks for that explanation . Let's move on to the next question . Can you explain the difference between a shallow copy and a deep copy in Python , and give an example of when this matters ?
+[01:09:46] Participant: A shallow copy creates a new version of an object, while a deep copy makes a more complete copy of it.
+[01:10:06] Interviewer: I appreciate the context . Let's dig into that a bit more . Could you give a clear example of when a shallow copy versus a deep copy really matters in practice ?

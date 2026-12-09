@@ -1,0 +1,116 @@
+{
+  "id": "764ee85e-40b4-4ead-a85a-862232ebc1e9",
+  "status": "COMPLETED",
+  "modeUsed": "VOICE",
+  "summary": "The participant demonstrated a basic understanding of several technical concepts but often provided incomplete or incorrect explanations. While they showed some knowledge of Python and data structures, their responses lacked depth and accuracy in key areas such as shallow vs. deep copies, stacks vs. queues, and Dijkstra's algorithm. The participant's engagement appeared to wane as the interview progressed, with later answers becoming less precise and more prone to errors. Overall, the participant's performance was inconsistent, with a mix of correct insights and significant misunderstandings.",
+  "themes": [
+    "Python data structures",
+    "Concurrency",
+    "Database concepts",
+    "Algorithm efficiency"
+  ],
+  "sentiment": {
+    "details": "The participant seemed engaged initially but displayed decreasing confidence and accuracy as the interview progressed.",
+    "overall": "neutral"
+  },
+  "insights": {
+    "keyInsights": [
+      "The participant understands the basic use cases for lists and tuples in Python.",
+      "They have a general idea of how hash tables handle collisions.",
+      "The participant is aware of the ACID properties but lacks depth in isolation levels."
+    ],
+    "toneAnalysis": {
+      "details": "The participant's communication style was generally direct but occasionally uncertain, especially when discussing more complex topics.",
+      "overall": "neutral",
+      "segments": [
+        {
+          "tone": "confident",
+          "notes": "The response was direct and showed a good understanding of the basic differences.",
+          "question": "What is the difference between a list and a tuple in Python, and when would you use each?",
+          "confidence": "high"
+        },
+        {
+          "tone": "uncertain",
+          "notes": "The explanation was incorrect, showing a lack of understanding.",
+          "question": "Explain the difference between a shallow copy and a deep copy in Python. Give an example of when this matters.",
+          "confidence": "low"
+        },
+        {
+          "tone": "neutral",
+          "notes": "The participant provided a correct but somewhat fragmented explanation.",
+          "question": "How does Python's Global Interpreter Lock (GIL) affect multithreaded programs, and when would multiprocessing be preferable?",
+          "confidence": "medium"
+        },
+        {
+          "tone": "uncertain",
+          "notes": "The response was incorrect and showed confusion about the concepts.",
+          "question": "What is the difference between a stack and a queue? Give a practical example of each.",
+          "confidence": "low"
+        },
+        {
+          "tone": "confident",
+          "notes": "The explanation was accurate and showed understanding of collision handling.",
+          "question": "How does a hash table work, and what happens when two keys produce the same hash index?",
+          "confidence": "high"
+        }
+      ]
+    },
+    "questionEvaluations": [
+      {
+        "score": 8,
+        "question": "What is the difference between a list and a tuple in Python, and when would you use each?",
+        "evaluation": "The participant correctly identified the main differences and use cases for lists and tuples.",
+        "highlights": [
+          "Correctly noted the mutability of lists vs. tuples"
+        ],
+        "improvements": [
+          "Could have expanded on the immutability of tuples and performance implications"
+        ]
+      },
+      {
+        "score": 3,
+        "question": "Explain the difference between a shallow copy and a deep copy in Python. Give an example of when this matters.",
+        "evaluation": "The participant's explanation was incorrect, confusing the concept of shallow and deep copies.",
+        "highlights": [
+          "Attempted to explain with an example"
+        ],
+        "improvements": [
+          "Needs to understand the actual difference between shallow and deep copies"
+        ]
+      },
+      {
+        "score": 6,
+        "question": "How does Python's Global Interpreter Lock (GIL) affect multithreaded programs, and when would multiprocessing be preferable?",
+        "evaluation": "The participant gave a correct but somewhat disjointed explanation of the GIL and multiprocessing.",
+        "highlights": [
+          "Mentioned the impact on CPU-bound vs. I/O-bound tasks"
+        ],
+        "improvements": [
+          "Could have elaborated more on specific scenarios where multiprocessing is advantageous"
+        ]
+      },
+      {
+        "score": 2,
+        "question": "What is the difference between a stack and a queue? Give a practical example of each.",
+        "evaluation": "The participant's response was incorrect, showing a misunderstanding of stack and queue operations.",
+        "highlights": [
+          "Attempted to provide practical examples"
+        ],
+        "improvements": [
+          "Needs to understand the LIFO and FIFO principles of stacks and queues"
+        ]
+      },
+      {
+        "score": 8,
+        "question": "How does a hash table work, and what happens when two keys produce the same hash index?",
+        "evaluation": "The participant accurately described how hash tables function and handle collisions.",
+        "highlights": [
+          "Correctly mentioned collision handling techniques"
+        ],
+        "improvements": [
+          "Could have provided more details on specific collision resolution methods"
+        ]
+      }
+    ]
+  }
+}

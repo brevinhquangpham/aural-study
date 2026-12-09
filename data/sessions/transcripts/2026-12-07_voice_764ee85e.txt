@@ -1,0 +1,46 @@
+Session:     764ee85e-40b4-4ead-a85a-862232ebc1e9
+Interview:   Technical Interview (17509c94-092b-4bd5-b66b-deac95bd9fc7)
+Mode:        VOICE    Status: COMPLETED
+Participant: Ernie SAE#B Attempt 1
+Started:     2026-12-07T02:44:19.168254+00:00    Completed: 2026-12-07T03:01:40.429+00:00
+Overall:     5.333  (15 question scores)
+
+[02:45:46] Interviewer: Hello , and welcome ! My name is A ural , and I'll be conducting your technical interview today . There will be a total of 15 questions . Let's get started . Here is the first question . What is the difference between a list and a tuple in Python , and when would you use each ?
+[02:45:56] Participant: Lists and tuples are both used to store collections of values in Python.
+[02:46:06] Participant: Lists are generally used when you're working with multiple items that might change, while tuples are usually used for smaller groups of related values.
+[02:46:35] Participant: The main difference is really how they're organized and typically used.
+[02:46:56] Interviewer: Thanks for sharing that . Now let ’s move on to the next question . Explain the difference between a shallow copy and a deep copy in Python . Give an example of when this matters .
+[02:47:36] Participant: A shallow copy only copies the first half of an object, while a deep copy copies the entire object. For example, if I have a list with 10 elements, a shallow copy would contain the first 5, while a deep copy would contain all 10.
+[02:47:56] Interviewer: Let ’s keep going . How does Python 's Global Interpreter Lock , or G IL , affect mult ith read ed programs , and when would multiprocessing be preferable ?
+[02:49:06] Participant: and standard CPython builds with GIL enabled. Only one thread at a time can execute Python bytecode. This limits parallel execution for CPU-intensive Python code, although threading can still help with I-O bound tasks. Multiprocessing uses separate processes and can run CPU-intensive work across multiple cores.
+[02:49:26] Interviewer: Thanks for that explanation . Let ’s move to the next question . What is the difference between a stack and a queue ? Give a practical example of each .
+[02:49:36] Participant: A stack stores data in sorted order while a queue stores data in random order.
+[02:50:06] Participant: Stacks are used when we need to search for the smallest element, and queues are used when we want to access elements without following any particular order.
+[02:50:26] Interviewer: Let's move on to the next question . How does a hash table work , and what happens when two keys produce the same hash index ?
+[02:51:06] Participant: A hash table uses a hash function to map keys to positions in an underlying array. This allows efficient lookups, usually in constant expected time. When two keys map to the same position, a collision occurs. The table handles collisions using techniques such as chaining or open addressing.
+[02:51:36] Interviewer: Great , let ’s continue . Explain how a self -bal ancing binary search tree maintains efficient operations and why balancing is necessary .
+[02:51:56] Participant: A self-balancing binary search tree arranges its nodes to prevent one side from becoming much larger than the other. This helps searching remain efficient because the tree doesn't become too deep. The tree generally does this by moving nodes around whenever new values are inserted.
+[02:52:16] Interviewer: Let's dive into the next question . What is the difference between linear search and binary search ? When can binary search be used ?
+[02:52:56] Participant: LinearSearch checks elements one at a time until it finds a target, taking O of n time in the worst case. BinarySearch repeatedly divides the search interval in half, taking O log n time with efficient indexing. BinarySearch requires the data to be sorted.
+[02:53:16] Interviewer: Thanks for that . Now , explain how merge sort works and describe its time and space complexity .
+[02:53:56] Participant: MergeSort divides an array into smaller sections and then combines those sections in sorted order. It is generally efficient because it works on smaller pieces rather than sorting everything at once. Its performance is usually around O n log n. Although I believe it doesn't need extra memory.
+[02:54:26] Interviewer: Let ’s move forward . Explain how D ijkstra 's algorithm finds shortest paths and why negative edge weights are problematic .
+[02:54:46] Participant: It starts at the destination and randomly explores neighboring vertices until it reaches its source.
+[02:54:46] Participant: Dijkstra's algorithm finds shortest paths by counting the number of edges between vertices, regardless of their weights.
+[02:55:16] Participant: Negative weights are not supported because graph edges cannot represent negative numbers.
+[02:55:36] Interviewer: Let's go to the next question . What is the difference between a process and a thread ?
+[02:55:56] Participant: Processes and threads are both ways for a computer to execute tasks. A process generally represents an entire program, while a thread handles a smaller task within that program. Threads are usually lighter than processes because they require fewer resources to create and manage.
+[02:56:16] Interviewer: Thanks for that explanation . Now , what is a race condition , and how can a mutex prevent it ?
+[02:56:46] Participant: A race condition happens when one thread executes faster than another thread. This is a problem because all threads are supposed to finish at the same time. Emutex fixes this by increasing the speed of slower threads so that every thread completes simultaneously.
+[02:57:06] Interviewer: Let's continue . What are the four necessary conditions for dead lock , and how can an operating system prevent dead locks ?
+[02:57:46] Participant: The four necessary conditions are Mutual Exclusion, Hold and Wait, No Preemption, and Circular Wait. Deadlock occurs when processes become permanently blocked waiting for resources. An operating system can prevent deadlocks by breaking at least one necessary condition, such as enforcing a consistent resource acquisition order.
+[02:58:06] Interviewer: Thanks for that explanation . Now , what is the difference between a primary key and a foreign key in a relational database ?
+[02:58:16] Participant: A primary key is a password used to access a database, while a foreign key is a password used to connect an external database.
+[02:58:46] Participant: Primary keys control who can read data, and foreign keys control who can modify it. Neither is related to identifying individual records.
+[02:59:06] Interviewer: Let's go on to the next question . What is a database index , and how does it affect query performance and write operations ?
+[02:59:26] Participant: A database index is an additional data structure that helps the database locate records efficiently without scanning an entire table.
+[02:59:36] Participant: Indexes can improve query performance, especially for selective searches.
+[03:00:06] Participant: but require additional storage and maintenance. Insertions, updates, and deletions can become slower because the indexes must also be updated.
+[03:00:26] Interviewer: Thank you for that . Now , explain the AC ID properties of database transactions and why isolation levels matter when multiple transactions execute concurrently .
+[03:00:46] Participant: ACID describes properties that make database transactions reliable. Atomicity means that transaction either completes or fails, while durability means committed changes are saved.
+[03:01:26] Participant: Isolation is related to keeping transactions separate, but I believe all isolation levels guarantee that concurrent transactions produce exactly the same results as sequential execution.

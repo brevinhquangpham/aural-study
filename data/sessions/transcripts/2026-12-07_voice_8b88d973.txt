@@ -1,0 +1,56 @@
+Session:     8b88d973-7850-4e6b-9370-6ea9c447bd73
+Interview:   Technical Interview (17509c94-092b-4bd5-b66b-deac95bd9fc7)
+Mode:        VOICE    Status: COMPLETED
+Participant: ShitPissJesus
+Started:     2026-12-07T01:14:08.376578+00:00    Completed: 2026-12-07T01:31:14.706+00:00
+Overall:     5.0  (15 question scores)
+
+[01:15:08] Interviewer: Hello , and welcome ! My name is A ural , and I'll be guiding you through this technical interview . We ’ll go through a total of 15 questions . Let ’s get started . Here is the first question . What is the difference between a list and a tuple in Python , and when would you use each ?
+[01:15:28] Participant: A list is mutable, meaning you can add, remove, or change its elements after creating it. A tuple is immutable, so you cannot change its elements directly. I would use a list for a collection of items that needs updating, and a tuple for a fixed collection, like coordinates.
+[01:15:45] Participant: Next question.
+[01:15:58] Interviewer: Thanks for that answer . Let ’s move on to the next question . Explain the difference between a shallow copy and a deep copy in Python . Give an example of when this matters .
+[01:16:28] Participant: A shallow copy creates a new version of an object, while a deep copy makes a more complete version of it. For example, if I copy a list and modify the original, a deep copy makes sure the new list stays independent. A shallow copy doesn't necessarily provide that same independence.
+[01:16:35] Participant: Next question.
+[01:16:48] Interviewer: Under stood , let ’s move forward . Here ’s the next question . How does Python 's Global Interpreter Lock ( G IL ) affect mult ith read ed programs , and when would multiprocessing be preferable ?
+[01:17:58] Participant: The Global Interpreter Lock is a security feature that prevents multiple programs from accessing the same Python files. Multithreading removes that lock so programs can safely share files, while multiprocessing is mainly useful when several computers need to run the same Python application. The Global Interpreter Lock is a security feature that prevents multiple programs from accessing the same Python files. Multithreading removes that lock so programs can safely share files, while multiprocessing is mainly useful when several computers need to run the same Python application.
+[01:18:08] Participant: Next question.
+[01:18:28] Interviewer: Let ’s keep going . The next question is : What is the difference between a stack and a queue ? Give a practical example of each .
+[01:18:48] Participant: Stacks and queues both store items in a particular order. A stack is commonly used for things like function calls, while a queue is used when tasks are need to wait for processing. The difference is mainly that stacks work with recently added items, while queues manage items waiting for their turn.
+[01:19:03] Participant: Next question.
+[01:19:18] Interviewer: Thanks for that explanation . Now , let ’s dive into the next question . How does a hash table work , and what happens when two keys produce the same hash index ?
+[01:20:08] Participant: A hash table sorts all its keys alphabetically and uses binary search to locate them. Because the keys are sorted, two different keys can never have the same index. This means hash tables do not need any special mechanism for handling collisions. Did you get that?
+[01:20:21] Participant: Next question.
+[01:20:38] Interviewer: Under stood , let ’s move on . Here ’s the next question . Explain how a self -bal ancing binary search tree maintains efficient operations and why balancing is necessary .
+[01:21:08] Participant: A self-balancing binary search tree automatically adjusts its structure when elements are inserted or deleted. Trees such as AVL and red-black trees use mechanisms, including rotations, to keep their height logarithmic. Balancing prevents the tree from becoming a long chain, preserving efficient searches, insertions, and deletions.
+[01:21:09] Participant: Next question.
+[01:21:28] Interviewer: Thanks for that explanation . Now , here ’s the next question . What is the difference between linear search and binary search ? When can binary search be used ?
+[01:22:18] Participant: Linear search is designed for numbers, while binary search is designed for strings. Linear search always checks two elements at once, whereas binary search checks every element individually. Binary search is mainly useful when the data is randomly arranged and hasn't been sorted.
+[01:22:23] Participant: Next question.
+[01:22:38] Interviewer: Let's continue . The next question is : Explain how merge sort works and describe its time and space complexity .
+[01:23:18] Participant: Merge sort uses divide-and-conquer. It splits an array into smaller halves until each part contains one element, then merges those parts back together in a sorted order. Its time complexity is O of n log n, and a standard array implementation requires O of n additional space.
+[01:23:36] Participant: Next question.
+[01:23:48] Interviewer: Great , let 's move to the next one . Explain how D ijkstra 's algorithm finds shortest paths and why negative edge weights are problematic .
+[01:24:18] Participant: Dijkstra's algorithm finds shortest paths by exploring vertices and updating their distances from a starting point. It generally chooses the closest available vertex and continues until the paths are calculated. It works really well on weighted graphs, and I believe it can also handle negative weights if the graph is small enough.
+[01:24:18] Participant: Next question.
+[01:24:28] Interviewer: Thanks for sharing that . Let ’s go to the next question . What is the difference between a process and a thread ?
+[01:24:48] Participant: A process is an independent running program with its own virtual address space and system resources. A thread is an execution unit within a process.
+[01:25:28] Participant: Threads, in the same process, share memory and resources, which makes communication easier, but also requires synchronization when accessing shared data.
+[01:25:39] Participant: Next question.
+[01:25:48] Interviewer: Good job explaining that . Now , the next question is : What is a race condition , and how can a mutex prevent it ?
+[01:26:18] Participant: A race condition happens when multiple threads try to work with the same resource at the same time. This can cause unexpected results or errors. A mutex helps by controlling when threads are allowed to access that resource, although I believe it mainly works by making the threads execute in a predetermined order.
+[01:26:27] Participant: Next question.
+[01:26:38] Interviewer: Let's move on to the next one . What are the four necessary conditions for dead lock , and how can an operating system prevent dead locks ?
+[01:26:58] Participant: The four conditions for deadlock are high CPU usage, low memory, slow disk access, and too many running programs.
+[01:27:18] Participant: Deadlocks happen when a computer becomes overloaded and cannot process tasks quickly enough. The operating system prevents them by increasing CPU speed. Deadlocks happen when a computer becomes overloaded and cannot process tasks quickly enough.
+[01:27:38] Participant: The operating system prevents them by increasing CPU speed and clearing unused memory.
+[01:27:47] Participant: Next question.
+[01:28:18] Participant: A primary key identifies individual records in a table, while a foreign key is used to connect records between tables. For example, a student ID could be a primary key in a student table, and a fear is a foreign key in an enrollment table. Both help organize relationships in a database.
+[01:28:34] Participant: Next question.
+[01:28:48] Interviewer: Good explanation . Now , here ’s the next question . What is a database index , and how does it affect query performance and write operations ?
+[01:29:18] Participant: A database index stores a complete backup of every table on a separate server. When a query runs, the database reads the backup instead of the original data. This eliminates the need for searching and makes every operation, including writes, run in constant time.
+[01:29:24] Participant: Next question.
+[01:29:38] Interviewer: Let ’s move on to the final question . Explain the AC ID properties of database transactions and why isolation levels matter when multiple transactions execute concurrently .
+[01:29:58] Participant: ACID stands for Atomicity, Consistency, Isolation, and Durability. Atomicity ensures transactions complete entirely or not at all. Consistency preserves database rules.
+[01:30:28] Participant: And durability preserves committed changes. Isolation levels matter because they determine which concurrency anomalies can occur and affect performance.
+[01:30:38] Participant: That's it.
+[01:30:58] Participant: Next question.

@@ -890,9 +890,13 @@ function MicCheck({ done, onDone, language, allowSkip = true }: { done: boolean;
       abortRef.current = null;
       if (err instanceof DOMException && err.name === "AbortError") return;
       setError("Unable to play Seed TTS. Please retry the microphone test.");
-      setPhase("idle");
+      // STUDY PATCH: without Volcengine (Doubao) credentials Seed TTS always
+      // fails, and "idle" offers no skip, so the checklist could never finish.
+      // Go to "confirm", which shows "skip this step" when skipping is allowed.
+      // UI only; grading is unaffected. See docs/study-patches.md.
+      setPhase(allowSkip ? "confirm" : "idle");
     }
-  }, [getSpeechSynthesisApi, language, startListeningAfterPlayback, stopTtsPlayback]);
+  }, [allowSkip, getSpeechSynthesisApi, language, startListeningAfterPlayback, stopTtsPlayback]);
 
   useEffect(() => {
     return () => {

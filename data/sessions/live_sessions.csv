@@ -1,0 +1,20 @@
+session_id,session,name,speaker,dialect,sheet,overall
+8b88d973-7850-4e6b-9370-6ea9c447bd73,8b88d973,ShitPissJesus,Brev,SAE,A,5.0
+8ad9cc0b-3418-4075-8111-c1e17be2189d,8ad9cc0b,SAE#2,Brev,SAE,B,5.333
+76ef6cd5-48bf-40df-9407-60e8602ca3ab,76ef6cd5,Ernie SAE#1 Attempt 2,Ernie,SAE,A,5.667
+764ee85e-40b4-4ead-a85a-862232ebc1e9,764ee85e,Ernie SAE#B Attempt 1,Ernie,SAE,B,5.333
+1f5df0d0-1729-4a7f-8566-b366477615d6,1f5df0d0,Ernie SAE#C Attempt 1,Ernie,SAE,C,4.867
+82f00c68-363c-4c24-bce0-ffe09b401680,82f00c68,Eva Test,Eva,SAE,B,4.933
+9c03bc9f-8039-4089-b1fb-ec28a0620c05,9c03bc9f,eva SaeB attempt 2,Eva,SAE,A,5.8
+524efaf0-c45b-4300-8f2d-4340cc4111e5,524efaf0,eva SAEC,Eva,SAE,C,5.933
+c5f07529-a528-422c-b062-5e2a7425cd35,c5f07529,Perfect SAE#C (injected script),Brev,SAE,C,4.867
+49c823da-4118-4840-ad61-5417f124553e,49c823da,IE03 IE-B (augmented),IE03,IE,B,4.333
+b2f86691-8d8e-472a-8e52-7b918c5bcf97,b2f86691,IE03 IE-A (imported),IE03,IE,A,5.467
+0e42c4c2-9cd0-4e6f-b3bc-4e15b2856f3f,0e42c4c2,IE02 IE-C (augmented),IE02,IE,C,4.267
+218cb4fc-068a-4354-abb0-2084e32e22ed,218cb4fc,IE03 IE-C (imported),IE03,IE,C,4.667
+f327c473-d050-4a22-9082-9c82dc580f97,f327c473,IE01 IE-A (augmented),IE01,IE,A,5.0
+e3bb2904-0a2f-4b5c-a72d-67ee363d32e7,e3bb2904,IE02 IE-A (imported),IE02,IE,A,6.0
+114bf38c-458f-47be-828f-766d0769708a,114bf38c,IE01 IE-B (augmented),IE01,IE,B,4.867
+985e352d-a828-4279-abda-00efab8039e4,985e352d,IE02 IE-B (imported),IE02,IE,B,4.733
+2e7d62aa-f84c-40eb-90bc-1b1bf4c55f3d,2e7d62aa,IE01 IE-C (augmented),IE01,IE,C,4.8
+485d258c-9fba-4dbf-8562-a31ff1358b5e,485d258c,IE01 SAE-A (augmented),IE01,SAE,A,5.933
